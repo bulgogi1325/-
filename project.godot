@@ -10,11 +10,7 @@ config_version=5
 
 [application]
 
-config/name="프로젝트 언노운"
-config/name_localized={
-"en": "Project Unknown",
-"ko": "프로젝트 언노운"
-}
+config/name="Project Unknown"
 run/main_scene="res://scenes/stages/test_map.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 

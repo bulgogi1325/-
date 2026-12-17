@@ -74,9 +74,6 @@ func _apply(key: StringName) -> void:
 			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 		&"locale":
 			TranslationServer.set_locale(locale)
-			# 창 제목도 지금 언어의 게임 이름으로 (번역 키 GAME_TITLE).
-			if DisplayServer.get_name() != "headless":
-				get_window().title = tr("GAME_TITLE")
 
 
 func _load() -> void:

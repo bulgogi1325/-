@@ -514,51 +514,63 @@ billboard = 1
 text = "0.55m"
 font_size = 64
 
-[node name="Ledges" type="Node3D" parent="." unique_id=2000771302]
+[node name="Ledges" type="Node3D" parent="." unique_id=220729280]
 
-[node name="Ledge_20cm" type="CSGBox3D" parent="Ledges" unique_id=1293045305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0.1, 40)
+[node name="Ledge_20cm" type="CSGBox3D" parent="Ledges" unique_id=1862170332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0.1, 40)
 use_collision = true
 size = Vector3(1.5, 0.2, 1.5)
 material = ExtResource("3_2bnqi")
 
-[node name="Sign" type="Label3D" parent="Ledges" unique_id=1681090989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0.6, 42)
+[node name="Sign" type="Label3D" parent="Ledges" unique_id=1143128940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0.6, 42)
 billboard = 1
 text = "0.20m"
 font_size = 64
 
-[node name="Ledge_35cm" type="CSGBox3D" parent="Ledges" unique_id=42437809]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0.175, 40)
+[node name="Ledge_35cm" type="CSGBox3D" parent="Ledges" unique_id=85148907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0.175, 40)
 use_collision = true
 size = Vector3(1.5, 0.35, 1.5)
 material = ExtResource("3_2bnqi")
 
-[node name="Sign2" type="Label3D" parent="Ledges" unique_id=48650088]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0.6, 42)
+[node name="Sign2" type="Label3D" parent="Ledges" unique_id=1947520309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0.6, 42)
 billboard = 1
 text = "0.35m"
 font_size = 64
 
-[node name="Ledge_50cm" type="CSGBox3D" parent="Ledges" unique_id=302834896]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0.25, 40)
+[node name="Ledge_40cm" type="CSGBox3D" parent="Ledges" unique_id=991683673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0.2, 40)
+use_collision = true
+size = Vector3(1.5, 0.4, 1.5)
+material = ExtResource("3_2bnqi")
+
+[node name="Sign3" type="Label3D" parent="Ledges" unique_id=93557377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0.6, 42)
+billboard = 1
+text = "0.40m"
+font_size = 64
+
+[node name="Ledge_50cm" type="CSGBox3D" parent="Ledges" unique_id=201842654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.5, 0.25, 40)
 use_collision = true
 size = Vector3(1.5, 0.5, 1.5)
 material = ExtResource("3_2bnqi")
 
-[node name="Sign3" type="Label3D" parent="Ledges" unique_id=1802680450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0.6, 42)
+[node name="Sign4" type="Label3D" parent="Ledges" unique_id=1875293965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.5, 0.6, 42)
 billboard = 1
 text = "0.50m"
 font_size = 64
 
-[node name="Ledge_60cm" type="CSGBox3D" parent="Ledges" unique_id=663441670]
+[node name="Ledge_60cm" type="CSGBox3D" parent="Ledges" unique_id=1288495477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.3, 40)
 use_collision = true
 size = Vector3(1.5, 0.6, 1.5)
 material = ExtResource("3_2bnqi")
 
-[node name="Sign4" type="Label3D" parent="Ledges" unique_id=612293143]
+[node name="Sign5" type="Label3D" parent="Ledges" unique_id=1703760666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.6, 42)
 billboard = 1
 text = "0.60m"

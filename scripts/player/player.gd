@@ -1,7 +1,8 @@
 class_name Player
 extends CharacterBody3D
-## 1인칭 플레이어 이동: 걷기, 달리기, 웅크리기, 점프, 무릎 높이 턱 오르기, 가파른 비탈 미끄러짐, 마우스 시점,
+## 1인칭 플레이어 이동: 걷기, 달리기, 웅크리기, 점프, 무릎 높이 턱 오르기, 마우스 시점,
 ## 걸음 흔들림, 옆걸음 기울기, 착지 무릎 굽힘. (옛 프로젝트 player.gd에서 이동 부분만 가져옴)
+## 가파른 비탈(floor_max_angle 45도 넘음)은 Godot 기본 동작대로 벽으로 막고, 그 위에 서면 중력으로 미끄러져 내려온다.
 ## 걸음과 착지마다 NoiseBus로 소음을 보낸다. 콘솔(DevConsole)의 noclip, player_speed를 받는다.
 ## 발소리, 스테미나, 체력, 무기는 진행표 다음 단계에서 붙인다.
 
@@ -31,15 +32,10 @@ extends CharacterBody3D
 
 @export_group("Step")
 ## 걸어서 자동으로 올라서는 턱 높이(m). 무릎 높이.
-@export var max_step_height: float = 0.5
+@export var max_step_height: float = 0.4
 ## 턱에 올라선 뒤 stair_slow_time초 동안 속도에 곱하는 값 (계단을 오르면 느려짐).
 @export var stair_speed_factor: float = 0.7
 @export var stair_slow_time: float = 0.25
-
-@export_group("Slide")
-## 이보다 가파른 면(도) 위에 서면 비탈 아래로 미끄러진다. 최대 미끄러짐 속도(m/s).
-@export var slide_min_angle_degrees: float = 55.0
-@export var slide_max_speed: float = 4.0
 
 @export_group("Crouch")
 @export var stand_height: float = 1.8
@@ -90,8 +86,8 @@ const GROUP: StringName = &"player"
 ## 턱을 오르내려 몸 높이가 이보다 크게 바뀌면 카메라를 천천히 따라가게 한다 (m).
 const STEP_SMOOTH_MIN: float = 0.05
 const STRAFE_TILT_MAX: float = 1.5
-## 몸 한가운데 아래 면을 찾는 광선 길이(m, 발바닥 위 0.1m에서 시작).
-const SLIDE_PROBE_DEPTH: float = 0.6
+## 턱 높이가 딱 max_step_height일 때도 오르도록 더하는 여유(m). 충돌 여백 때문에 딱 맞는 높이는 조금 높게 잡힌다.
+const STEP_TOLERANCE: float = 0.02
 
 var is_crouching: bool = false
 var is_sprinting: bool = false
@@ -103,7 +99,6 @@ var last_noise_radius: float = 0.0
 
 var _was_on_floor: bool = true
 var _stair_timer: float = 0.0
-var _slide_velocity: Vector3 = Vector3.ZERO
 var _bob_phase: float = 0.0
 var _bob_amplitude: Vector3 = Vector3.ZERO
 var _was_bobbing: bool = false
@@ -186,41 +181,19 @@ func _physics_process(delta: float) -> void:
 		_stair_timer -= delta
 		target_speed *= stair_speed_factor
 	var target_velocity: Vector3 = direction * target_speed
-	# 지난 프레임에 더한 미끄러짐은 빼고 걷기 속도를 맞춘 뒤 다시 더한다 (걷기 가속에 지워지지 않게).
-	velocity -= _slide_velocity
 	velocity.x = move_toward(velocity.x, target_velocity.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * delta)
-	_update_slide(delta)
-	velocity += _slide_velocity
 
 	var fall_speed: float = -velocity.y
 	var was_on_floor: bool = is_on_floor()
 	var y_before: float = global_position.y
-	if StepClimber.try_step_up(self, delta, max_step_height) > 0.0:
+	if StepClimber.try_step_up(self, delta, max_step_height + STEP_TOLERANCE) > 0.0:
 		_stair_timer = stair_slow_time
 	move_and_slide()
 	_smooth_step(was_on_floor, y_before)
 	_update_landing(fall_speed)
 	_update_step_noise(delta)
 	_update_head_bob(delta)
-
-
-## 바닥에 서 있는데 몸 한가운데 아래 면이 slide_min_angle_degrees보다 가파르면 비탈 아래쪽으로 미끄러짐 속도를 붙인다.
-## 아니면 미끄러짐을 바로 멈춘다 (공중이면 그대로 둠).
-func _update_slide(delta: float) -> void:
-	if not is_on_floor():
-		return
-	var from: Vector3 = global_position + Vector3.UP * 0.1
-	var ray := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * (SLIDE_PROBE_DEPTH + 0.1), collision_mask, [get_rid()])
-	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
-	var normal: Vector3 = hit.get("normal", Vector3.UP)
-	var angle: float = normal.angle_to(Vector3.UP)
-	if hit.is_empty() or angle <= deg_to_rad(slide_min_angle_degrees):
-		_slide_velocity = Vector3.ZERO
-		return
-	var downhill := Vector3(normal.x, 0.0, normal.z).normalized()
-	_slide_velocity += downhill * get_gravity().length() * sin(angle) * delta
-	_slide_velocity = _slide_velocity.limit_length(slide_max_speed)
 
 
 ## 턱을 오르내려 몸 높이가 갑자기 바뀌면, 카메라(Head)는 원래 높이에 남겨 두고 웅크리기 보간으로 천천히 따라가게 한다.
@@ -370,7 +343,6 @@ func base_walk_speed() -> float:
 func set_noclip(value: bool) -> void:
 	noclip = value
 	velocity = Vector3.ZERO
-	_slide_velocity = Vector3.ZERO
 	_collision.disabled = value
 	if value and is_crouching:
 		is_crouching = false
