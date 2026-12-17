@@ -56,6 +56,31 @@ static func try_step_up(body: CharacterBody3D, delta: float, max_height: float) 
 	if room <= 0.0:
 		return 0.0
 
+	# 2-1) 한도까지 들어도 앞이 막히면(비스듬히 닿은 난간, 벽) 그 면을 따라 미끄러지는 방향으로 다시 본다.
+	# 퀘이크 계열처럼 들어 올린 높이에서도 미끄러지며 가게 해서, 난간에 닿은 채 비스듬히 걸어도 계단을 오른다.
+	# 미끄러지는 방향에 턱이 없으면(턱 앞면을 따라 걷는 중) move_and_slide에 맡긴다.
+	var top: Transform3D = start
+	top.origin += Vector3.UP * room
+	var top_hit := KinematicCollision3D.new()
+	if body.test_move(top, forward, top_hit):
+		var side_normal: Vector3 = top_hit.get_normal()
+		side_normal.y = 0.0
+		if side_normal.length() < 0.01:
+			return 0.0
+		forward = forward.slide(side_normal.normalized())
+		if forward.length() < 0.005:
+			return 0.0
+		wall_hit = KinematicCollision3D.new()
+		if not body.test_move(start, forward, wall_hit):
+			return 0.0
+		if wall_hit.get_normal().angle_to(Vector3.UP) <= body.floor_max_angle:
+			return 0.0
+		wall_distance = wall_hit.get_travel().length()
+		if wall_distance > speed * delta:
+			return 0.0
+		if wall_hit.get_collider() is RigidBody3D:
+			return 0.0
+
 	# 3) 낮은 높이부터 LIFT_STEP씩 올려 보며, 앞으로 갈 수 있는 가장 낮은 높이를 찾는다.
 	# 한 번에 한도까지 올리면 문 윗틀처럼 낮은 천장에 머리가 걸려 낮은 문턱도 못 넘는다.
 	var lift: float = 0.0
