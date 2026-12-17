@@ -11,6 +11,8 @@ extends CharacterBody3D
 @export var sprint_speed: float = 5.5
 @export var crouch_speed: float = 1.5
 @export var acceleration: float = 30.0
+## 이동 키를 모두 뗐을 때 줄어드는 비율(m/s²). 가속보다 낮아 멈출 때 살짝 밀린다 (달리기에서 약 0.76m).
+@export var deceleration: float = 20.0
 
 @export_group("Noclip")
 ## 노클립(콘솔 noclip) 날기 속도(m/s, 걷기 속도를 바꾸면 같은 비율로 바뀜)와 달리기 키를 누를 때 배율.
@@ -38,10 +40,12 @@ extends CharacterBody3D
 @export var stair_slow_time: float = 0.25
 
 @export_group("Crouch")
-@export var stand_height: float = 1.8
+@export var stand_height: float = 1.75
 @export var crouch_height: float = 0.9
 @export var stand_eye_height: float = 1.6
 @export var crouch_eye_height: float = 0.85
+## 낮은 천장 아래에서 허리를 펼 때 머리와 천장 사이에 남기는 거리(m).
+@export var headroom_margin: float = 0.05
 @export var crouch_transition_speed: float = 8.0
 
 @export_group("Look")
@@ -88,6 +92,13 @@ extends CharacterBody3D
 @export var land_dip_hold_max_time: float = 0.15
 @export var land_dip_up_min_time: float = 0.2
 @export var land_dip_up_max_time: float = 0.4
+## 급정거 쏠림: 땅에서 감속하는 동안 시선이 앞으로 숙여지고(감속 세기에 비례), 멈추면 스프링으로 살짝 넘어갔다 돌아온다.
+## brake_pitch_max_degrees: deceleration만큼 감속할 때 숙이는 각도(도).
+@export var brake_pitch_max_degrees: float = 1.25
+## 스프링 빠르기(라디안/초). 높을수록 빨리 숙이고 빨리 돌아온다.
+@export var brake_spring_speed: float = 12.0
+## 스프링 감쇠(0~1). 낮을수록 멈춘 뒤 더 출렁인다 (0.45에서 약 20% 넘어감).
+@export_range(0.0, 1.0) var brake_spring_damping: float = 0.45
 @export var land_pitch_max_degrees: float = 6.0
 @export var land_shake_max: float = 0.02
 
@@ -99,6 +110,8 @@ const STRAFE_TILT_MAX: float = 1.5
 const STEP_TOLERANCE: float = 0.02
 
 var is_crouching: bool = false
+## 웅크린 동안의 몸 키(m). 낮은 천장 아래에서 Ctrl을 떼면 crouch_height와 stand_height 사이가 된다.
+var crouch_body_height: float = 0.9
 var is_sprinting: bool = false
 var strafe_tilt: float = 0.0
 ## 콘솔 noclip: 충돌과 중력 없이 날기.
@@ -107,6 +120,9 @@ var noclip: bool = false
 var last_noise_radius: float = 0.0
 
 var _was_on_floor: bool = true
+## 급정거 쏠림 스프링의 지금 각도(라디안, 음수 아래)와 속도.
+var _brake_pitch: float = 0.0
+var _brake_pitch_velocity: float = 0.0
 var _stair_timer: float = 0.0
 ## 공중에서 쓰는 목표 속도: 땅을 떠날 때의 목표 속도 (공중에서 웅크리거나 달리기 키를 떼도 줄지 않는다).
 var _air_speed: float = 0.0
@@ -129,6 +145,8 @@ var _base_crouch_speed: float = 0.0
 @onready var _stand_check: ShapeCast3D = $StandCheck
 ## 기울일 자리 확인 (RayCast3D, 평소 꺼 둠). 눈높이에서 옆으로 쏴 벽까지 거리를 잰다.
 @onready var _lean_ray: RayCast3D = $LeanRay
+## 천장 높이 재기 (ShapeCast3D, 평소 꺼 둠). 웅크린 몸 꼭대기에서 위로 (서 있는 키 - 웅크린 키)만큼 민다.
+@onready var _headroom_cast: ShapeCast3D = $HeadroomCast
 
 
 func _ready() -> void:
@@ -143,6 +161,10 @@ func _ready() -> void:
 	(_stand_check.shape as CylinderShape3D).height = stand_height
 	_stand_check.position.y = stand_height * 0.5 + 0.05
 	_stand_check.collision_mask = collision_mask
+	_headroom_cast.position.y = crouch_height - 0.05
+	_headroom_cast.target_position = Vector3(0.0, stand_height - crouch_height, 0.0)
+	_headroom_cast.collision_mask = collision_mask
+	crouch_body_height = crouch_height
 	_lean_ray.collision_mask = collision_mask
 	_camera.fov = Settings.fov
 	Settings.changed.connect(_on_settings_changed)
@@ -198,7 +220,8 @@ func _physics_process(delta: float) -> void:
 			and is_zero_approx(lean_input) and input_dir.y < 0.0
 	var target_speed: float = walk_speed
 	if is_crouching:
-		target_speed = crouch_speed
+		# 낮은 천장 아래에서 허리를 편 만큼 걷기 속도에 가까워진다.
+		target_speed = lerpf(crouch_speed, walk_speed, crouch_stand_ratio())
 	elif is_sprinting:
 		target_speed = sprint_speed
 	# 공중에서는 땅을 떠날 때의 속도를 쓴다 (방향은 바꿀 수 있음).
@@ -211,8 +234,11 @@ func _physics_process(delta: float) -> void:
 		_stair_timer -= delta
 		target_speed *= stair_speed_factor
 	var target_velocity: Vector3 = direction * target_speed
-	velocity.x = move_toward(velocity.x, target_velocity.x, acceleration * delta)
-	velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * delta)
+	var rate: float = deceleration if direction == Vector3.ZERO else acceleration
+	var speed_before: float = Vector2(velocity.x, velocity.z).length()
+	velocity.x = move_toward(velocity.x, target_velocity.x, rate * delta)
+	velocity.z = move_toward(velocity.z, target_velocity.z, rate * delta)
+	_update_brake_pitch(delta, speed_before - Vector2(velocity.x, velocity.z).length())
 
 	var fall_speed: float = -velocity.y
 	var was_on_floor: bool = is_on_floor()
@@ -321,36 +347,61 @@ func _update_head_bob(delta: float) -> void:
 	var sideways: float = global_basis.x.dot(velocity) / walk_speed if walk_speed > 0.0 else 0.0
 	sideways = clampf(sideways, -STRAFE_TILT_MAX, STRAFE_TILT_MAX)
 	strafe_tilt = lerpf(strafe_tilt, sideways, 1.0 - exp(-strafe_tilt_speed * delta))
-	_camera_shake.set_movement(offset, -_bob_amplitude.z * side - deg_to_rad(strafe_roll_degrees) * strafe_tilt)
+	_camera_shake.set_movement(offset, -_bob_amplitude.z * side - deg_to_rad(strafe_roll_degrees) * strafe_tilt, _brake_pitch)
 	if moving:
 		_bob_phase += delta / interval
 
 
 ## 웅크리기. 바닥에서는 머리 쪽을 줄이고(눈높이가 천천히 내려감), 공중에서는 다리를 접어 발 쪽을 줄인다
 ## (몸을 줄어든 만큼 올리고 Head를 같은 만큼 내려 카메라가 점프 궤적 그대로 간다. 발이 높아져 더 높은 곳에 올라설 수 있다).
+## 바닥에서 Ctrl을 뗐는데 다 일어설 수 없으면 천장 아래 headroom_margin까지 허리를 편다 (천장이 낮아지면 다시 숙인다).
 func _update_crouch(delta: float) -> void:
 	var wants_crouch: bool = Input.is_action_pressed("crouch") and not _input_blocked()
-	var legs: float = stand_height - crouch_height
-	if wants_crouch and not is_crouching:
+	if wants_crouch and (not is_crouching or crouch_body_height > crouch_height):
+		var tuck: float = (stand_height if not is_crouching else crouch_body_height) - crouch_height
 		is_crouching = true
 		if not is_on_floor():
 			# 줄어든 몸은 원래 몸의 위쪽 부분이라 늘 빈자리다.
-			global_position.y += legs
-			_head.position.y -= legs
-		_apply_body_height(crouch_height)
+			global_position.y += tuck
+			_head.position.y -= tuck
+		_set_crouch_height(crouch_height)
 	elif not wants_crouch and is_crouching:
+		var legs: float = stand_height - crouch_body_height
 		if is_on_floor():
 			if _can_stand():
 				is_crouching = false
 				_apply_body_height(stand_height)
+			else:
+				_fit_to_ceiling()
 		elif _can_stand(-legs):
 			# 공중에서 다리를 편다 (다리 편 몸 자리가 막혀 있으면 웅크린 채 내려가다 자리가 생기면 편다).
 			is_crouching = false
 			global_position.y -= legs
 			_head.position.y += legs
 			_apply_body_height(stand_height)
-	var target_eye: float = crouch_eye_height if is_crouching else stand_eye_height
+	var target_eye: float = lerpf(crouch_eye_height, stand_eye_height, crouch_stand_ratio()) if is_crouching else stand_eye_height
 	_head.position.y = lerpf(_head.position.y, target_eye, clampf(crouch_transition_speed * delta, 0.0, 1.0))
+
+
+## 웅크린 몸이 얼마나 펴졌는지 (0 끝까지 웅크림 ~ 1 서 있음).
+func crouch_stand_ratio() -> float:
+	if not is_crouching:
+		return 1.0
+	return clampf((crouch_body_height - crouch_height) / (stand_height - crouch_height), 0.0, 1.0)
+
+
+func _set_crouch_height(height: float) -> void:
+	crouch_body_height = height
+	_apply_body_height(height)
+
+
+## HeadroomCast를 웅크린 몸 꼭대기에서 위로 밀어 천장까지 높이를 재고, 천장 아래 headroom_margin까지 몸을 맞춘다.
+func _fit_to_ceiling() -> void:
+	_headroom_cast.force_shapecast_update()
+	var free_height: float = crouch_height + _headroom_cast.get_closest_collision_safe_fraction() * (stand_height - crouch_height)
+	var height: float = clampf(free_height - headroom_margin, crouch_height, stand_height)
+	if absf(height - crouch_body_height) > 0.01:
+		_set_crouch_height(height)
 
 
 func _apply_body_height(height: float) -> void:
@@ -435,3 +486,15 @@ func _lean_room(side: float) -> float:
 		return lean_offset
 	var distance: float = _lean_ray.global_position.distance_to(_lean_ray.get_collision_point())
 	return clampf(distance - lean_wall_margin, 0.0, lean_offset)
+
+
+## 급정거 쏠림: 이번 프레임에 줄어든 수평 속도(speed_drop, m/s)로 감속 세기를 재서, 숙일 목표 각도를 정하고
+## 덜 감쇠된 스프링으로 따라간다. 감속이 끝나면 목표가 0이 되어 살짝 넘어갔다 돌아온다. 공중에서는 숙이지 않는다.
+func _update_brake_pitch(delta: float, speed_drop: float) -> void:
+	var braking: float = 0.0
+	if is_on_floor() and speed_drop > 0.0 and deceleration > 0.0:
+		braking = clampf(speed_drop / delta / deceleration, 0.0, 1.0)
+	var target: float = -deg_to_rad(brake_pitch_max_degrees) * braking
+	var w: float = brake_spring_speed
+	_brake_pitch_velocity += (w * w * (target - _brake_pitch) - 2.0 * brake_spring_damping * w * _brake_pitch_velocity) * delta
+	_brake_pitch += _brake_pitch_velocity * delta
