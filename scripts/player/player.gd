@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
 ## 1인칭 플레이어 이동: 걷기, 달리기, 웅크리기, 점프, 무릎 높이 턱 오르기, 마우스 시점,
-## 걸음 흔들림, 옆걸음 기울기, 착지 무릎 굽힘. (옛 프로젝트 player.gd에서 이동 부분만 가져옴)
+## 걸음 흔들림, 옆걸음 기울기, Q/E 기울이기, 착지 무릎 굽힘. (옛 프로젝트 player.gd에서 이동 부분만 가져옴)
 ## 가파른 비탈(floor_max_angle 45도 넘음)은 Godot 기본 동작대로 벽으로 막고, 그 위에 서면 중력으로 미끄러져 내려온다.
 ## 걸음과 착지마다 NoiseBus로 소음을 보낸다. 콘솔(DevConsole)의 noclip, player_speed를 받는다.
 ## 발소리, 스테미나, 체력, 무기는 진행표 다음 단계에서 붙인다.
@@ -39,7 +39,7 @@ extends CharacterBody3D
 
 @export_group("Crouch")
 @export var stand_height: float = 1.8
-@export var crouch_height: float = 1.0
+@export var crouch_height: float = 0.9
 @export var stand_eye_height: float = 1.6
 @export var crouch_eye_height: float = 0.85
 @export var crouch_transition_speed: float = 8.0
@@ -48,6 +48,15 @@ extends CharacterBody3D
 ## 기본 감도 (옵션창 마우스 감도 배율을 곱함).
 @export var mouse_sensitivity: float = 0.0025
 @export var max_pitch_degrees: float = 89.0
+
+@export_group("Lean")
+## Q/E로 기울일 때 눈(Head)이 옆으로 옮겨가는 거리(m)와 화면이 기우는 각도(도).
+@export var lean_offset: float = 0.35
+@export var lean_roll_degrees: float = 12.0
+## 기울이거나 돌아오는 데 걸리는 시간(초). 처음엔 빠르고 끝에서 부드럽게 멈춘다 (이 시간에 약 95%).
+@export var lean_time: float = 0.35
+## 기울이는 쪽에 벽이 있으면 눈이 벽에서 이 거리(m) 앞에서 멈춘다.
+@export var lean_wall_margin: float = 0.2
 
 @export_group("Head Bob")
 ## 한 걸음 시간(초). 걸음 흔들림의 박자 (나중에 발소리와 소음도 이 박자를 쓴다).
@@ -99,6 +108,10 @@ var last_noise_radius: float = 0.0
 
 var _was_on_floor: bool = true
 var _stair_timer: float = 0.0
+## 공중에서 쓰는 목표 속도: 땅을 떠날 때의 목표 속도 (공중에서 웅크리거나 달리기 키를 떼도 줄지 않는다).
+var _air_speed: float = 0.0
+## 지금 기운 거리(m, 음수 왼쪽).
+var _lean: float = 0.0
 var _bob_phase: float = 0.0
 var _bob_amplitude: Vector3 = Vector3.ZERO
 var _was_bobbing: bool = false
@@ -112,6 +125,10 @@ var _base_crouch_speed: float = 0.0
 @onready var _collision: CollisionShape3D = $CollisionShape3D
 @onready var _body_shape: CylinderShape3D = _collision.shape as CylinderShape3D
 @onready var _camera: Camera3D = $Head/CameraShake/Camera3D
+## 일어설 자리 확인 (ShapeCast3D, 평소 꺼 둠). 서 있는 키 원기둥을 그 자리에 놓고 막힌 곳이 있는지 본다.
+@onready var _stand_check: ShapeCast3D = $StandCheck
+## 기울일 자리 확인 (RayCast3D, 평소 꺼 둠). 눈높이에서 옆으로 쏴 벽까지 거리를 잰다.
+@onready var _lean_ray: RayCast3D = $LeanRay
 
 
 func _ready() -> void:
@@ -123,6 +140,10 @@ func _ready() -> void:
 	_apply_body_height(stand_height)
 	_head.position.y = stand_eye_height
 	floor_snap_length = max_step_height
+	(_stand_check.shape as CylinderShape3D).height = stand_height
+	_stand_check.position.y = stand_height * 0.5 + 0.05
+	_stand_check.collision_mask = collision_mask
+	_lean_ray.collision_mask = collision_mask
 	_camera.fov = Settings.fov
 	Settings.changed.connect(_on_settings_changed)
 
@@ -163,19 +184,28 @@ func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	elif Input.is_action_just_pressed("jump") and not is_crouching and not _input_blocked():
+	elif Input.is_action_just_pressed("jump") and not _input_blocked():
 		velocity.y = jump_velocity
 
 	var input_dir: Vector2 = Vector2.ZERO if _input_blocked() \
 			else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
-	# 앞으로 갈 때만 달린다.
-	is_sprinting = Input.is_action_pressed("sprint") and not _input_blocked() and not is_crouching and input_dir.y < 0.0
+	var lean_input: float = 0.0 if _input_blocked() \
+			else Input.get_action_strength("lean_right") - Input.get_action_strength("lean_left")
+	_update_lean(delta, lean_input)
+	# 앞으로 갈 때만 달린다. 기울이는 동안은 달리지 않는다.
+	is_sprinting = Input.is_action_pressed("sprint") and not _input_blocked() and not is_crouching \
+			and is_zero_approx(lean_input) and input_dir.y < 0.0
 	var target_speed: float = walk_speed
 	if is_crouching:
 		target_speed = crouch_speed
 	elif is_sprinting:
 		target_speed = sprint_speed
+	# 공중에서는 땅을 떠날 때의 속도를 쓴다 (방향은 바꿀 수 있음).
+	if is_on_floor():
+		_air_speed = target_speed
+	else:
+		target_speed = _air_speed
 	# 계단(턱)을 오르는 중이면 느려진다.
 	if _stair_timer > 0.0:
 		_stair_timer -= delta
@@ -296,14 +326,29 @@ func _update_head_bob(delta: float) -> void:
 		_bob_phase += delta / interval
 
 
+## 웅크리기. 바닥에서는 머리 쪽을 줄이고(눈높이가 천천히 내려감), 공중에서는 다리를 접어 발 쪽을 줄인다
+## (몸을 줄어든 만큼 올리고 Head를 같은 만큼 내려 카메라가 점프 궤적 그대로 간다. 발이 높아져 더 높은 곳에 올라설 수 있다).
 func _update_crouch(delta: float) -> void:
 	var wants_crouch: bool = Input.is_action_pressed("crouch") and not _input_blocked()
+	var legs: float = stand_height - crouch_height
 	if wants_crouch and not is_crouching:
 		is_crouching = true
+		if not is_on_floor():
+			# 줄어든 몸은 원래 몸의 위쪽 부분이라 늘 빈자리다.
+			global_position.y += legs
+			_head.position.y -= legs
 		_apply_body_height(crouch_height)
-	elif not wants_crouch and is_crouching and _can_stand():
-		is_crouching = false
-		_apply_body_height(stand_height)
+	elif not wants_crouch and is_crouching:
+		if is_on_floor():
+			if _can_stand():
+				is_crouching = false
+				_apply_body_height(stand_height)
+		elif _can_stand(-legs):
+			# 공중에서 다리를 편다 (다리 편 몸 자리가 막혀 있으면 웅크린 채 내려가다 자리가 생기면 편다).
+			is_crouching = false
+			global_position.y -= legs
+			_head.position.y += legs
+			_apply_body_height(stand_height)
 	var target_eye: float = crouch_eye_height if is_crouching else stand_eye_height
 	_head.position.y = lerpf(_head.position.y, target_eye, clampf(crouch_transition_speed * delta, 0.0, 1.0))
 
@@ -313,17 +358,14 @@ func _apply_body_height(height: float) -> void:
 	_collision.position.y = height * 0.5
 
 
-## 서 있는 높이의 원기둥을 놓아보고, 머리 위에 막힌 곳이 없을 때만 true.
-func _can_stand() -> bool:
-	var test_shape := CylinderShape3D.new()
-	test_shape.radius = _body_shape.radius * 0.9
-	test_shape.height = stand_height
-	var params := PhysicsShapeQueryParameters3D.new()
-	params.shape = test_shape
-	params.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (stand_height * 0.5 + 0.05))
-	params.exclude = [get_rid()]
-	params.collision_mask = collision_mask
-	return get_world_3d().direct_space_state.intersect_shape(params, 1).is_empty()
+## 서 있는 키 원기둥(StandCheck)을 발 높이 + feet_offset에 놓아보고, 막힌 곳이 없을 때만 true.
+## 바닥에서 일어설 때는 0(머리 위 확인), 공중에서 다리를 펼 때는 -(서 있는 키 - 웅크린 키)(발밑 확인).
+func _can_stand(feet_offset: float = 0.0) -> bool:
+	var base_y: float = stand_height * 0.5 + 0.05
+	_stand_check.position.y = base_y + feet_offset
+	_stand_check.force_shapecast_update()
+	_stand_check.position.y = base_y
+	return not _stand_check.is_colliding()
 
 
 ## 걷기 속도(m/s)를 바꾼다 (콘솔 player_speed). 달리기, 웅크려 걷기는 처음 비율대로 함께 바뀐다. 노클립 속도도 같은 비율.
@@ -368,3 +410,28 @@ func _noclip_move(delta: float) -> void:
 	_head.position.y = lerpf(_head.position.y, stand_eye_height, clampf(crouch_transition_speed * delta, 0.0, 1.0))
 	_was_on_floor = false
 	_camera_shake.set_movement(Vector3.ZERO, 0.0)
+
+
+## Q/E 기울이기: 눈(Head)을 옆으로 옮기고 같은 쪽으로 기울인다. 둘 다 누르면 0.
+## 기울이는 쪽에 벽이 있으면 벽 앞 lean_wall_margin까지만 옮긴다.
+func _update_lean(delta: float, lean_input: float) -> void:
+	var side: float = signf(lean_input)
+	var target: float = side * _lean_room(side) if side != 0.0 else 0.0
+	# 지수 감쇠로 따라간다: 처음 빠르고 끝에서 부드럽고, 중간에 방향이 바뀌어도 이어진다. lean_time에 약 95%.
+	var rate: float = 3.0 / lean_time if lean_time > 0.0 else 1000.0
+	_lean = lerpf(_lean, target, 1.0 - exp(-rate * delta))
+	_head.position.x = _lean
+	# 왼쪽(음수)으로 기울면 rotation.z 양수(화면이 왼쪽으로 기움).
+	_head.rotation.z = -deg_to_rad(lean_roll_degrees) * (_lean / lean_offset) if lean_offset > 0.0 else 0.0
+
+
+## 기울이는 쪽(side: -1 왼쪽, 1 오른쪽)으로 눈을 옮길 수 있는 거리. LeanRay를 눈높이에서 옆으로 쏴 벽까지 거리를 잰다.
+func _lean_room(side: float) -> float:
+	var reach: float = lean_offset + lean_wall_margin
+	_lean_ray.position = Vector3(0.0, _head.position.y, 0.0)
+	_lean_ray.target_position = Vector3(side * reach, 0.0, 0.0)
+	_lean_ray.force_raycast_update()
+	if not _lean_ray.is_colliding():
+		return lean_offset
+	var distance: float = _lean_ray.global_position.distance_to(_lean_ray.get_collision_point())
+	return clampf(distance - lean_wall_margin, 0.0, lean_offset)
