@@ -1,0 +1,49 @@
+keys,ko,en
+CONSOLE_PLACEHOLDER,명령 입력 (help),Enter command (help)
+CONSOLE_WELCOME,콘솔: help로 명령 목록을 본다.,Console: type help for the command list.
+CONSOLE_HELP_FPS,"fps [1 | 0]: 화면 오른쪽 위 FPS와 프레임 시간(ms) 켜기/끄기","fps [1 | 0]: show/hide FPS and frame time (ms) at the top right"
+CONSOLE_HELP_NOCLIP,"noclip: 노클립 켜기/끄기 (벽 통과, 날기: Space 위, Ctrl 아래, Shift x3)","noclip: toggle noclip (pass through walls, fly: Space up, Ctrl down, Shift x3)"
+CONSOLE_HELP_SPEED,"player_speed [m/s | reset]: 걷기 속도 보기/바꾸기/되돌리기 (달리기, 웅크리기도 같은 비율). 예: player_speed 10","player_speed [m/s | reset]: show/set/reset walk speed (sprint and crouch scale with it). e.g. player_speed 10"
+CONSOLE_HELP_LANG,"lang [ko | en]: 언어 보기/바꾸기","lang [ko | en]: show/change language"
+CONSOLE_HELP_CLEAR,clear: 기록 지우기,clear: clear the log
+CONSOLE_ON,켜짐,on
+CONSOLE_OFF,꺼짐,off
+CONSOLE_FPS_STATE,FPS 표시 {state},FPS display {state}
+CONSOLE_FPS_USAGE,fps 1 (켜기) 또는 fps 0 (끄기),fps 1 (on) or fps 0 (off)
+CONSOLE_NOCLIP_STATE,노클립 {state},Noclip {state}
+CONSOLE_UNKNOWN,알 수 없는 명령: {command} (help),Unknown command: {command} (help)
+CONSOLE_SPEED_SHOW,player 걷기 속도 {speed} m/s (처음 {base}),player walk speed {speed} m/s (default {base})
+CONSOLE_SPEED_SET,"player 걷기 속도 -> {speed} m/s (달리기 {sprint}, 웅크리기 {crouch})","player walk speed -> {speed} m/s (sprint {sprint}, crouch {crouch})"
+CONSOLE_NOT_NUMBER,숫자가 아님: {value},Not a number: {value}
+CONSOLE_NO_PLAYER,플레이어가 없음,No player
+CONSOLE_LANG_SHOW,"언어: {locale} (있는 언어: {list})","Language: {locale} (available: {list})"
+CONSOLE_LANG_UNKNOWN,"없는 언어: {locale} (있는 언어: {list})","Unknown language: {locale} (available: {list})"
+FPS_LINE,FPS {fps}  ({ms} ms),FPS {fps}  ({ms} ms)
+DEBUG_NOISE_RINGS,소음 링,Noise rings
+DEBUG_STATS,정보,Stats
+DEBUG_FPS,FPS {fps}  (프레임 {ms} ms),FPS {fps}  (frame {ms} ms)
+DEBUG_POSITION,위치 {pos},Position {pos}
+DEBUG_SPEED,속도 {speed} m/s,Speed {speed} m/s
+DEBUG_STATE,상태 {state},State {state}
+DEBUG_LAST_NOISE,마지막 소음 {radius} m,Last noise {radius} m
+STATE_NOCLIP,노클립,Noclip
+STATE_AIR,공중,Airborne
+STATE_CROUCH,웅크리기,Crouching
+STATE_SPRINT,달리기,Sprinting
+STATE_WALK,걷기,Walking
+STATE_IDLE,서 있음,Standing
+MENU_TITLE,일시 정지,Paused
+MENU_RESUME,계속하기,Resume
+MENU_QUIT,게임 종료,Quit Game
+MENU_SETTINGS,설정,Settings
+OPT_MOUSE_SENS,마우스 감도,Mouse Sensitivity
+OPT_FOV,시야각,Field of View
+OPT_MASTER_VOLUME,전체 볼륨,Master Volume
+OPT_WINDOW_MODE,화면 모드,Display Mode
+OPT_WINDOWED,창,Windowed
+OPT_FULLSCREEN,전체 화면,Fullscreen
+OPT_VSYNC,수직 동기화,V-Sync
+OPT_LANGUAGE,언어,Language
+LANG_NAME,한국어,English
+GAME_TITLE,프로젝트 언노운,Project Unknown
+MENU_BACK,뒤로,Back

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/player/camera_shake.gd" id="2_shake"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_panel.tscn" id="3_debug"]
+[ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="4_options"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_player"]
+height = 1.8
+radius = 0.2
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CylinderShape3D_player")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="CameraShake" type="Node3D" parent="Head"]
+script = ExtResource("2_shake")
+
+[node name="Camera3D" type="Camera3D" parent="Head/CameraShake"]
+current = true
+
+[node name="DebugLayer" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="DebugPanel" parent="DebugLayer" instance=ExtResource("3_debug")]
+
+[node name="OptionsMenu" parent="." instance=ExtResource("4_options")]

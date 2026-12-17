@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/options_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_window.tscn" id="2_settings"]
+
+[node name="OptionsMenu" type="CanvasLayer"]
+layer = 80
+script = ExtResource("1_menu")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Root/Center/Panel"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "MENU_TITLE"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Root/Center/Panel/Column"]
+layout_mode = 2
+text = "MENU_RESUME"
+
+[node name="Settings" type="Button" parent="Root/Center/Panel/Column"]
+layout_mode = 2
+text = "MENU_SETTINGS"
+
+[node name="Quit" type="Button" parent="Root/Center/Panel/Column"]
+layout_mode = 2
+text = "MENU_QUIT"
+
+[node name="SettingsWindow" parent="Root" instance=ExtResource("2_settings")]
+visible = false
