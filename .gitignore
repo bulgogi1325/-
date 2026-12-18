@@ -1,3 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# 개발 규칙과 기획 문서 (저장소에 올리지 않음)
+/CLAUDE.md
+/PRD.md
+/ART_STYLE.md
+/PROGRESS.md
+/PROGRESS_ARCHIVE.md
