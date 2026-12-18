@@ -39,6 +39,7 @@ const TRAUMA_AXIS_OFFSET: float = 1000.0
 var _movement_position: Vector3 = Vector3.ZERO
 var _movement_roll: float = 0.0
 var _movement_pitch: float = 0.0
+var _movement_yaw: float = 0.0
 # 반동 레이어
 var _recoil_rotation: Vector3 = Vector3.ZERO
 var _fire_roll_kick: float = 0.0
@@ -79,11 +80,12 @@ static func aim_transform(camera: Camera3D) -> Transform3D:
 	return camera.global_transform
 
 
-## 이동 레이어: 위치 흔들림(m), 롤(라디안), 위아래 숙임(라디안, 음수 아래).
-func set_movement(offset: Vector3, roll: float, pitch: float = 0.0) -> void:
+## 이동 레이어: 위치 흔들림(m), 롤(라디안), 위아래 숙임(라디안, 음수 아래), 좌우(라디안, 양수 왼쪽).
+func set_movement(offset: Vector3, roll: float, pitch: float = 0.0, yaw: float = 0.0) -> void:
 	_movement_position = offset
 	_movement_roll = roll
 	_movement_pitch = pitch
+	_movement_yaw = yaw
 
 
 ## 반동 레이어: 무기 반동 회전(라디안, x 위로 튐, y 좌우, z 기울어짐). 무기가 매 프레임 넘긴다.
@@ -145,7 +147,7 @@ func _process(delta: float) -> void:
 	_impact_shake_strength *= exp(-impact_shake_decay * delta)
 	var dip: float = _land_dip(delta)
 	position = _movement_position + _impact_position + shake + Vector3(0.0, -_dip_depth * dip, 0.0)
-	rotation = _recoil_rotation + _impact_rotation + Vector3(_movement_pitch - _dip_pitch * dip, 0.0, _movement_roll + _fire_roll(delta)) + _trauma_rotation(delta)
+	rotation = _recoil_rotation + _impact_rotation + Vector3(_movement_pitch - _dip_pitch * dip, _movement_yaw, _movement_roll + _fire_roll(delta)) + _trauma_rotation(delta)
 
 
 ## 트라우마 흔들림 회전(라디안). 세기는 트라우마의 제곱, 모양은 축마다 다른 노이즈. 값을 구한 뒤 트라우마를 줄인다.

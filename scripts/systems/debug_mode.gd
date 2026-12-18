@@ -1,7 +1,7 @@
 extends Node
 ## 디버그 모드 (오토로드: DebugMode). F3(debug_toggle)으로 켜고 끈다. 처음에는 꺼져 있다.
 ## 에디터에서 실행할 때(디버그 빌드)만 켤 수 있다. 켜지면 화면 위에 버튼 줄(DebugPanel)이 뜨고,
-## 버튼으로 소음 링과 정보 표시를 따로 켜고 끈다. 디버그 모드가 꺼져 있으면 모두 보이지 않는다.
+## 정보 표시는 바로 뜨고, 버튼으로 소음 표시를 켜고 끈다. 디버그 모드가 꺼져 있으면 모두 보이지 않는다.
 ## 디버그 모드가 켜진 동안 Alt(debug_cursor)를 누르고 있으면 마우스 커서가 나와 버튼을 누를 수 있고, 떼면 다시 숨는다.
 ## (탄도 줄, 충돌 선, 적 머리 위 글자는 그 시스템을 가져올 때 여기에 버튼을 더한다)
 
@@ -13,9 +13,8 @@ signal options_changed
 const BLOCK_MARK_SIZE: float = 0.04
 
 var enabled: bool = false
-## 버튼별 켜짐: 소음 링, 정보 표시.
-var noise_rings: bool = true
-var show_stats: bool = true
+## 버튼별 켜짐: 소음 표시.
+var noise: bool = true
 
 ## Alt로 커서를 꺼낸 상태인지. 뗄 때 이 경우에만 마우스를 다시 잡는다.
 var _cursor_shown: bool = false
@@ -51,9 +50,9 @@ func block_mark_lines(from: Vector3, to: Vector3) -> PackedVector3Array:
 	return PackedVector3Array([to - a, to + a, to - b, to + b])
 
 
-## 소음 링을 그릴지 (디버그 모드와 버튼 모두 켜짐).
-func draws_noise_rings() -> bool:
-	return enabled and noise_rings
+## 소음을 그릴지 (디버그 모드와 버튼 모두 켜짐).
+func draws_noise() -> bool:
+	return enabled and noise
 
 
 func set_enabled(value: bool) -> void:
@@ -61,11 +60,6 @@ func set_enabled(value: bool) -> void:
 	toggled.emit(enabled)
 
 
-func set_noise_rings(value: bool) -> void:
-	noise_rings = value
-	options_changed.emit()
-
-
-func set_show_stats(value: bool) -> void:
-	show_stats = value
+func set_noise(value: bool) -> void:
+	noise = value
 	options_changed.emit()

@@ -19,17 +19,11 @@ offset_top = 8.0
 offset_right = 400.0
 offset_bottom = 39.0
 
-[node name="NoiseRings" type="Button" parent="Buttons"]
+[node name="Noise" type="Button" parent="Buttons"]
 layout_mode = 2
 focus_mode = 0
 toggle_mode = true
-text = "DEBUG_NOISE_RINGS"
-
-[node name="Stats" type="Button" parent="Buttons"]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "DEBUG_STATS"
+text = "DEBUG_NOISE"
 
 [node name="StatsLabel" type="Label" parent="."]
 layout_mode = 0

@@ -2,7 +2,7 @@ extends Control
 ## 디버그 버튼 줄과 정보 표시. 디버그 모드(DebugMode, F3)가 켜져 있을 때만 보인다.
 ## 버튼은 누를 때마다 켜짐/꺼짐이 바뀌고, 켜진 버튼은 눌린 모양이다. 커서는 Alt를 누르는 동안 나온다(DebugMode).
 ## 화면 글자는 번역 키(data/translations/text.csv)로 쓴다.
-## 정보는 정보 버튼이 켜져 있을 때 stats_interval초마다 갱신한다.
+## 정보는 디버그 모드가 켜지면 바로 보이고 stats_interval초마다 갱신한다.
 
 ## 플레이어 (이 패널은 플레이어 씬 안 DebugLayer 아래에 있다).
 @export var player_path: NodePath = ^"../.."
@@ -12,16 +12,13 @@ extends Control
 var _stats_timer: float = 0.0
 
 @onready var _player: Player = get_node_or_null(player_path) as Player
-@onready var _noise_button: Button = $Buttons/NoiseRings
-@onready var _stats_button: Button = $Buttons/Stats
+@onready var _noise_button: Button = $Buttons/Noise
 @onready var _stats_label: Label = $StatsLabel
 
 
 func _ready() -> void:
-	_noise_button.button_pressed = DebugMode.noise_rings
-	_stats_button.button_pressed = DebugMode.show_stats
-	_noise_button.toggled.connect(DebugMode.set_noise_rings)
-	_stats_button.toggled.connect(DebugMode.set_show_stats)
+	_noise_button.button_pressed = DebugMode.noise
+	_noise_button.toggled.connect(DebugMode.set_noise)
 	DebugMode.toggled.connect(_on_debug_changed.unbind(1))
 	DebugMode.options_changed.connect(_on_debug_changed)
 	_on_debug_changed()
@@ -29,12 +26,11 @@ func _ready() -> void:
 
 func _on_debug_changed() -> void:
 	visible = DebugMode.enabled
-	_stats_label.visible = DebugMode.show_stats
 	_stats_timer = 0.0
 
 
 func _process(delta: float) -> void:
-	if not visible or not _stats_label.visible:
+	if not visible:
 		return
 	_stats_timer -= delta
 	if _stats_timer > 0.0:

@@ -19,8 +19,7 @@ CONSOLE_NO_PLAYER,플레이어가 없음,No player
 CONSOLE_LANG_SHOW,"언어: {locale} (있는 언어: {list})","Language: {locale} (available: {list})"
 CONSOLE_LANG_UNKNOWN,"없는 언어: {locale} (있는 언어: {list})","Unknown language: {locale} (available: {list})"
 FPS_LINE,FPS {fps}  ({ms} ms),FPS {fps}  ({ms} ms)
-DEBUG_NOISE_RINGS,소음 링,Noise rings
-DEBUG_STATS,정보,Stats
+DEBUG_NOISE,소음,Noise
 DEBUG_FPS,FPS {fps}  (프레임 {ms} ms),FPS {fps}  (frame {ms} ms)
 DEBUG_POSITION,위치 {pos},Position {pos}
 DEBUG_SPEED,속도 {speed} m/s,Speed {speed} m/s
