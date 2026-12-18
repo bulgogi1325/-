@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/physics_prop.gd" id="1_prop"]
+[ext_resource type="Resource" path="res://data/props/aluminum_can.tres" id="2_stats"]
+
+[sub_resource type="CylinderShape3D" id="Shape_prop"]
+height = 0.24
+radius = 0.07
+
+[sub_resource type="CylinderMesh" id="Mesh_prop"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.24
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_prop"]
+albedo_color = Color(0.75,0.77,0.8, 1)
+roughness = 0.6
+
+[node name="AluminumCan" type="RigidBody3D"]
+script = ExtResource("1_prop")
+stats = ExtResource("2_stats")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_prop")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_prop")
+surface_material_override/0 = SubResource("Mat_prop")

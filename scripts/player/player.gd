@@ -309,7 +309,9 @@ func _physics_process(delta: float) -> void:
 	if StepClimber.try_step_up(self, delta, max_step_height + STEP_TOLERANCE) > 0.0:
 		_stair_timer = stair_slow_time
 		_stair_factor = stair_up_speed_factor
+	var move_velocity: Vector3 = velocity
 	move_and_slide()
+	_push_bodies(move_velocity)
 	_step_down(was_on_floor)
 	_smooth_step(was_on_floor, y_before)
 	_update_landing(fall_speed)
@@ -332,6 +334,25 @@ func _step_down(was_on_floor: bool) -> void:
 	global_position.y = _step_down_ray.get_collision_point().y
 	velocity.y = 0.0
 	apply_floor_snap()
+
+
+## 몸으로 물리 물건(RigidBody3D)을 민다. CharacterBody3D는 기본으로 물건을 벽처럼 여겨 밀지 않으므로,
+## 부딪힌 방향(수평)으로 물건이 내 속도만큼 움직이도록 모자란 만큼만 충격을 준다 (무게만큼 힘이 든다).
+func _push_bodies(move_velocity: Vector3) -> void:
+	for i: int in get_slide_collision_count():
+		var collision: KinematicCollision3D = get_slide_collision(i)
+		var body := collision.get_collider() as RigidBody3D
+		if body == null:
+			continue
+		var push_dir: Vector3 = -collision.get_normal()
+		push_dir.y = 0.0
+		if push_dir.length_squared() < 0.0001:
+			continue
+		push_dir = push_dir.normalized()
+		var my_speed: float = maxf(Vector3(move_velocity.x, 0.0, move_velocity.z).dot(push_dir), 0.0)
+		var missing: float = my_speed - body.linear_velocity.dot(push_dir)
+		if missing > 0.0:
+			body.apply_impulse(push_dir * missing * body.mass, collision.get_position() - body.global_position)
 
 
 func _smooth_step(was_on_floor: bool, y_before: float) -> void:

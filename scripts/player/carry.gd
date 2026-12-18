@@ -1,0 +1,241 @@
+class_name Carry
+extends Node
+## 물리 물건 들기, 돌리기, 던지기. 맵의 어떤 RigidBody3D든 따로 코드 없이 된다 (carry_max_mass 이하, freeze 아닌 것).
+## F(interact)를 carry_hold_time초 동안 누르고 있으면 화면 가운데(AimRay)가 가리킨 물건을 든다.
+## 든 물건은 카메라 정면에 떠서 시선을 따라온다 (물리 속도로 끌어당겨 벽은 뚫지 않는다). 몸과는 부딪히지 않는다.
+## 들고 있을 때: F 한 번 -> 내려놓기, 마우스 왼쪽(fire) -> 던지기, 오른쪽(aim)을 누른 채 마우스 이동 -> 돌리기(시점은 그대로).
+## 너무 멀어지면(벽에 걸림) 저절로 놓는다.
+## 물건에 is_held 속성이 있으면(PhysicsProp) 들고 있는 동안 true로 둔다. PropStats가 있으면 hold_distance를 쓴다.
+
+## 들 수 있는 물건이 이 거리(m) 안, 시선에서 near_angle_degrees 안에 보이면(벽에 안 가림) 화면 가운데에 점을 띄운다.
+@export var near_distance: float = 2.5
+@export var near_angle_degrees: float = 10.0
+## F를 누르고 있어야 하는 시간(초).
+@export var carry_hold_time: float = 0.3
+## 이보다 무거운 물건(kg)은 들지 못한다.
+@export var carry_max_mass: float = 40.0
+## 데이터가 없는 물건의 눈앞 거리 = 물건 반지름(충돌 모양 크기) + 이 값(m).
+@export var hold_margin: float = 0.5
+## 든 물건을 자리로 끌어당기는 세기(1/초). 무게감: 따라오는 최대 속도 = carry_speed_strength / 무게 (follow_max_speed까지),
+## 속도를 바꾸는 가속도 = carry_force / 무게 (m/s², 가벼운 물건은 바로 따라온다). 무거울수록 시선을 휘두르면 뒤처져 따라온다.
+@export var follow_gain: float = 15.0
+@export var follow_max_speed: float = 12.0
+@export var carry_speed_strength: float = 60.0
+@export var carry_force: float = 300.0
+## 든 물건을 목표 방향으로 돌리는 세기(1/초). 최대 회전 속도(라디안/초) = turn_strength / 무게, turn_max_speed까지.
+@export var turn_gain: float = 15.0
+@export var turn_max_speed: float = 20.0
+@export var turn_strength: float = 40.0
+## 든 물건이 자리에서 이만큼(m) 넘게 떨어지면 놓는다.
+@export var drop_distance: float = 3.0
+## 돌리기: 마우스 1픽셀당 라디안.
+@export var rotate_sensitivity: float = 0.005
+## 던지는 속도(m/s) = throw_strength / 무게, throw_max_speed까지. 빠를수록 throw_up_speed만큼 살짝 위로, throw_spin만큼 돈다.
+@export var throw_strength: float = 40.0
+@export var throw_max_speed: float = 12.0
+@export var throw_up_speed: float = 1.5
+@export var throw_spin: float = 8.0
+## 던질 때 회전 축을 앞으로 구르는 축에서 무작위로 이만큼(0~1) 비튼다. 실제로 던질 때처럼 조금씩 다르게 돈다.
+@export var throw_spin_wobble: float = 0.5
+@export var aim_ray_path: NodePath = ^"../Head/CameraShake/Camera3D/AimRay"
+@export var progress_bar_path: NodePath = ^"../Hud/CarryProgress"
+@export var center_dot_path: NodePath = ^"../Hud/CenterDot"
+
+var held: RigidBody3D = null
+
+var _hold_time: float = 0.0
+var _target: RigidBody3D = null
+var _hold_distance: float = 1.0
+## 든 물건의 방향 (몸 기준). 몸을 돌려도 몸 기준으로 그대로 유지한다.
+var _hold_basis: Basis = Basis.IDENTITY
+var _held_gravity_scale: float = 1.0
+
+@onready var _player: CharacterBody3D = get_parent() as CharacterBody3D
+@onready var _aim_ray: RayCast3D = get_node(aim_ray_path) as RayCast3D
+@onready var _camera: Camera3D = _aim_ray.get_parent() as Camera3D
+@onready var _progress: ProgressBar = get_node(progress_bar_path) as ProgressBar
+@onready var _center_dot: Control = get_node(center_dot_path) as Control
+
+
+func _ready() -> void:
+	_aim_ray.add_exception(_player)
+	_progress.visible = false
+	_center_dot.visible = false
+
+
+## 들고 있는 동안 오른쪽 버튼을 누른 채 마우스를 움직이면 물건을 돌리고, 시점 회전(Player)으로 넘기지 않는다.
+func _unhandled_input(event: InputEvent) -> void:
+	if held == null or _blocked():
+		return
+	if event is InputEventMouseMotion and Input.is_action_pressed(&"aim"):
+		_rotate_held((event as InputEventMouseMotion).relative)
+		get_viewport().set_input_as_handled()
+
+
+func _physics_process(delta: float) -> void:
+	var blocked: bool = _blocked()
+	if held:
+		if not is_instance_valid(held):
+			held = null
+		elif not blocked and Input.is_action_just_pressed(&"interact"):
+			drop()
+		elif not blocked and Input.is_action_just_pressed(&"fire"):
+			throw()
+		else:
+			_follow(delta)
+		_set_progress(0.0)
+		_center_dot.visible = false
+		return
+	_center_dot.visible = _target != null or _has_near_item()
+	_update_pick(not blocked and Input.is_action_pressed(&"interact"), delta)
+
+
+func _blocked() -> bool:
+	return DevConsole.is_open or get_tree().paused
+
+
+func _update_pick(holding_key: bool, delta: float) -> void:
+	var target: RigidBody3D = null
+	_aim_ray.force_raycast_update()
+	if _aim_ray.is_colliding():
+		target = _aim_ray.get_collider() as RigidBody3D
+		if target and not _can_carry(target):
+			target = null
+	if not holding_key or target == null or target != _target:
+		_hold_time = 0.0
+	_target = target
+	if holding_key and target:
+		_hold_time += delta
+		if _hold_time >= carry_hold_time:
+			_pick_up(target)
+			return
+	_set_progress(_hold_time / carry_hold_time if holding_key and target else 0.0)
+
+
+func _pick_up(item: RigidBody3D) -> void:
+	held = item
+	_hold_time = 0.0
+	_hold_distance = _hold_distance_of(item)
+	_hold_basis = (_player.global_basis.orthonormalized().inverse() * item.global_basis.orthonormalized()).orthonormalized()
+	_held_gravity_scale = item.gravity_scale
+	item.gravity_scale = 0.0
+	item.sleeping = false
+	if &"is_held" in item:
+		item.set(&"is_held", true)
+	item.add_collision_exception_with(_player)
+	_player.add_collision_exception_with(item)
+	_set_progress(0.0)
+
+
+## 내려놓기: 지금 움직이는 속도 그대로 떨어진다 (몸 기준 속도는 그 무게의 던지기 속도까지).
+func drop() -> void:
+	if held == null:
+		return
+	if is_instance_valid(held):
+		var own: Vector3 = (held.linear_velocity - _player.velocity).limit_length(_max_release_speed(held))
+		held.linear_velocity = _player.velocity + own
+		held.gravity_scale = _held_gravity_scale
+		if &"is_held" in held:
+			held.set(&"is_held", false)
+		held.remove_collision_exception_with(_player)
+		_player.remove_collision_exception_with(held)
+	held = null
+
+
+## 그 무게로 낼 수 있는 가장 빠른 속도(m/s): 던지기 속도와 같다. 놓을 때 휘두른 속도가 이를 넘지 않게 한다.
+func _max_release_speed(item: RigidBody3D) -> float:
+	return minf(throw_strength / maxf(item.mass, 0.001), throw_max_speed)
+
+
+## 던지기: 보는 방향으로 무게에 맞는 속도와 회전을 주고 놓는다 (내 이동 속도도 더한다).
+func throw() -> void:
+	if held == null:
+		return
+	var item: RigidBody3D = held
+	var speed: float = _max_release_speed(item)
+	var ratio: float = speed / maxf(throw_max_speed, 0.001)
+	var forward: Vector3 = -_camera.global_basis.z
+	drop()
+	item.linear_velocity = forward * speed + Vector3.UP * throw_up_speed * ratio + _player.velocity
+	var wobble: Vector3 = Vector3(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * throw_spin_wobble
+	var axis: Vector3 = (-_camera.global_basis.x + wobble).normalized()
+	item.angular_velocity = axis * throw_spin * ratio * randf_range(0.7, 1.0)
+
+
+func _follow(delta: float) -> void:
+	var target: Vector3 = _camera.global_transform * Vector3(0.0, 0.0, -_hold_distance)
+	var offset: Vector3 = target - held.global_position
+	if offset.length() > drop_distance:
+		drop()
+		return
+	var mass: float = maxf(held.mass, 0.001)
+	var want_velocity: Vector3 = (offset * follow_gain).limit_length(minf(carry_speed_strength / mass, follow_max_speed)) + _player.velocity
+	held.linear_velocity = held.linear_velocity.move_toward(want_velocity, carry_force / mass * delta)
+	# 몸 기준 방향을 따라 돈다.
+	var want: Basis = (_player.global_basis.orthonormalized() * _hold_basis).orthonormalized()
+	var turn: Quaternion = (want * held.global_basis.orthonormalized().inverse()).get_rotation_quaternion()
+	var angle: float = turn.get_angle()
+	if angle > PI:
+		angle -= TAU
+	var spin: Vector3 = turn.get_axis() * angle * turn_gain if absf(angle) > 0.0001 else Vector3.ZERO
+	held.angular_velocity = spin.limit_length(minf(turn_strength / mass, turn_max_speed))
+
+
+## 마우스 움직임(픽셀)만큼 든 물건의 목표 방향을 돌린다: 좌우는 화면 위쪽 축, 위아래는 화면 오른쪽 축.
+func _rotate_held(motion: Vector2) -> void:
+	var view: Basis = _camera.global_basis.orthonormalized()
+	var body: Basis = _player.global_basis.orthonormalized()
+	var world: Basis = body * _hold_basis
+	world = Basis(view.y, motion.x * rotate_sensitivity) * world
+	world = Basis(view.x, motion.y * rotate_sensitivity) * world
+	_hold_basis = (body.inverse() * world).orthonormalized()
+
+
+## 들었을 때 눈앞 거리: PropStats가 있으면 그 값, 없으면 충돌 모양 크기로 구한 반지름 + hold_margin.
+func _hold_distance_of(item: RigidBody3D) -> float:
+	var stats: PropStats = item.get(&"stats") as PropStats if &"stats" in item else null
+	if stats:
+		return stats.hold_distance
+	var radius: float = 0.0
+	for child: Node in item.get_children():
+		var shape_node := child as CollisionShape3D
+		if shape_node and shape_node.shape:
+			var box: AABB = shape_node.shape.get_debug_mesh().get_aabb()
+			radius = maxf(radius, (box.size * 0.5).length() + shape_node.position.length())
+	return radius + hold_margin
+
+
+## 들 수 있는 물건이 near_distance 안, 시선에서 near_angle_degrees 안에 있고 사이를 막는 것이 없으면 true.
+func _has_near_item() -> bool:
+	var origin: Vector3 = _camera.global_position
+	var forward: Vector3 = -_camera.global_basis.z
+	var max_angle: float = deg_to_rad(near_angle_degrees)
+	var space: PhysicsDirectSpaceState3D = _player.get_world_3d().direct_space_state
+	var query := PhysicsShapeQueryParameters3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = near_distance
+	query.shape = sphere
+	query.transform = Transform3D(Basis.IDENTITY, origin)
+	query.exclude = [_player.get_rid()]
+	for hit: Dictionary in space.intersect_shape(query, 32):
+		var item := hit.get("collider") as RigidBody3D
+		if item == null or not _can_carry(item):
+			continue
+		var to_item: Vector3 = item.global_position - origin
+		if to_item.length() > near_distance or forward.angle_to(to_item) > max_angle:
+			continue
+		var ray := PhysicsRayQueryParameters3D.create(origin, item.global_position)
+		ray.exclude = [_player.get_rid()]
+		var blocker: Dictionary = space.intersect_ray(ray)
+		if blocker.is_empty() or blocker.get("collider") == item:
+			return true
+	return false
+
+
+func _can_carry(item: RigidBody3D) -> bool:
+	return not item.freeze and item.mass <= carry_max_mass
+
+
+func _set_progress(ratio: float) -> void:
+	_progress.visible = ratio > 0.0
+	_progress.value = ratio * 100.0

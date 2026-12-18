@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PropStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/props/prop_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "PROP_ALUMINUM_CAN"
+mass = 0.015
+impact_noise_max_radius = 6.0
+impact_full_speed = 5.0
+min_impact_speed = 1.5
+bounce = 0.35
+friction = 0.3
+contact_linear_damp = 0.8
+contact_angular_damp = 0.8
+hold_distance = 0.7

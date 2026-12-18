@@ -45,3 +45,5 @@ OPT_VSYNC,수직 동기화,V-Sync
 OPT_LANGUAGE,언어,Language
 LANG_NAME,한국어,English
 MENU_BACK,뒤로,Back
+PROP_OIL_DRUM,드럼통,Oil drum
+PROP_ALUMINUM_CAN,깡통,Aluminum can
