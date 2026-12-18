@@ -3,6 +3,8 @@ extends Resource
 ## 밀고 넘어뜨리고 들 수 있는 물리 물건의 능력치. 물건마다 .tres 파일 하나로 만든다 (data/props/).
 
 ## 이름의 번역 키 (data/translations/text.csv).
+## 오브젝트 ID (PR 물건, 예: PR0001). 콘솔에서 클릭하면 보인다.
+@export var code: String = ""
 @export var display_name: String = ""
 ## 무게(kg). 씬의 RigidBody3D.mass에 넣는다.
 @export var mass: float = 1.0

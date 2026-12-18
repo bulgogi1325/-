@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ObjectCodes" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/object_codes.gd" id="1_codes"]
+[ext_resource type="PackedScene" path="res://scenes/props/oil_drum.tscn" id="2_drum"]
+[ext_resource type="PackedScene" path="res://scenes/props/aluminum_can.tscn" id="3_can"]
+[ext_resource type="PackedScene" path="res://scenes/props/door.tscn" id="4_door"]
+[ext_resource type="Resource" path="res://data/props/wood_door.tres" id="5_wood"]
+[ext_resource type="Resource" path="res://data/props/steel_door.tres" id="6_steel"]
+[ext_resource type="Resource" path="res://data/props/steel_fire_door.tres" id="7_fire"]
+
+[resource]
+script = ExtResource("1_codes")
+scenes = Dictionary[String, PackedScene]({
+"DR0001": ExtResource("4_door"),
+"DR0002": ExtResource("4_door"),
+"DR0003": ExtResource("4_door"),
+"PR0001": ExtResource("2_drum"),
+"PR0002": ExtResource("3_can")
+})
+stats = Dictionary[String, Resource]({
+"DR0001": ExtResource("5_wood"),
+"DR0002": ExtResource("6_steel"),
+"DR0003": ExtResource("7_fire")
+})

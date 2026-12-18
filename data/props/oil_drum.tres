@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_stats")
+code = "PR0001"
 display_name = "PROP_OIL_DRUM"
 mass = 20.0
 impact_noise_max_radius = 15.0
@@ -13,4 +14,4 @@ bounce = 0.1
 friction = 0.6
 contact_linear_damp = 0.6
 contact_angular_damp = 0.6
-hold_distance = 1.3
+hold_distance = 0.8

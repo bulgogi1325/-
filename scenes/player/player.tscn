@@ -61,7 +61,7 @@ current = true
 [node name="AimRay" type="RayCast3D" parent="Head/CameraShake/Camera3D"]
 enabled = false
 collision_mask = 5
-target_position = Vector3(0, 0, -2.5)
+target_position = Vector3(0, 0, -2)
 
 [node name="Carry" type="Node" parent="."]
 script = ExtResource("5_carry")

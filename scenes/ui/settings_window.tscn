@@ -34,11 +34,54 @@ theme_override_font_sizes/font_size = 24
 text = "MENU_SETTINGS"
 horizontal_alignment = 1
 
-[node name="Rows" type="GridContainer" parent="Center/Panel/Column"]
+[node name="Tabs" type="TabContainer" parent="Center/Panel/Column"]
+custom_minimum_size = Vector2(520, 380)
 layout_mode = 2
+current_tab = 0
+
+[node name="General" type="MarginContainer" parent="Center/Panel/Column/Tabs"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 0
+
+[node name="Rows" type="GridContainer" parent="Center/Panel/Column/Tabs/General"]
+layout_mode = 2
+size_flags_vertical = 0
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 8
 columns = 2
+
+[node name="Controls" type="ScrollContainer" parent="Center/Panel/Column/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel/Column/Tabs/Controls"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Column" type="VBoxContainer" parent="Center/Panel/Column/Tabs/Controls/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Rows" type="GridContainer" parent="Center/Panel/Column/Tabs/Controls/Margin/Column"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Reset" type="Button" parent="Center/Panel/Column/Tabs/Controls/Margin/Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "OPT_CONTROLS_RESET"
 
 [node name="Back" type="Button" parent="Center/Panel/Column"]
 custom_minimum_size = Vector2(140, 0)

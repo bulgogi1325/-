@@ -1,14 +1,29 @@
 extends CanvasLayer
 ## 디버그 콘솔 (오토로드: DevConsole). ` 키(console_toggle)로 열고 닫는다. 에디터에서 실행할 때(디버그 빌드)만 열린다.
 ## 열려 있는 동안 마우스 커서가 나오고 플레이어 이동 입력은 막힌다 (Player._input_blocked). Esc로도 닫힌다.
-## 명령: help, clear, fps [1 | 0], noclip, player_speed [값 | reset], lang [ko | en].
+## 명령: help, clear, fps [1 | 0], noclip, player.speed [값 | reset], player.placeatme <ID> [수량], lang [ko | en], disable, enable. 명령 이름은 "분류.이름" 꼴 (밑줄 대신 점).
+## 콘솔이 열린 채 게임 화면을 왼쪽 클릭하면 마우스 자리로 광선을 쏴 맞은 물체를 고르고 ID(stats의 code)와 노드 이름을 쓴다.
+## disable: 고른 물체를 숨기고 충돌, 물리, 처리를 끈다 (지우지 않음). enable: 고른 물체(숨긴 것이 아니면 마지막에 숨긴 것)를 되돌린다.
 ## 화면 글자는 번역 키(data/translations/text.csv)로 쓴다. 위아래 화살표로 이전 명령을 다시 불러온다.
-## (god, 적 속도, 시간대, 클릭한 물체 코드 보기는 그 시스템을 가져올 때 더한다)
+## player.placeatme: ID 목록(data/object_codes.tres)의 물체를 플레이어 둘레 2m 안에 수량만큼 고르게 놓는다 (바닥 위, 넘치면 위층, 문은 플레이어를 봄).
+## (god, 적 속도, 시간대, player.additem은 그 시스템을 가져올 때 더한다)
 
 ## 콘솔 창 높이 (화면 높이 비율).
 const PANEL_HEIGHT_RATIO: float = 0.4
 const SPEED_MIN: float = 0.1
 const SPEED_MAX: float = 100.0
+## 클릭으로 물체를 고르는 광선 길이(m).
+const PICK_DISTANCE: float = 100.0
+## player.placeatme: 플레이어 둘레 고리(안쪽 PLACE_INNER ~ 바깥 PLACE_OUTER, m)에 해바라기 씨 배열로 고르게 놓는다.
+## 한 층에 물체 바닥 넓이로 들어가는 만큼 놓고, 넘치면 물체 높이만큼 위에 다음 층을 놓는다. 수량 제한은 없고 PLACE_WARN_COUNT를 넘으면 안내만 한다.
+const PLACE_INNER: float = 0.6
+const PLACE_OUTER: float = 2.0
+const PLACE_WARN_COUNT: int = 200
+## 한 층에 채우는 비율 (고리 넓이 x 이 값 / 물체 바닥 넓이). 1보다 작아야 서로 덜 겹친다.
+const PLACE_PACKING: float = 0.6
+## 해바라기 씨 배열의 각도 간격 (황금각, 라디안).
+const GOLDEN_ANGLE: float = 2.39996323
+const OBJECT_CODES: ObjectCodes = preload("res://data/object_codes.tres")
 
 var is_open: bool = false
 
@@ -24,6 +39,9 @@ var _mouse_mode_before: Input.MouseMode = Input.MOUSE_MODE_CAPTURED
 var _fps_label: Label
 ## 콘솔 기록: [번역 키 또는 그대로 쓸 글, 값 사전, 그대로 쓰는지]. 언어가 바뀌면 이것으로 기록을 다시 그린다.
 var _entries: Array = []
+## 클릭으로 고른 물체, 숨긴 물체들 (숨긴 차례대로).
+var _selected: Node3D = null
+var _disabled: Array[Node3D] = []
 
 func _ready() -> void:
 	layer = 100
@@ -93,6 +111,11 @@ func _input(event: InputEvent) -> void:
 	elif is_open and event.is_action_pressed(&"ui_cancel"):
 		_set_open(false)
 		get_viewport().set_input_as_handled()
+	elif is_open and event is InputEventMouseButton and (event as InputEventMouseButton).pressed \
+			and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT \
+			and not _panel.get_global_rect().has_point((event as InputEventMouseButton).position):
+		_select_at((event as InputEventMouseButton).position)
+		get_viewport().set_input_as_handled()
 
 
 func _set_open(open: bool) -> void:
@@ -142,9 +165,10 @@ func _run(line: String) -> void:
 	var parts: PackedStringArray = line.split(" ", false)
 	var command: String = parts[0].to_lower()
 	var argument: String = parts[1].to_lower() if parts.size() > 1 else ""
+	var argument2: String = parts[2].to_lower() if parts.size() > 2 else ""
 	match command:
 		"help":
-			for key: String in ["CONSOLE_HELP_FPS", "CONSOLE_HELP_NOCLIP", "CONSOLE_HELP_SPEED", "CONSOLE_HELP_LANG", "CONSOLE_HELP_CLEAR"]:
+			for key: String in ["CONSOLE_HELP_HELP", "CONSOLE_HELP_CLEAR", "CONSOLE_HELP_FPS", "CONSOLE_HELP_NOCLIP", "CONSOLE_HELP_SPEED", "CONSOLE_HELP_PLACE", "CONSOLE_HELP_LANG", "CONSOLE_HELP_SELECT", "CONSOLE_HELP_DISABLE", "CONSOLE_HELP_ENABLE"]:
 				_print_key(key)
 		"clear":
 			_entries.clear()
@@ -160,15 +184,21 @@ func _run(line: String) -> void:
 			if player:
 				player.set_noclip(not player.noclip)
 				_print_key("CONSOLE_NOCLIP_STATE", {"state": _on_off(player.noclip)})
-		"player_speed":
+		"player.speed":
 			_player_speed_command(argument)
+		"player.placeatme":
+			_place_at_me(argument, argument2)
 		"lang":
 			_lang_command(argument)
+		"disable":
+			_disable_selected()
+		"enable":
+			_enable_selected()
 		_:
 			_print_key("CONSOLE_UNKNOWN", {"command": command})
 
 
-## player_speed [값 | reset]: 값이 없으면 지금 속도를 보여 준다.
+## player.speed [값 | reset]: 값이 없으면 지금 속도를 보여 준다.
 func _player_speed_command(argument: String) -> void:
 	var player: Player = _player()
 	if player == null:
@@ -207,6 +237,158 @@ func _parse_speed(argument: String) -> float:
 		_print_key("CONSOLE_NOT_NUMBER", {"value": argument})
 		return -1.0
 	return clampf(argument.to_float(), SPEED_MIN, SPEED_MAX)
+
+
+## player.placeatme <ID> [수량]: 플레이어 둘레 고리에 고르게 놓는다. 바닥은 위에서 아래로 광선을 쏴 찾는다.
+func _place_at_me(code_argument: String, count_argument: String) -> void:
+	var code: String = code_argument.to_upper()
+	var list: String = ", ".join(OBJECT_CODES.scenes.keys())
+	if code.is_empty() or not OBJECT_CODES.scenes.has(code):
+		_print_key("CONSOLE_PLACE_UNKNOWN", {"code": code_argument, "list": list})
+		return
+	var count: int = 1
+	if not count_argument.is_empty():
+		if not count_argument.is_valid_int() or count_argument.to_int() < 1:
+			_print_key("CONSOLE_NOT_NUMBER", {"value": count_argument})
+			return
+		count = count_argument.to_int()
+	var player: Player = _player()
+	if player == null:
+		return
+	if count > PLACE_WARN_COUNT:
+		_print_key("CONSOLE_PLACE_MANY")
+	var scene: PackedScene = OBJECT_CODES.scenes[code]
+	var sample: Node3D = scene.instantiate() as Node3D
+	var footprint: Vector3 = _footprint(sample)
+	sample.free()
+	var ring_area: float = PI * (PLACE_OUTER * PLACE_OUTER - PLACE_INNER * PLACE_INNER)
+	var per_layer: int = maxi(int(ring_area * PLACE_PACKING / maxf(footprint.x * footprint.z, 0.0001)), 1)
+	var parent: Node = get_tree().current_scene
+	var space: PhysicsDirectSpaceState3D = player.get_world_3d().direct_space_state
+	var origin: Vector3 = player.global_position
+	for i: int in count:
+		var layer_index: int = i / per_layer
+		var slot: int = i % per_layer
+		var in_layer: int = mini(per_layer, count - layer_index * per_layer)
+		# 고리 넓이를 고르게 나누도록 반지름을 넓이 비율로 정한다 (해바라기 씨 배열).
+		var t: float = (slot + 0.5) / in_layer
+		var radius: float = sqrt(lerpf(PLACE_INNER * PLACE_INNER, PLACE_OUTER * PLACE_OUTER, t))
+		var spot: Vector3 = origin + Vector3.RIGHT.rotated(Vector3.UP, slot * GOLDEN_ANGLE + layer_index * 0.5) * radius
+		var down := PhysicsRayQueryParameters3D.create(spot + Vector3.UP * 3.0, spot + Vector3.DOWN * 10.0)
+		down.exclude = [player.get_rid()]
+		var floor_hit: Dictionary = space.intersect_ray(down)
+		spot.y = (floor_hit["position"] as Vector3).y if not floor_hit.is_empty() else origin.y
+		var object: Node3D = scene.instantiate() as Node3D
+		if OBJECT_CODES.stats.has(code):
+			object.set(&"stats", OBJECT_CODES.stats[code])
+		# 문은 플레이어를 보게 돌리고, 물리 물건은 바닥에 닿게 올린다. 경첩은 자리를 정한 뒤 붙으므로 add_child 전에 놓는다.
+		var away: Vector3 = (spot - origin) * Vector3(1, 0, 1)
+		var facing: Basis = Basis.looking_at(away, Vector3.UP) if object is Door and away.length() > 0.01 else Basis.IDENTITY
+		var lift: float = _bottom_offset(object) + layer_index * (footprint.y + 0.02)
+		object.transform = Transform3D(facing, spot + Vector3.UP * lift)
+		parent.add_child(object)
+	_print_key("CONSOLE_PLACED", {"code": code, "count": count})
+
+
+## 물체 충돌 모양의 크기 (x 너비, y 높이, z 깊이, m). 충돌 모양이 없으면 1m 상자.
+func _footprint(object: Node3D) -> Vector3:
+	var box := AABB()
+	var found: bool = false
+	for child: Node in object.get_children():
+		var shape_node := child as CollisionShape3D
+		if shape_node and shape_node.shape:
+			var part: AABB = shape_node.transform * shape_node.shape.get_debug_mesh().get_aabb()
+			box = part if not found else box.merge(part)
+			found = true
+	return box.size if found else Vector3.ONE
+
+
+## 물리 물건의 원점에서 충돌 모양 바닥까지 높이 (바닥에 올려놓을 때 더함). 충돌 모양이 없으면 0.
+func _bottom_offset(object: Node3D) -> float:
+	if not object is RigidBody3D:
+		return 0.0
+	var bottom: float = 0.0
+	for child: Node in object.get_children():
+		var shape_node := child as CollisionShape3D
+		if shape_node and shape_node.shape:
+			var box: AABB = shape_node.transform * shape_node.shape.get_debug_mesh().get_aabb()
+			bottom = minf(bottom, box.position.y)
+	return -bottom + 0.01
+
+
+## 마우스 자리(화면 좌표)로 광선을 쏴 맞은 물체를 고른다. 문짝이나 문틀이면 문 전체.
+func _select_at(screen_position: Vector2) -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var from: Vector3 = camera.project_ray_origin(screen_position)
+	var query := PhysicsRayQueryParameters3D.create(from, from + camera.project_ray_normal(screen_position) * PICK_DISTANCE)
+	var player: Player = get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if player:
+		query.exclude = [player.get_rid()]
+	var hit: Dictionary = camera.get_world_3d().direct_space_state.intersect_ray(query)
+	var collider := hit.get("collider") as Node
+	if collider == null:
+		_print_key("CONSOLE_NOTHING_HIT")
+		return
+	_selected = _object_root(collider)
+	_print_key("CONSOLE_SELECTED", _object_args(_selected))
+
+
+## 맞은 충돌체에서 고를 물체: 문(Door)의 조각이면 문, 아니면 그 물체.
+func _object_root(node: Node) -> Node3D:
+	var walk: Node = node
+	while walk:
+		if walk is Door:
+			return walk as Node3D
+		walk = walk.get_parent()
+	return node as Node3D
+
+
+## 물체 ID: 그 물체의 stats 리소스에 적힌 code. 없으면 "ID 없음".
+func _object_args(object: Node3D) -> Dictionary:
+	var stats: Resource = object.get(&"stats") as Resource if &"stats" in object else null
+	var code: String = String(stats.get(&"code")) if stats and &"code" in stats else ""
+	return {"code": code if not code.is_empty() else &"CONSOLE_NO_ID", "name": object.name}
+
+
+func _disable_selected() -> void:
+	if _selected == null or not is_instance_valid(_selected):
+		_print_key("CONSOLE_NO_SELECTION")
+		return
+	if not _disabled.has(_selected):
+		_set_object_enabled(_selected, false)
+		_disabled.append(_selected)
+	_print_key("CONSOLE_DISABLED", _object_args(_selected))
+
+
+func _enable_selected() -> void:
+	var target: Node3D = _selected if _selected and is_instance_valid(_selected) and _disabled.has(_selected) else null
+	if target == null:
+		while not _disabled.is_empty() and not is_instance_valid(_disabled[-1]):
+			_disabled.pop_back()
+		target = _disabled[-1] if not _disabled.is_empty() else null
+	if target == null:
+		_print_key("CONSOLE_NOTHING_DISABLED")
+		return
+	_disabled.erase(target)
+	_set_object_enabled(target, true)
+	_print_key("CONSOLE_ENABLED", _object_args(target))
+
+
+## 숨기기: 보이지 않게 하고 처리를 끈다 (물리 몸은 처리가 꺼지면 물리 세계에서 빠진다). CSG 모양은 충돌도 끈다.
+func _set_object_enabled(object: Node3D, enabled: bool) -> void:
+	object.visible = enabled
+	if enabled:
+		object.process_mode = object.get_meta(&"console_process_mode", Node.PROCESS_MODE_INHERIT)
+		if object.has_meta(&"console_use_collision"):
+			(object as CSGShape3D).use_collision = object.get_meta(&"console_use_collision")
+	else:
+		object.set_meta(&"console_process_mode", object.process_mode)
+		object.process_mode = Node.PROCESS_MODE_DISABLED
+		if object is CSGShape3D:
+			object.set_meta(&"console_use_collision", (object as CSGShape3D).use_collision)
+			(object as CSGShape3D).use_collision = false
 
 
 func _player() -> Player:

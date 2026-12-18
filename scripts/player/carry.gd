@@ -2,21 +2,27 @@ class_name Carry
 extends Node
 ## 물리 물건 들기, 돌리기, 던지기. 맵의 어떤 RigidBody3D든 따로 코드 없이 된다 (carry_max_mass 이하, freeze 아닌 것).
 ## F(interact)를 carry_hold_time초 동안 누르고 있으면 화면 가운데(AimRay)가 가리킨 물건을 든다.
-## 든 물건은 카메라 정면에 떠서 시선을 따라온다 (물리 속도로 끌어당겨 벽은 뚫지 않는다). 몸과는 부딪히지 않는다.
+## 든 물건은 있던 자리에서 살짝(pick_lift) 떠서, 그 거리와 높이를 지킨 채 시선을 따라온다. 마우스 휠로 거리를 당기고 민다 (물리 속도로 끌어당겨 벽은 뚫지 않는다). 몸과는 부딪히지 않는다.
 ## 들고 있을 때: F 한 번 -> 내려놓기, 마우스 왼쪽(fire) -> 던지기, 오른쪽(aim)을 누른 채 마우스 이동 -> 돌리기(시점은 그대로).
 ## 너무 멀어지면(벽에 걸림) 저절로 놓는다.
 ## grab_only 그룹 물건(문짝 등, 무게 제한 없음)은 들지 않고 잡기만 한다: 잡은 자리가 시선 앞 같은 거리를 따라오도록 그 자리에 힘을 준다 (던지기, 돌리기 없음).
 ## 물건에 is_held 속성이 있으면(PhysicsProp) 들고 있는 동안 true로 둔다. PropStats가 있으면 hold_distance를 쓴다.
 
 ## 들 수 있는 물건이 이 거리(m) 안, 시선에서 near_angle_degrees 안에 보이면(벽에 안 가림) 화면 가운데에 점을 띄운다.
-@export var near_distance: float = 2.5
+@export var near_distance: float = 2.0
 @export var near_angle_degrees: float = 10.0
 ## F를 누르고 있어야 하는 시간(초).
 @export var carry_hold_time: float = 0.3
 ## 이보다 무거운 물건(kg)은 들지 못한다.
 @export var carry_max_mass: float = 40.0
-## 데이터가 없는 물건의 눈앞 거리 = 물건 반지름(충돌 모양 크기) + 이 값(m).
-@export var hold_margin: float = 0.5
+## 들고 있으면 이동 빠르기 배율 = 1 - (무게 / carry_max_mass) x 이 값. 최대 무게면 이만큼 느려진다 (문 잡기는 그대로).
+@export var carry_slow_max: float = 0.8
+## 데이터가 없는 물건의 가장 가까운 거리 = 물건 반지름(충돌 모양 크기) + 이 값(m). 데이터가 있으면 PropStats.hold_distance.
+@export var hold_margin: float = 0.25
+## 들 때 물건이 있던 자리에서 이만큼(m) 위로 띄운다. 거리는 들 때 카메라와 물건 사이 거리 그대로 (가장 가까운 거리 ~ near_distance).
+@export var pick_lift: float = 0.15
+## 마우스 휠 한 칸에 당기거나 미는 거리(m). 휠 위(carry_farther) 멀게, 휠 아래(carry_closer) 가깝게.
+@export var wheel_step: float = 0.15
 ## 든 물건을 자리로 끌어당기는 세기(1/초). 무게감: 따라오는 최대 속도 = carry_speed_strength / 무게 (follow_max_speed까지),
 ## 속도를 바꾸는 가속도 = carry_force / 무게 (m/s², 가벼운 물건은 바로 따라온다). 무거울수록 시선을 휘두르면 뒤처져 따라온다.
 @export var follow_gain: float = 15.0
@@ -31,6 +37,10 @@ extends Node
 @export var drop_distance: float = 3.0
 ## 돌리기: 마우스 1픽셀당 라디안.
 @export var rotate_sensitivity: float = 0.005
+## 돌리기 목표가 실제 물건 방향보다 이만큼(도) 넘게 앞서지 못한다. 넘으면 짧은 쪽으로 거꾸로 돌기 때문이다.
+@export var rotate_max_lead_degrees: float = 60.0
+## 돌리던 마우스가 이만큼(초) 멈추면 물건도 그 자리에서 멈춘다.
+@export var rotate_stop_time: float = 0.05
 ## 던지는 속도(m/s) = throw_strength / 무게, throw_max_speed까지. 빠를수록 throw_up_speed만큼 살짝 위로, throw_spin만큼 돈다.
 @export var throw_strength: float = 40.0
 @export var throw_max_speed: float = 12.0
@@ -52,6 +62,8 @@ var held: RigidBody3D = null
 var _hold_time: float = 0.0
 var _target: RigidBody3D = null
 var _hold_distance: float = 1.0
+## 시선 앞 자리에서 위로 더하는 높이(m). 들 때 물건이 있던 높이 + pick_lift를 지키려고 구한다.
+var _hold_lift: float = 0.0
 ## 든 물건의 방향 (몸 기준). 몸을 돌려도 몸 기준으로 그대로 유지한다.
 var _hold_basis: Basis = Basis.IDENTITY
 var _held_gravity_scale: float = 1.0
@@ -59,6 +71,10 @@ var _held_gravity_scale: float = 1.0
 var _grabbing: bool = false
 var _press_valid: bool = false
 var _grab_local: Vector3 = Vector3.ZERO
+## 돌리기 마우스 입력이 rotate_stop_time초 동안 없으면 목표를 지금 방향으로 맞춰 바로 멈춘다 (프레임이 낮아 입력이 띄엄띄엄 와도 끊기지 않게 짧게 기다림).
+var _rotated_now: bool = false
+var _was_rotating: bool = false
+var _rotate_idle: float = 0.0
 
 @onready var _player: CharacterBody3D = get_parent() as CharacterBody3D
 @onready var _aim_ray: RayCast3D = get_node(aim_ray_path) as RayCast3D
@@ -81,6 +97,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion and Input.is_action_pressed(&"aim"):
 		_rotate_held((event as InputEventMouseMotion).relative)
+		_rotated_now = true
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"carry_farther") or event.is_action_pressed(&"carry_closer"):
+		var step: float = wheel_step if event.is_action_pressed(&"carry_farther") else -wheel_step
+		_hold_distance = clampf(_hold_distance + step, _hold_distance_of(held), near_distance)
 		get_viewport().set_input_as_handled()
 
 
@@ -89,6 +110,7 @@ func _physics_process(delta: float) -> void:
 	if held:
 		if not is_instance_valid(held):
 			held = null
+			_set_player_speed_factor(1.0)
 		elif not blocked and Input.is_action_just_pressed(&"interact"):
 			drop()
 		elif not blocked and not _grabbing and Input.is_action_just_pressed(&"fire"):
@@ -161,7 +183,10 @@ func _pick_up(item: RigidBody3D) -> void:
 		item.sleeping = false
 		_set_progress(0.0)
 		return
-	_hold_distance = _hold_distance_of(item)
+	# 있던 자리에서 살짝 띄운 곳을 지금 시선 기준 거리와 높이로 바꿔 둔다 (끌어당기지 않음).
+	var lifted: Vector3 = item.global_position + Vector3.UP * pick_lift
+	_hold_distance = clampf(_camera.global_position.distance_to(lifted), _hold_distance_of(item), near_distance)
+	_hold_lift = lifted.y - (_camera.global_transform * Vector3(0.0, 0.0, -_hold_distance)).y
 	_hold_basis = (_player.global_basis.orthonormalized().inverse() * item.global_basis.orthonormalized()).orthonormalized()
 	_held_gravity_scale = item.gravity_scale
 	item.gravity_scale = 0.0
@@ -170,6 +195,7 @@ func _pick_up(item: RigidBody3D) -> void:
 		item.set(&"is_held", true)
 	item.add_collision_exception_with(_player)
 	_player.add_collision_exception_with(item)
+	_set_player_speed_factor(1.0 - clampf(item.mass / maxf(carry_max_mass, 0.001), 0.0, 1.0) * carry_slow_max)
 	_set_progress(0.0)
 
 
@@ -193,6 +219,12 @@ func drop() -> void:
 		held.remove_collision_exception_with(_player)
 		_player.remove_collision_exception_with(held)
 	held = null
+	_set_player_speed_factor(1.0)
+
+
+func _set_player_speed_factor(factor: float) -> void:
+	if &"carry_speed_factor" in _player:
+		_player.set(&"carry_speed_factor", factor)
 
 
 ## 그 무게로 낼 수 있는 가장 빠른 속도(m/s): 던지기 속도와 같다. 놓을 때 휘두른 속도가 이를 넘지 않게 한다.
@@ -219,7 +251,17 @@ func _follow(delta: float) -> void:
 	if _grabbing:
 		_follow_grab(delta)
 		return
-	var target: Vector3 = _camera.global_transform * Vector3(0.0, 0.0, -_hold_distance)
+	# 돌리던 마우스가 rotate_stop_time 멈추거나 오른쪽 버튼을 놓으면, 남은 앞선 만큼 마저 돌지 않게 목표를 지금 방향으로 맞춘다.
+	if _rotated_now:
+		_was_rotating = true
+		_rotate_idle = 0.0
+	elif _was_rotating:
+		_rotate_idle += delta
+		if _rotate_idle >= rotate_stop_time or not Input.is_action_pressed(&"aim"):
+			_hold_basis = (_player.global_basis.orthonormalized().inverse() * held.global_basis.orthonormalized()).orthonormalized()
+			_was_rotating = false
+	_rotated_now = false
+	var target: Vector3 = _camera.global_transform * Vector3(0.0, 0.0, -_hold_distance) + Vector3.UP * _hold_lift
 	var offset: Vector3 = target - held.global_position
 	if offset.length() > drop_distance:
 		drop()
@@ -260,6 +302,14 @@ func _rotate_held(motion: Vector2) -> void:
 	var world: Basis = body * _hold_basis
 	world = Basis(view.y, motion.x * rotate_sensitivity) * world
 	world = Basis(view.x, motion.y * rotate_sensitivity) * world
+	# 목표가 실제 물건보다 너무 앞서면(무거워 천천히 돎) 앞선 만큼을 줄인다. 180도를 넘으면 반대로 도는 문제를 막는다.
+	var current: Basis = held.global_basis.orthonormalized()
+	var lead: Quaternion = (world.orthonormalized() * current.inverse()).get_rotation_quaternion()
+	if lead.w < 0.0:
+		lead = -lead
+	var max_lead: float = deg_to_rad(rotate_max_lead_degrees)
+	if lead.get_angle() > max_lead:
+		world = Basis(lead.get_axis().normalized(), max_lead) * current
 	_hold_basis = (body.inverse() * world).orthonormalized()
 
 

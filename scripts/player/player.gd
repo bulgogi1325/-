@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## 1인칭 플레이어 이동: 걷기, 달리기, 웅크리기, 점프, 무릎 높이 턱 오르기, 마우스 시점,
 ## 걸음 흔들림, 옆걸음 기울기, Q/E 기울이기, 착지 무릎 굽힘. (옛 프로젝트 player.gd에서 이동 부분만 가져옴)
 ## 가파른 비탈(floor_max_angle 45도 넘음)은 Godot 기본 동작대로 벽으로 막고, 그 위에 서면 중력으로 미끄러져 내려온다.
-## 걸음과 착지마다 NoiseBus로 소음을 보낸다. 콘솔(DevConsole)의 noclip, player_speed를 받는다.
+## 걸음과 착지마다 NoiseBus로 소음을 보낸다. 콘솔(DevConsole)의 noclip, player.speed를 받는다.
 ## 발소리, 스테미나, 체력, 무기는 진행표 다음 단계에서 붙인다.
 
 @export_group("Speed")
@@ -160,6 +160,8 @@ var _brake_tilt_velocity: Vector2 = Vector2.ZERO
 var _stair_timer: float = 0.0
 ## 지금 계단 감속 값 (오를 때/내려갈 때).
 var _stair_factor: float = 1.0
+## 들고 있는 물건 무게에 따른 이동 빠르기 배율 (Carry가 정함, 1이면 그대로).
+var carry_speed_factor: float = 1.0
 ## 공중에서 쓰는 목표 속도: 땅을 떠날 때의 목표 속도 (공중에서 웅크리거나 달리기 키를 떼도 줄지 않는다).
 var _air_speed: float = 0.0
 ## 지금 기운 거리(m, 음수 왼쪽).
@@ -281,6 +283,7 @@ func _physics_process(delta: float) -> void:
 		target_speed = lerpf(crouch_speed, walk_speed, crouch_stand_ratio())
 	elif is_sprinting:
 		target_speed = sprint_speed
+	target_speed *= carry_speed_factor
 	if land_cap >= 0.0:
 		target_speed = minf(target_speed, land_cap)
 	# 공중에서는 땅을 떠날 때의 속도를 쓴다 (방향은 바꿀 수 있음).
@@ -510,6 +513,11 @@ func _update_head_bob(delta: float) -> void:
 ## 바닥에서 Ctrl을 뗐는데 다 일어설 수 없으면 천장 아래 headroom_margin까지 허리를 편다 (천장이 낮아지면 다시 숙인다).
 func _update_crouch(delta: float) -> void:
 	var wants_crouch: bool = Input.is_action_pressed("crouch") and not _input_blocked()
+	# 서 있는 몸이 들어가지 않는 곳(난간 위와 위층 바닥 사이 등)에 서면 저절로 웅크려 남은 공간에 맞춘다. 공간이 생기면 아래에서 다시 일어선다.
+	if not is_crouching and is_on_floor() and not _can_stand():
+		is_crouching = true
+		_set_crouch_height(crouch_height)
+		_fit_to_ceiling()
 	if wants_crouch and (not is_crouching or crouch_body_height > crouch_height):
 		var tuck: float = (stand_height if not is_crouching else crouch_body_height) - crouch_height
 		is_crouching = true
@@ -572,7 +580,7 @@ func _can_stand(feet_offset: float = 0.0) -> bool:
 	return not _stand_check.is_colliding()
 
 
-## 걷기 속도(m/s)를 바꾼다 (콘솔 player_speed). 달리기, 웅크려 걷기는 처음 비율대로 함께 바뀐다. 노클립 속도도 같은 비율.
+## 걷기 속도(m/s)를 바꾼다 (콘솔 player.speed). 달리기, 웅크려 걷기는 처음 비율대로 함께 바뀐다. 노클립 속도도 같은 비율.
 func set_walk_speed(speed: float) -> void:
 	var ratio: float = speed / maxf(_base_walk_speed, 0.001)
 	walk_speed = speed
@@ -580,7 +588,7 @@ func set_walk_speed(speed: float) -> void:
 	crouch_speed = _base_crouch_speed * ratio
 
 
-## 처음 걷기 속도 (콘솔 player_speed reset).
+## 처음 걷기 속도 (콘솔 player.speed reset).
 func base_walk_speed() -> float:
 	return _base_walk_speed
 

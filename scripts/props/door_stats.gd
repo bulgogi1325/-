@@ -2,6 +2,8 @@ class_name DoorStats
 extends Resource
 ## 물리 문(Door)의 능력치. 문 종류마다 .tres 파일 하나 (data/props/).
 
+## 오브젝트 ID (DR 문, 예: DR0001). 콘솔에서 클릭하면 보인다.
+@export var code: String = ""
 ## 문짝 무게(kg)와 두께(m).
 @export var mass: float = 25.0
 @export var thickness: float = 0.04

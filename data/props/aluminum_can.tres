@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_stats")
+code = "PR0002"
 display_name = "PROP_ALUMINUM_CAN"
 mass = 0.015
 impact_noise_max_radius = 6.0
@@ -13,5 +14,5 @@ bounce = 0.35
 friction = 0.3
 contact_linear_damp = 0.8
 contact_angular_damp = 0.8
-hold_distance = 0.7
+hold_distance = 0.35
 blocks_characters = false

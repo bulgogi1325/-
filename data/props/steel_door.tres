@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_stats")
+code = "DR0002"
 mass = 45.0
 thickness = 0.05
 hinge_damp = 0.8

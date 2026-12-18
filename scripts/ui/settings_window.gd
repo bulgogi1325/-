@@ -1,13 +1,20 @@
 extends Control
 ## 설정 창. 바꾸는 즉시 Settings(오토로드)에 넘겨 적용, 저장한다. "뒤로"를 누르면 back_pressed를 보낸다.
 ## 일시 정지 창(OptionsMenu) 안에서 쓰고, 나중에 시작 화면에서도 그대로 쓴다.
+## 탭 두 개: 게임(감도, 화면, 언어 등), 조작(Settings.REBINDABLE_ACTIONS의 키 바꾸기. 버튼을 누르고 새 키나 마우스 버튼을 누르면 바뀐다, Esc는 취소).
 ## 화면 글자는 번역 키(data/translations/text.csv)로 쓴다. 칸 이름(Label), 버튼, 고르기 항목은 Godot가 자동 번역한다.
 
 signal back_pressed
 
 var _language: OptionButton
+## 조작 탭: 동작 이름 -> 키 버튼. 새 키를 기다리는 동작 (없으면 &"").
+var _bind_buttons: Dictionary = {}
+var _waiting_action: StringName = &""
 
-@onready var _rows: GridContainer = $Center/Panel/Column/Rows
+@onready var _tabs: TabContainer = $Center/Panel/Column/Tabs
+@onready var _rows: GridContainer = $Center/Panel/Column/Tabs/General/Rows
+@onready var _control_rows: GridContainer = $Center/Panel/Column/Tabs/Controls/Margin/Column/Rows
+@onready var _reset_button: Button = $Center/Panel/Column/Tabs/Controls/Margin/Column/Reset
 @onready var _back_button: Button = $Center/Panel/Column/Back
 
 
@@ -26,6 +33,56 @@ func _ready() -> void:
 	_language.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_fill_languages()
 	_language.item_selected.connect(func(index: int) -> void: Settings.set_value(&"locale", _language.get_item_metadata(index)))
+	_tabs.set_tab_title(0, "OPT_TAB_GENERAL")
+	_tabs.set_tab_title(1, "OPT_TAB_CONTROLS")
+	_build_controls()
+	_reset_button.pressed.connect(func() -> void:
+		_waiting_action = &""
+		Settings.reset_controls())
+	Settings.changed.connect(func(key: StringName) -> void:
+		if key == &"controls" or key == &"locale":
+			_refresh_bindings())
+
+
+## 새 키를 기다리는 동안: 키보드 키나 마우스 버튼(휠 포함)을 누르면 그 키로 바꾼다. Esc는 취소. 그 입력은 다른 곳으로 넘기지 않는다.
+func _input(event: InputEvent) -> void:
+	if _waiting_action == &"" or not is_visible_in_tree():
+		return
+	var pressed_key: bool = event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo
+	var pressed_mouse: bool = event is InputEventMouseButton and (event as InputEventMouseButton).pressed
+	if not pressed_key and not pressed_mouse:
+		return
+	get_viewport().set_input_as_handled()
+	var action: StringName = _waiting_action
+	_waiting_action = &""
+	if pressed_key and (event as InputEventKey).physical_keycode == KEY_ESCAPE:
+		_refresh_bindings()
+		return
+	Settings.rebind(action, event)
+	_refresh_bindings()
+
+
+func _build_controls() -> void:
+	for action: StringName in Settings.REBINDABLE_ACTIONS:
+		var label := Label.new()
+		label.text = "ACTION_" + String(action).to_upper()
+		_control_rows.add_child(label)
+		var button := Button.new()
+		button.custom_minimum_size.x = 180.0
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		button.pressed.connect(func() -> void:
+			_waiting_action = action
+			_refresh_bindings())
+		_control_rows.add_child(button)
+		_bind_buttons[action] = button
+	_refresh_bindings()
+
+
+func _refresh_bindings() -> void:
+	for action: StringName in _bind_buttons:
+		var button: Button = _bind_buttons[action]
+		button.text = tr("OPT_PRESS_KEY") if action == _waiting_action else Settings.event_text(Settings.get_binding(action))
 
 
 ## 창을 열 때 첫 칸에 초점을 준다.

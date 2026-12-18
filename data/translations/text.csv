@@ -1,23 +1,23 @@
 keys,ko,en
-CONSOLE_PLACEHOLDER,명령 입력 (help),Enter command (help)
-CONSOLE_WELCOME,콘솔: help로 명령 목록을 본다.,Console: type help for the command list.
-CONSOLE_HELP_FPS,"fps [1 | 0]: 화면 오른쪽 위 FPS와 프레임 시간(ms) 켜기/끄기","fps [1 | 0]: show/hide FPS and frame time (ms) at the top right"
-CONSOLE_HELP_NOCLIP,"noclip: 노클립 켜기/끄기 (벽 통과, 날기: Space 위, Ctrl 아래, Shift x3)","noclip: toggle noclip (pass through walls, fly: Space up, Ctrl down, Shift x3)"
-CONSOLE_HELP_SPEED,"player_speed [m/s | reset]: 걷기 속도 보기/바꾸기/되돌리기 (달리기, 웅크리기도 같은 비율). 예: player_speed 10","player_speed [m/s | reset]: show/set/reset walk speed (sprint and crouch scale with it). e.g. player_speed 10"
-CONSOLE_HELP_LANG,"lang [ko | en]: 언어 보기/바꾸기","lang [ko | en]: show/change language"
-CONSOLE_HELP_CLEAR,clear: 기록 지우기,clear: clear the log
-CONSOLE_ON,켜짐,on
-CONSOLE_OFF,꺼짐,off
-CONSOLE_FPS_STATE,FPS 표시 {state},FPS display {state}
-CONSOLE_FPS_USAGE,fps 1 (켜기) 또는 fps 0 (끄기),fps 1 (on) or fps 0 (off)
-CONSOLE_NOCLIP_STATE,노클립 {state},Noclip {state}
-CONSOLE_UNKNOWN,알 수 없는 명령: {command} (help),Unknown command: {command} (help)
-CONSOLE_SPEED_SHOW,player 걷기 속도 {speed} m/s (처음 {base}),player walk speed {speed} m/s (default {base})
-CONSOLE_SPEED_SET,"player 걷기 속도 -> {speed} m/s (달리기 {sprint}, 웅크리기 {crouch})","player walk speed -> {speed} m/s (sprint {sprint}, crouch {crouch})"
-CONSOLE_NOT_NUMBER,숫자가 아님: {value},Not a number: {value}
-CONSOLE_NO_PLAYER,플레이어가 없음,No player
-CONSOLE_LANG_SHOW,"언어: {locale} (있는 언어: {list})","Language: {locale} (available: {list})"
-CONSOLE_LANG_UNKNOWN,"없는 언어: {locale} (있는 언어: {list})","Unknown language: {locale} (available: {list})"
+CONSOLE_PLACEHOLDER,명령어 입력 (help),Enter command (help)
+CONSOLE_WELCOME,개발자 콘솔. help를 입력하면 명령어 목록을 표시합니다.,Developer console. Type help for a list of commands.
+CONSOLE_HELP_FPS,"fps <0 | 1> — 성능 표시(FPS, 프레임 시간) 끄기/켜기","fps <0 | 1> — Toggles the performance overlay (FPS, frame time)"
+CONSOLE_HELP_NOCLIP,"noclip — 노클립 모드 전환 (Space 상승, Ctrl 하강, Shift 가속)","noclip — Toggles noclip (Space: up, Ctrl: down, Shift: boost)"
+CONSOLE_HELP_SPEED,"player.speed [m/s | reset] — 플레이어 이동 속도 조회, 설정, 초기화","player.speed [m/s | reset] — Gets, sets or resets player movement speed"
+CONSOLE_HELP_LANG,"lang [ko | en] — 게임 언어 조회, 변경",lang [ko | en] — Gets or sets the game language
+CONSOLE_HELP_CLEAR,clear — 콘솔 기록 지우기,clear — Clears the console log
+CONSOLE_ON,켜짐,On
+CONSOLE_OFF,꺼짐,Off
+CONSOLE_FPS_STATE,FPS 표시: {state},FPS display: {state}
+CONSOLE_FPS_USAGE,사용법: fps <0 | 1>,Usage: fps <0 | 1>
+CONSOLE_NOCLIP_STATE,노클립: {state},Noclip: {state}
+CONSOLE_UNKNOWN,알 수 없는 명령어: {command} (help 참고),Unknown command: {command} (see help)
+CONSOLE_SPEED_SHOW,플레이어 이동 속도: {speed} m/s (기본값 {base}),Player movement speed: {speed} m/s (default {base})
+CONSOLE_SPEED_SET,"플레이어 이동 속도 설정: {speed} m/s (달리기 {sprint}, 앉기 {crouch})","Player movement speed set to {speed} m/s (sprint {sprint}, crouch {crouch})"
+CONSOLE_NOT_NUMBER,숫자가 아닙니다: {value},Not a number: {value}
+CONSOLE_NO_PLAYER,플레이어를 찾을 수 없습니다.,Player not found.
+CONSOLE_LANG_SHOW,언어: {locale} (사용 가능: {list}),Language: {locale} (available: {list})
+CONSOLE_LANG_UNKNOWN,지원하지 않는 언어: {locale} (사용 가능: {list}),Unsupported language: {locale} (available: {list})
 FPS_LINE,FPS {fps}  ({ms} ms),FPS {fps}  ({ms} ms)
 DEBUG_NOISE,소음,Noise
 DEBUG_FPS,FPS {fps}  (프레임 {ms} ms),FPS {fps}  (frame {ms} ms)
@@ -36,12 +36,12 @@ MENU_RESUME,계속하기,Resume
 MENU_QUIT,게임 종료,Quit Game
 MENU_SETTINGS,설정,Settings
 OPT_MOUSE_SENS,마우스 감도,Mouse Sensitivity
-OPT_FOV,시야각,Field of View
-OPT_MASTER_VOLUME,전체 볼륨,Master Volume
-OPT_WINDOW_MODE,화면 모드,Display Mode
-OPT_WINDOWED,창,Windowed
+OPT_FOV,시야각(FOV),Field of View
+OPT_MASTER_VOLUME,마스터 볼륨,Master Volume
+OPT_WINDOW_MODE,디스플레이 모드,Display Mode
+OPT_WINDOWED,창 모드,Windowed
 OPT_FULLSCREEN,전체 화면,Fullscreen
-OPT_VSYNC,수직 동기화,V-Sync
+OPT_VSYNC,수직 동기화(V-Sync),V-Sync
 OPT_LANGUAGE,언어,Language
 LANG_NAME,한국어,English
 MENU_BACK,뒤로,Back
@@ -49,3 +49,43 @@ PROP_OIL_DRUM,드럼통,Oil drum
 PROP_ALUMINUM_CAN,깡통,Aluminum can
 PROMPT_DOOR_OPEN,F) 열기,F) Open
 PROMPT_DOOR_CLOSE,F) 닫기,F) Close
+OPT_TAB_GENERAL,게임,Game
+OPT_TAB_CONTROLS,조작,Controls
+OPT_CONTROLS_RESET,기본값 복원,Restore Defaults
+OPT_PRESS_KEY,키 입력 대기…,Press a key…
+INPUT_MOUSE_LEFT,마우스 왼쪽 버튼,Left Mouse Button
+INPUT_MOUSE_RIGHT,마우스 오른쪽 버튼,Right Mouse Button
+INPUT_MOUSE_MIDDLE,마우스 휠 버튼,Middle Mouse Button
+INPUT_WHEEL_UP,휠 위로,Mouse Wheel Up
+INPUT_WHEEL_DOWN,휠 아래로,Mouse Wheel Down
+INPUT_MOUSE_BUTTON,마우스 버튼 {n},Mouse Button {n}
+INPUT_NONE,없음,None
+ACTION_MOVE_FORWARD,전진,Move Forward
+ACTION_MOVE_BACK,후진,Move Backward
+ACTION_MOVE_LEFT,왼쪽 이동,Move Left
+ACTION_MOVE_RIGHT,오른쪽 이동,Move Right
+ACTION_SPRINT,달리기,Sprint
+ACTION_CROUCH,앉기,Crouch
+ACTION_JUMP,점프,Jump
+ACTION_LEAN_LEFT,왼쪽 기울이기,Lean Left
+ACTION_LEAN_RIGHT,오른쪽 기울이기,Lean Right
+ACTION_INTERACT,상호작용,Interact
+ACTION_FIRE,발사,Fire
+ACTION_AIM,조준,Aim
+ACTION_CARRY_FARTHER,들기 거리 늘리기,Increase Hold Distance
+ACTION_CARRY_CLOSER,들기 거리 줄이기,Decrease Hold Distance
+CONSOLE_HELP_HELP,help — 명령어 목록 표시,help — Lists available commands
+CONSOLE_HELP_SELECT,게임 화면 클릭 — 물체 선택 및 ID 표시,Click in the game view — Selects an object and shows its ID
+CONSOLE_HELP_DISABLE,disable — 선택한 물체 비활성화(숨김),disable — Disables (hides) the selected object
+CONSOLE_HELP_ENABLE,enable — 비활성화한 물체 다시 활성화,enable — Re-enables a disabled object
+CONSOLE_SELECTED,선택: {code} ({name}),Selected: {code} ({name})
+CONSOLE_NO_ID,ID 없음,No ID
+CONSOLE_NOTHING_HIT,선택할 물체가 없습니다.,Nothing to select.
+CONSOLE_NO_SELECTION,선택된 물체가 없습니다. 게임 화면을 클릭해 선택하세요.,No object selected. Click in the game view to select one.
+CONSOLE_DISABLED,비활성화: {code} ({name}),Disabled: {code} ({name})
+CONSOLE_ENABLED,활성화: {code} ({name}),Enabled: {code} ({name})
+CONSOLE_NOTHING_DISABLED,비활성화된 물체가 없습니다.,No disabled objects.
+CONSOLE_HELP_PLACE,player.placeatme <ID> [수량] — 플레이어 주변 2m 안에 물체 생성 (예: player.placeatme PR0001 5),player.placeatme <ID> [count] — Spawns objects within 2 m of the player (e.g. player.placeatme PR0001 5)
+CONSOLE_PLACED,생성: {code} x{count},Spawned: {code} x{count}
+CONSOLE_PLACE_UNKNOWN,"알 수 없는 ID: {code} (사용 가능: {list})","Unknown ID: {code} (available: {list})"
+CONSOLE_PLACE_MANY,많은 수량은 성능에 영향을 줄 수 있습니다.,Large quantities may affect performance.
