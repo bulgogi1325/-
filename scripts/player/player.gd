@@ -35,10 +35,15 @@ extends CharacterBody3D
 @export_group("Step")
 ## 걸어서 자동으로 올라서는 턱 높이(m). 무릎 높이.
 @export var max_step_height: float = 0.4
-## 계단 한 칸을 오르거나 내려간 뒤 stair_slow_time초 동안 속도에 곱하는 값 (계단 위에 있는 동안 계속 느림).
+## 계단을 계속 오르거나 내려갈 때 속도에 곱하는 가장 낮은 값. 턱을 오르내린 높이를 쌓아 두고(오르면 오르기 쪽에 쌓이고 내려가기 쪽에서 빠짐,
+## 반대도 같음) stair_full_height만큼 쌓이면 이 값이 된다. 쌓인 높이는 stair_memory_time초마다 약 1/e로 줄어든다.
+## 계단은 계속 같은 쪽으로 가서 쌓이고, 울퉁불퉁한 땅은 오르내림이 서로 지워져 거의 안 느려진다.
 @export var stair_up_speed_factor: float = 0.55
 @export var stair_down_speed_factor: float = 0.7
-@export var stair_slow_time: float = 0.35
+## 이만큼(m) 쌓이면 가장 느려진다.
+@export var stair_full_height: float = 0.4
+## 쌓인 높이가 줄어드는 시간(초).
+@export var stair_memory_time: float = 0.35
 
 @export_group("Crouch")
 @export var stand_height: float = 1.75
@@ -135,12 +140,14 @@ extends CharacterBody3D
 const GROUP: StringName = &"player"
 ## 턱을 오르내려 몸 높이가 이보다 크게 바뀌면 카메라를 천천히 따라가게 한다 (m).
 const STEP_SMOOTH_MIN: float = 0.05
-## 한 프레임에 이보다 많이 내려가면(바닥에 붙은 채) 계단 한 칸을 내려간 것으로 본다 (m).
-const STAIR_DOWN_MIN: float = 0.095
+## 턱에 올라선 뒤 모서리를 타고 넘는 높이를 부드럽게 하는 최대 프레임 (비탈에 올라선 경우 비탈 오르기까지 붙잡지 않게 짧게).
+const EDGE_ROLL_FRAMES: int = 8
+## 발밑 면이 이보다 기울어 있으면(비탈) 높이가 바뀌어도 계단으로 보지 않는다 (카메라를 늦추지 않음).
+const STAIR_FLAT_MAX_ANGLE: float = deg_to_rad(5.0)
 const STRAFE_TILT_MAX: float = 1.5
-## 턱 높이가 딱 max_step_height일 때도 오르도록 더하는 여유(m). 충돌 여백 때문에 딱 맞는 높이는 조금 높게 잡힌다.
 ## 내려가기 보조 선이 시작하는 높이(발 위, m).
 const STEP_DOWN_RAY_START: float = 0.05
+## 턱 높이가 딱 max_step_height일 때도 오르도록 더하는 여유(m). 충돌 여백 때문에 딱 맞는 높이는 조금 높게 잡힌다.
 const STEP_TOLERANCE: float = 0.02
 
 var is_crouching: bool = false
@@ -157,9 +164,15 @@ var _was_on_floor: bool = true
 ## 급정거 쏠림 스프링의 지금 각도(라디안, x 숙임 음수 아래, y 기울기 음수 오른쪽)와 속도.
 var _brake_tilt: Vector2 = Vector2.ZERO
 var _brake_tilt_velocity: Vector2 = Vector2.ZERO
-var _stair_timer: float = 0.0
-## 지금 계단 감속 값 (오를 때/내려갈 때).
-var _stair_factor: float = 1.0
+## 최근에 오른 높이와 내려간 높이 (계단 감속용, 시간이 지나면 줄어듦).
+var _climb_up: float = 0.0
+var _climb_down: float = 0.0
+## 둥근 몸 바닥이 턱 모서리에 걸쳐 내려가는 중이면 true (Godot는 공중으로 보지만 밑에 턱 높이 안의 바닥이 있다). 매 틱 _step_down이 정한다.
+var _edge_grounded: bool = false
+## 턱에 올라선 뒤 둥근 몸 바닥이 모서리 위를 타고 넘는 남은 프레임 (그동안 오르는 높이도 카메라에서 부드럽게 한다).
+var _edge_roll_frames: int = 0
+## 턱 모서리를 타고 내려가기 시작한 뒤 남은 프레임 (그동안 내려가는 높이는 작아도 카메라에서 부드럽게 한다).
+var _edge_descent_frames: int = 0
 ## 들고 있는 물건 무게에 따른 이동 빠르기 배율 (Carry가 정함, 1이면 그대로).
 var carry_speed_factor: float = 1.0
 ## 공중에서 쓰는 목표 속도: 땅을 떠날 때의 목표 속도 (공중에서 웅크리거나 달리기 키를 떼도 줄지 않는다).
@@ -191,7 +204,8 @@ var _base_crouch_speed: float = 0.0
 @onready var _head: Node3D = $Head
 @onready var _camera_shake: CameraShake = $Head/CameraShake
 @onready var _collision: CollisionShape3D = $CollisionShape3D
-@onready var _body_shape: CylinderShape3D = _collision.shape as CylinderShape3D
+## 몸 충돌 모양: 캡슐 (둥근 바닥이 낮은 걸림을 저절로 넘고 모서리에 걸쳐 서지 않는다).
+@onready var _body_shape: CapsuleShape3D = _collision.shape as CapsuleShape3D
 @onready var _camera: Camera3D = $Head/CameraShake/Camera3D
 ## 일어설 자리 확인 (ShapeCast3D, 평소 꺼 둠). 서 있는 키 원기둥을 그 자리에 놓고 막힌 곳이 있는지 본다.
 @onready var _stand_check: ShapeCast3D = $StandCheck
@@ -262,7 +276,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_update_crouch(delta)
 
-	if not is_on_floor():
+	if not _on_ground():
 		velocity += get_gravity() * delta
 	elif Input.is_action_just_pressed("jump") and not _input_blocked() and not _land_slow_blocks_jump():
 		velocity.y = jump_velocity
@@ -287,14 +301,12 @@ func _physics_process(delta: float) -> void:
 	if land_cap >= 0.0:
 		target_speed = minf(target_speed, land_cap)
 	# 공중에서는 땅을 떠날 때의 속도를 쓴다 (방향은 바꿀 수 있음).
-	if is_on_floor():
+	if _on_ground():
 		_air_speed = target_speed
 	else:
 		target_speed = _air_speed
-	# 계단(턱)을 오르는 중이면 느려진다.
-	if _stair_timer > 0.0:
-		_stair_timer -= delta
-		target_speed *= _stair_factor
+	# 계단을 계속 오르내리는 중이면 느려진다.
+	target_speed *= _update_stair_slow(delta)
 	var target_velocity: Vector3 = direction * target_speed
 	var rate: float = deceleration if direction == Vector3.ZERO else acceleration
 	var velocity_before := Vector3(velocity.x, 0.0, velocity.z)
@@ -307,36 +319,52 @@ func _physics_process(delta: float) -> void:
 	_update_brake_tilt(delta, velocity_before, Vector3(velocity.x, 0.0, velocity.z))
 
 	var fall_speed: float = -velocity.y
-	var was_on_floor: bool = is_on_floor()
+	var was_grounded: bool = _on_ground()
 	var y_before: float = global_position.y
-	if StepClimber.try_step_up(self, delta, max_step_height + STEP_TOLERANCE) > 0.0:
-		_stair_timer = stair_slow_time
-		_stair_factor = stair_up_speed_factor
+	var climbed: float = StepClimber.try_step_up(self, delta, max_step_height + STEP_TOLERANCE, was_grounded)
+	if climbed > StepClimber.MIN_STEP:
+		_add_climb(climbed)
 	var move_velocity: Vector3 = velocity
-	move_and_slide()
+	if climbed >= 0.0:
+		# 턱 오르기가 이번 틱 수평 이동을 이미 했다: 수평 속도를 빼고 바닥 붙기만 한 뒤 되돌린다.
+		velocity = Vector3(0.0, velocity.y, 0.0)
+		move_and_slide()
+		velocity = Vector3(move_velocity.x, velocity.y, move_velocity.z)
+	else:
+		move_and_slide()
 	_push_bodies(move_velocity)
-	_step_down(was_on_floor)
-	_smooth_step(was_on_floor, y_before)
+	_step_down(was_grounded)
+	_smooth_step(was_grounded, y_before, climbed > 0.0)
 	_update_landing(fall_speed)
 	_update_step_noise(delta)
 	_update_head_bob(delta)
 
 
-## 턱을 오르내려 몸 높이가 갑자기 바뀌면, 카메라(Head)는 원래 높이에 남겨 두고 웅크리기 보간으로 천천히 따라가게 한다.
-## 내려가기 보조: 지난 프레임에 땅에 있다가 점프 없이 공중이 되면, 몸 한가운데 아래 max_step_height 안에 바닥이 있는지 보고 그 높이로 붙인다.
-## Godot 바닥 붙기(floor_snap)는 벗어나는 계단 단의 앞 모서리에 몸 테두리가 먼저 닿아 그 면을 45도 넘는 벽으로 읽고 포기한다.
-## 몸 한가운데는 이미 아래 단 위에 있어 모서리에 걸리지 않는다.
-func _step_down(was_on_floor: bool) -> void:
-	if not was_on_floor or is_on_floor() or velocity.y > 0.0 or max_step_height <= 0.0:
+## 내려가기 보조: 지난 틱에 땅 위였다가 점프 없이 공중이 되면, 몸(캡슐)을 아래로 max_step_height까지 쓸어 본다.
+## 바닥에 닿으면 그만큼 내리고 붙인다. 둥근 바닥이 벗어나는 턱 모서리에 걸리면(Godot는 45도 넘는 면이라 공중으로 봄)
+## 몸 한가운데 아래 광선으로 턱 높이 안에 바닥이 있는지 보고, 있으면 땅 위(_edge_grounded)로 둔다:
+## 중력으로 포물선을 그리며 떨어지지 않고(빠르게 계단을 내려가면 뜨던 것), 다음 틱에 모서리를 벗어나는 만큼 더 내려간다.
+func _step_down(was_grounded: bool) -> void:
+	_edge_grounded = false
+	if not was_grounded or is_on_floor() or velocity.y > 0.0 or max_step_height <= 0.0:
 		return
-	_step_down_ray.force_raycast_update()
-	if not _step_down_ray.is_colliding():
+	var hit := KinematicCollision3D.new()
+	if not test_move(global_transform, Vector3.DOWN * (max_step_height + STEP_TOLERANCE), hit):
 		return
-	if _step_down_ray.get_collision_normal().angle_to(Vector3.UP) > floor_max_angle:
-		return
-	global_position.y = _step_down_ray.get_collision_point().y
+	if hit.get_normal().angle_to(Vector3.UP) > floor_max_angle:
+		_step_down_ray.force_raycast_update()
+		if not _step_down_ray.is_colliding() \
+				or _step_down_ray.get_collision_normal().angle_to(Vector3.UP) > floor_max_angle:
+			return
+	global_position += hit.get_travel()
 	velocity.y = 0.0
 	apply_floor_snap()
+	_edge_grounded = not is_on_floor()
+
+
+## 땅 위인지: Godot 바닥 판정, 또는 둥근 바닥이 턱 모서리에 걸쳐 내려가는 중.
+func _on_ground() -> bool:
+	return is_on_floor() or _edge_grounded
 
 
 ## 몸으로 물리 물건(RigidBody3D)을 민다. CharacterBody3D는 기본으로 물건을 벽처럼 여겨 밀지 않으므로,
@@ -358,21 +386,65 @@ func _push_bodies(move_velocity: Vector3) -> void:
 			body.apply_impulse(push_dir * missing * body.mass, collision.get_position() - body.global_position)
 
 
-func _smooth_step(was_on_floor: bool, y_before: float) -> void:
-	if not (was_on_floor and is_on_floor()):
+## 턱을 height(m) 올랐다: 오르기 쪽에 쌓고 내려가기 쪽에서 뺀다.
+func _add_climb(height: float) -> void:
+	_climb_up += height
+	_climb_down = maxf(_climb_down - height, 0.0)
+
+
+## 턱을 height(m) 내려갔다: 내려가기 쪽에 쌓고 오르기 쪽에서 뺀다.
+func _add_descent(height: float) -> void:
+	_climb_down += height
+	_climb_up = maxf(_climb_up - height, 0.0)
+
+
+## 쌓인 높이를 줄이고, 이번 틱 속도에 곱할 계단 감속 값을 돌려준다.
+func _update_stair_slow(delta: float) -> float:
+	var keep: float = exp(-delta / maxf(stair_memory_time, 0.01))
+	_climb_up *= keep
+	_climb_down *= keep
+	var up: float = lerpf(1.0, stair_up_speed_factor, clampf(_climb_up / stair_full_height, 0.0, 1.0))
+	var down: float = lerpf(1.0, stair_down_speed_factor, clampf(_climb_down / stair_full_height, 0.0, 1.0))
+	return minf(up, down)
+
+
+## 턱을 오르내려 몸 높이가 갑자기 바뀌면, 카메라(Head)는 원래 높이에 남겨 두고 웅크리기 보간으로 천천히 따라가게 한다.
+## 오르내린 턱 높이를 계단 감속용으로 쌓는다.
+## stepped: 턱 오르기가 몸을 올렸으면 true (올라선 틱에 아직 바닥 판정이 안 나도 카메라를 부드럽게 따라가게).
+func _smooth_step(was_grounded: bool, y_before: float, stepped: bool = false) -> void:
+	if not stepped and not (was_grounded and _on_ground()):
+		_edge_roll_frames = 0
+		_edge_descent_frames = 0
 		return
 	var dy: float = global_position.y - y_before
-	# 한 칸 내려감 (가장 가파른 45도 비탈을 달려 내려가도 한 프레임 0.092m라 비탈은 해당 안 됨, 가장 낮은 계단 단 0.1m는 해당).
-	if dy < -STAIR_DOWN_MIN:
-		_stair_timer = stair_slow_time
-		_stair_factor = stair_down_speed_factor
-	if absf(dy) > STEP_SMOOTH_MIN:
+	# 캡슐 몸은 턱 모서리에 걸쳐 올라선 뒤 몇 프레임 동안 남은 높이를 타고 넘는다: 그 높이도 한 칸 오르기로 이어서 부드럽게 한다.
+	if stepped:
+		_edge_roll_frames = EDGE_ROLL_FRAMES
+	elif _edge_roll_frames > 0:
+		_edge_roll_frames -= 1
+		if get_floor_normal().angle_to(Vector3.UP) > STAIR_FLAT_MAX_ANGLE and dy > 0.0:
+			_head.position.y -= dy
+			return
+		_edge_roll_frames = 0
+	# 비탈을 오르내리는 높이 변화는 계단이 아니다 (빠르게 내려가면 한 프레임 5cm를 넘어 카메라가 끊기거나 떠 있었다).
+	if not stepped and get_floor_normal().angle_to(Vector3.UP) > STAIR_FLAT_MAX_ANGLE:
+		return
+	# 턱을 내려감 (비탈은 위에서 이미 빠짐): 계단 감속용으로 내려간 높이를 쌓는다.
+	# 캡슐 몸은 내려갈 때도 모서리를 타고 몇 프레임에 나눠 내려간다: 작은 높이와 큰 높이가 섞여 카메라가 끊기지 않게 모두 부드럽게 한다.
+	if _edge_grounded:
+		_edge_descent_frames = EDGE_ROLL_FRAMES
+	elif _edge_descent_frames > 0:
+		_edge_descent_frames -= 1
+	var edge_descent: bool = dy < 0.0 and _edge_descent_frames > 0
+	if dy < -StepClimber.MIN_STEP or edge_descent:
+		_add_descent(-dy)
+	if stepped or edge_descent or absf(dy) > STEP_SMOOTH_MIN:
 		_head.position.y -= dy
 
 
 ## 막 착지했으면 떨어진 높이만큼 소음을 내고 무릎을 굽힌다.
 func _update_landing(fall_speed: float) -> void:
-	var on_floor: bool = is_on_floor()
+	var on_floor: bool = _on_ground()
 	if on_floor and not _was_on_floor and fall_speed >= min_land_fall_speed:
 		_emit_noise(_land_noise_radius(fall_speed))
 		_start_land_dip(fall_speed)
@@ -383,7 +455,7 @@ func _update_landing(fall_speed: float) -> void:
 
 ## 바닥에서 움직이는 동안 한 걸음 간격마다 상태(웅크리기, 걷기, 달리기)에 맞는 소음을 낸다. 적은 이 소음에만 반응한다.
 func _update_step_noise(delta: float) -> void:
-	if not is_on_floor() or Vector2(velocity.x, velocity.z).length() < 0.5:
+	if not _on_ground() or Vector2(velocity.x, velocity.z).length() < 0.5:
 		_step_timer = 0.0
 		return
 	_step_timer -= delta
@@ -467,7 +539,7 @@ func _update_head_bob(delta: float) -> void:
 	var target_nod: float = 0.0
 	var interval: float = walk_step_interval
 	var speed: float = Vector2(velocity.x, velocity.z).length()
-	var moving: bool = is_on_floor() and speed >= 0.5
+	var moving: bool = _on_ground() and speed >= 0.5
 	if moving:
 		var state_speed: float = walk_speed
 		target_amplitude = Vector3(walk_bob_side, walk_bob_vertical, deg_to_rad(walk_bob_roll_degrees))
@@ -514,21 +586,21 @@ func _update_head_bob(delta: float) -> void:
 func _update_crouch(delta: float) -> void:
 	var wants_crouch: bool = Input.is_action_pressed("crouch") and not _input_blocked()
 	# 서 있는 몸이 들어가지 않는 곳(난간 위와 위층 바닥 사이 등)에 서면 저절로 웅크려 남은 공간에 맞춘다. 공간이 생기면 아래에서 다시 일어선다.
-	if not is_crouching and is_on_floor() and not _can_stand():
+	if not is_crouching and _on_ground() and not _can_stand():
 		is_crouching = true
 		_set_crouch_height(crouch_height)
 		_fit_to_ceiling()
 	if wants_crouch and (not is_crouching or crouch_body_height > crouch_height):
 		var tuck: float = (stand_height if not is_crouching else crouch_body_height) - crouch_height
 		is_crouching = true
-		if not is_on_floor():
+		if not _on_ground():
 			# 줄어든 몸은 원래 몸의 위쪽 부분이라 늘 빈자리다.
 			global_position.y += tuck
 			_head.position.y -= tuck
 		_set_crouch_height(crouch_height)
 	elif not wants_crouch and is_crouching:
 		var legs: float = stand_height - crouch_body_height
-		if is_on_floor():
+		if _on_ground():
 			if _can_stand():
 				is_crouching = false
 				_apply_body_height(stand_height)
@@ -654,7 +726,7 @@ func _lean_room(side: float) -> float:
 ## 속도가 줄어드는 동안만, 땅에서만 쏠린다. 마우스로 몸을 돌려도 세계 방향 속도는 그대로라 쏠리지 않는다.
 func _update_brake_tilt(delta: float, before: Vector3, after: Vector3) -> void:
 	var target := Vector2.ZERO
-	if is_on_floor() and after.length() < before.length() and deceleration > 0.0:
+	if _on_ground() and after.length() < before.length() and deceleration > 0.0:
 		var drop: Vector3 = (before - after) / (deceleration * delta)
 		var ratio := Vector2(drop.dot(-global_transform.basis.z), drop.dot(global_transform.basis.x)).limit_length(1.0)
 		target = -deg_to_rad(brake_pitch_max_degrees) * ratio
