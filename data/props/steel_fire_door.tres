@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DoorStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/props/door_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+mass = 60.0
+thickness = 0.05
+hinge_damp = 1.0
+bounce = 0.02
+friction = 0.5
+color = Color(0.45, 0.47, 0.5, 1)
+metallic = 0.7
+motor_speed = 2.5
+motor_max_impulse = 150.0
+toggle_noise_radius = 4.0
+closer_preload = 20.0
+closer_spring = 20.0
+frame_thickness = 0.06
+creak_max_radius = 6.0
+slam_max_radius = 25.0
+slam_full_speed = 3.0
+handle_color = Color(0.7, 0.72, 0.74, 1)

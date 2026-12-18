@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/door.gd" id="1_door"]
+[ext_resource type="Resource" path="res://data/props/wood_door.tres" id="2_stats"]
+
+[sub_resource type="BoxShape3D" id="Shape_panel"]
+size = Vector3(0.88, 2.09, 0.04)
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1_door")
+stats = ExtResource("2_stats")
+
+[node name="Frame" type="StaticBody3D" parent="."]
+
+[node name="Panel" type="RigidBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Panel"]
+shape = SubResource("Shape_panel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Panel"]
+
+[node name="HingeJoint3D" type="HingeJoint3D" parent="."]
+node_a = NodePath("../Panel")

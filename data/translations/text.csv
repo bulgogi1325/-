@@ -47,3 +47,5 @@ LANG_NAME,한국어,English
 MENU_BACK,뒤로,Back
 PROP_OIL_DRUM,드럼통,Oil drum
 PROP_ALUMINUM_CAN,깡통,Aluminum can
+PROMPT_DOOR_OPEN,F) 열기,F) Open
+PROMPT_DOOR_CLOSE,F) 닫기,F) Close

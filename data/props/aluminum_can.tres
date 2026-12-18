@@ -14,3 +14,4 @@ friction = 0.3
 contact_linear_damp = 0.8
 contact_angular_damp = 0.8
 hold_distance = 0.7
+blocks_characters = false

@@ -24,5 +24,7 @@ extends Resource
 ## 닿은 채 이동이 settle_speed, 회전이 settle_angular_speed(rad/s)보다 느린 상태가 settle_time초 이어지면 바로 잠재운다 (아주 느린 미끄러짐 방지).
 @export var settle_angular_speed: float = 0.5
 @export var settle_time: float = 0.3
+## false면 가벼운 물건 충돌 층(LIGHT_PROPS_LAYER)에 둔다: 물건은 캐릭터에 부딪혀 밀려나지만, 캐릭터는 이 물건을 못 느껴 걸음이 막히지 않는다 (깡통 등).
+@export var blocks_characters: bool = true
 ## 들었을 때 물건 중심이 카메라 정면에서 떨어진 거리(m).
 @export var hold_distance: float = 1.0

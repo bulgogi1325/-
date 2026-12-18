@@ -346,6 +346,11 @@ aim={
 locale/translations=PackedStringArray("res://data/translations/text.ko.translation", "res://data/translations/text.en.translation")
 locale/fallback="ko"
 
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_3="light_props"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

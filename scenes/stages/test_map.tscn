@@ -7,6 +7,10 @@
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="5_ftp0h"]
 [ext_resource type="PackedScene" path="res://scenes/props/oil_drum.tscn" id="6_yy0nq"]
 [ext_resource type="PackedScene" path="res://scenes/props/aluminum_can.tscn" id="9_lvtlt"]
+[ext_resource type="PackedScene" path="res://scenes/props/door.tscn" id="11_vpcvl"]
+[ext_resource type="Resource" path="res://data/props/wood_door.tres" id="13_ncw07"]
+[ext_resource type="Resource" path="res://data/props/steel_fire_door.tres" id="14_8w06d"]
+[ext_resource type="Resource" path="res://data/props/steel_door.tres" id="15_steel"]
 
 [sub_resource type="Environment" id="Environment_yy0nq"]
 background_mode = 1
@@ -16,6 +20,234 @@ ambient_light_color = Color(0.65, 0.67, 0.7, 1)
 ambient_light_energy = 0.5
 fog_enabled = true
 fog_light_color = Color(0.55, 0.57, 0.6, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_u7mx1"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_calsd"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3h5yk"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_obm35"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_laxyh"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nic0o"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ldkk4"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kkib3"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_istja"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_enooi"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_urfda"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7y06s"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vk3wg"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q1s3c"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_248tc"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kjn3k"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2gmxf"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hueus"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_c7j4w"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l4em1"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8te8n"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_x2oah"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ck3el"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2d0p0"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q1vwj"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mn2df"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j4c87"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_anxum"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uvsk7"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7u8lg"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vv21o"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_06pwm"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cb1s8"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yxyvt"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pb52i"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r8ge4"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jtlna"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8yiyc"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_k85gu"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lp0w3"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_degcb"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mh1j7"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8h45p"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_u4gov"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1hqhb"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f2nrx"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ih87k"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_22bjt"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2iw4"]
+friction = 0.6
+bounce = 0.1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_41id4"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uc5v5"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sfjcp"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8117w"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_u4bf1"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l8l0d"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2ahsa"]
+friction = 0.3
+bounce = 0.35
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vr7h5"]
+friction = 0.3
+bounce = 0.35
 
 [node name="TestMap" type="Node3D" unique_id=1674511354]
 
@@ -2219,8 +2451,7 @@ text = "0.05~0.3m"
 font_size = 64
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1701643491 instance=ExtResource("4_n12hn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.041833334, 45)
-velocity = Vector3(0, -0.32666668, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0009999964, 45)
 floor_snap_length = 0.4
 script = ExtResource("5_ftp0h")
 
@@ -2905,139 +3136,274 @@ material = ExtResource("2_mbeko")
 [node name="Loose" type="Node3D" parent="Combat/Town" unique_id=1984206633]
 
 [node name="OilDrum1" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1051376104 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0.43799976, -73)
+transform = Transform3D(1, -3.603318e-06, 5.279394e-11, 3.603318e-06, 1, 2.596369e-06, -6.214948e-11, -2.596369e-06, 1, -7.100001, 0.43299797, -73.000015)
+physics_material_override = SubResource("PhysicsMaterial_u7mx1")
+linear_velocity = Vector3(0.0007729781, -7.3305855e-05, -0.00025753)
+angular_velocity = Vector3(-0.0006577498, 3.4846317e-09, -0.00025280926)
 
 [node name="OilDrum2" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=846974816 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -7.1, 0.29499975, -74.2)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -7.1, 0.2899998, -74.2)
+physics_material_override = SubResource("PhysicsMaterial_calsd")
+linear_velocity = Vector3(-1.4773732e-13, -9.946861e-06, -1.3280269e-05)
+angular_velocity = Vector3(1.0568969e-05, 1.4013686e-14, 4.409878e-13)
 
 [node name="AluminumCan1" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1009273894 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.12499976, -75.4)
+transform = Transform3D(1, -1.0190411e-05, -2.634361e-09, 1.0190411e-05, 1, 4.479895e-05, 2.1778412e-09, -4.479895e-05, 1, -7.299976, 0.119998224, -75.400024)
+physics_material_override = SubResource("PhysicsMaterial_3h5yk")
+linear_velocity = Vector3(0.00086778594, -0.00016697521, -0.00076307304)
+angular_velocity = Vector3(-0.003467646, -8.871052e-07, 9.463448e-05)
 
 [node name="AluminumCan2" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1798033408 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(0.8660254, 0.5, -2.1855694e-08, 0, -4.371139e-08, -1, -0.5, 0.8660254, -3.7855173e-08, -6.8, 0.074999765, -71.9)
+transform = Transform3D(0.8660254, 0.5, -2.3394823e-06, -4.1276217e-06, 2.503395e-06, -0.99999994, -0.5, 0.8660254, 4.23193e-06, -6.800001, 0.069999754, -71.9)
+physics_material_override = SubResource("PhysicsMaterial_obm35")
+linear_velocity = Vector3(3.6663594e-05, -3.2985296e-05, 5.181971e-05)
+angular_velocity = Vector3(-0.00016353637, 9.022877e-10, 0.00026666542)
 
 [node name="OilDrum3" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1643564846 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, 0.43799976, -68)
+transform = Transform3D(1, -6.8063955e-06, -3.6824935e-11, 6.8063955e-06, 1, -4.235785e-06, 6.565536e-11, 4.235785e-06, 1, -32.500015, 0.43299943, -68.000015)
+physics_material_override = SubResource("PhysicsMaterial_laxyh")
+linear_velocity = Vector3(-0.00055177754, -3.4143253e-05, -0.00039414002)
+angular_velocity = Vector3(0.00021175224, -1.7281513e-08, 0.0003782356)
 
 [node name="OilDrum4" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1857261868 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.8, 0.43799976, -67.9)
+transform = Transform3D(1, 1.0123949e-06, 5.051912e-10, -1.0123949e-06, 1, -5.910656e-07, -5.0578963e-10, 5.910656e-07, 1, -31.799988, 0.43299818, -67.9)
+physics_material_override = SubResource("PhysicsMaterial_nic0o")
+linear_velocity = Vector3(0.00023627731, -0.00010837575, 0.0007661252)
+angular_velocity = Vector3(0.0003737311, -3.898979e-10, -0.0009179603)
 
 [node name="AluminumCan3" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=120863965 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, 0.9959997, -68)
+transform = Transform3D(1, 3.671984e-05, -4.3613678e-08, -3.671984e-05, 1, -2.9575414e-05, 4.252767e-08, 2.9575414e-05, 1, -32.499947, 0.98599744, -68)
+physics_material_override = SubResource("PhysicsMaterial_ldkk4")
+linear_velocity = Vector3(-0.0018178464, -0.0002692163, -0.0026359856)
+angular_velocity = Vector3(-0.011001447, -2.1791664e-06, -0.000731551)
 
 [node name="AluminumCan4" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=652793260 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(0.34202015, 0.9396926, -4.1075268e-08, 0, -4.371139e-08, -1, -0.9396926, 0.34202015, -1.4950176e-08, -31.2, 0.074999765, -67.4)
+transform = Transform3D(0.34202027, 0.9396925, -1.847744e-06, -1.2814999e-06, -1.4305115e-06, -0.9999999, -0.9396925, 0.34202012, 7.748604e-07, -31.2, 0.0699998, -67.4)
+physics_material_override = SubResource("PhysicsMaterial_kkib3")
+linear_velocity = Vector3(-2.4530036e-05, -2.0945492e-05, -6.47071e-06)
+angular_velocity = Vector3(0.00024015308, -5.130051e-10, -9.840698e-05)
 
 [node name="OilDrum5" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1143809719 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(0.76604444, 0.6427876, -2.8097137e-08, 0, -4.371139e-08, -1, -0.6427876, 0.76604444, -3.3484866e-08, -29.5, 0.29499975, -82.2)
+transform = Transform3D(0.7660444, 0.64278764, -2.3841858e-07, 1.7881393e-07, -4.7683716e-07, -1, -0.64278764, 0.7660444, -4.7683716e-07, -29.499998, 0.28999937, -82.2)
+physics_material_override = SubResource("PhysicsMaterial_istja")
+linear_velocity = Vector3(-6.817627e-05, -5.543068e-05, -7.6489654e-05)
+angular_velocity = Vector3(8.776172e-05, 1.8929706e-12, -9.456265e-05)
 
 [node name="AluminumCan5" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1773366775 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.4, 0.12499976, -81)
+transform = Transform3D(1, -4.4743025e-05, -2.1366868e-09, 4.4743025e-05, 1, -1.0231169e-05, 2.5944602e-09, 1.0231169e-05, 1, -30.400023, 0.119998254, -81.00002)
+physics_material_override = SubResource("PhysicsMaterial_enooi")
+linear_velocity = Vector3(-0.0007614037, -0.00016717713, -0.00086938636)
+angular_velocity = Vector3(8.0000376e-05, -8.857823e-07, 0.0034577276)
 
 [node name="AluminumCan6" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1677175027 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(0.9848077, 0.17364818, -7.590403e-09, 0, -4.371139e-08, -1, -0.17364818, 0.9848077, -4.304731e-08, -28.4, 0.074999765, -82.9)
+transform = Transform3D(0.9848077, 0.17364821, -1.1175871e-07, -1.4156103e-07, 1.1920929e-07, -1, -0.17364821, 0.9848078, 1.1920929e-07, -28.4, 0.06999993, -82.9)
+physics_material_override = SubResource("PhysicsMaterial_urfda")
+linear_velocity = Vector3(1.9632257e-07, -1.1351819e-05, 1.4836552e-06)
+angular_velocity = Vector3(-8.598719e-05, -6.286677e-13, 5.73703e-05)
 
 [node name="OilDrum6" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=527965179 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0.43799976, -70.6)
+transform = Transform3D(1, -7.839875e-06, -6.057544e-11, 7.839875e-06, 1, 1.8435541e-06, 4.612221e-11, -1.8435541e-06, 1, -17.500004, 0.43299946, -70.60001)
+physics_material_override = SubResource("PhysicsMaterial_7y06s")
+linear_velocity = Vector3(-0.00011295201, -3.2114855e-05, -0.0006663357)
+angular_velocity = Vector3(-0.00011073338, -1.7371905e-08, 0.00041992165)
 
 [node name="OilDrum7" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1077699 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.8, 0.43799976, -70.7)
+transform = Transform3D(1, -1.5874052e-06, -4.8537313e-11, 1.5874052e-06, 1, -7.640958e-06, 6.066661e-11, 7.640958e-06, 1, -16.800018, 0.4329994, -70.7)
+physics_material_override = SubResource("PhysicsMaterial_vk3wg")
+linear_velocity = Vector3(-0.00066514936, -3.3714205e-05, 0.00011134271)
+angular_velocity = Vector3(0.00041326924, -1.733514e-08, 0.00011008349)
 
 [node name="AluminumCan7" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1250848264 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0.9959997, -70.6)
+transform = Transform3D(1, 4.206565e-06, -4.6076515e-08, -4.2065667e-06, 1, -4.625725e-05, 4.5881933e-08, 4.625725e-05, 1, -17.499962, 0.98599744, -70.59996)
+physics_material_override = SubResource("PhysicsMaterial_q1s3c")
+linear_velocity = Vector3(0.00057046127, -0.00026782328, -0.003148733)
+angular_velocity = Vector3(-0.007289935, -2.364208e-06, -0.008245951)
 
 [node name="AluminumCan8" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1296551686 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(-0.50000006, 0.8660254, -3.7855173e-08, 0, -4.371139e-08, -1, -0.8660254, -0.50000006, 2.1855696e-08, -16.2, 0.074999765, -71.2)
+transform = Transform3D(-0.5000001, 0.86602545, -3.5762787e-06, 2.9206276e-06, -2.503395e-06, -1, -0.86602545, -0.50000006, -1.3113022e-06, -16.199997, 0.06999965, -71.2)
+physics_material_override = SubResource("PhysicsMaterial_248tc")
+linear_velocity = Vector3(-5.404147e-05, -3.2976208e-05, 3.4361707e-05)
+angular_velocity = Vector3(-0.00029944014, 8.313792e-10, -0.00013165287)
 
 [node name="OilDrum8" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1691075670 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.4, 0.43799976, -58.5)
+transform = Transform3D(1, -3.5472885e-06, 2.0119616e-10, 3.5472885e-06, 1, -3.2227754e-06, -1.8976405e-10, 3.2227754e-06, 1, -21.400007, 0.4329985, -58.500008)
+physics_material_override = SubResource("PhysicsMaterial_kjn3k")
+linear_velocity = Vector3(-0.0002797475, -6.923533e-05, 0.0006383209)
+angular_velocity = Vector3(0.0008298594, -1.590277e-08, -0.00049225637)
 
 [node name="AluminumCan9" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=137127544 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(0.64278764, 0.76604444, -3.3484866e-08, 0, -4.371139e-08, -1, -0.76604444, 0.64278764, -2.809714e-08, -24.5, 0.074999765, -61.5)
+transform = Transform3D(0.6427876, 0.7660445, -2.6524067e-06, -6.2584877e-07, -2.861023e-06, -1, -0.7660445, 0.6427876, -1.4305115e-06, -24.499998, 0.0699996, -61.499996)
+physics_material_override = SubResource("PhysicsMaterial_2gmxf")
+linear_velocity = Vector3(-7.152946e-05, -4.1239495e-05, -5.889344e-05)
+angular_velocity = Vector3(0.000317765, -5.8607524e-10, -0.00018202025)
 
 [node name="AluminumCan10" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1942045982 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.3, 0.12499976, -59)
+transform = Transform3D(1, 1.8970939e-05, 3.122537e-08, -1.8970939e-05, 1, -3.513112e-05, -3.1891837e-08, 3.513112e-05, 1, -24.29998, 0.119997516, -59)
+physics_material_override = SubResource("PhysicsMaterial_hueus")
+linear_velocity = Vector3(0.00017952477, -0.0003414378, 0.0014223908)
+angular_velocity = Vector3(0.0048729097, 1.3460482e-07, -0.0062976577)
 
 [node name="OilDrum9" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1837798900 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(0.25881907, 0.9659258, -4.222196e-08, 0, -4.371139e-08, -1, -0.9659258, 0.25881907, -1.1313341e-08, -20.6, 0.29499975, -80.4)
+transform = Transform3D(0.25881916, 0.9659258, 2.9802322e-08, -8.940697e-08, 5.9604645e-08, -1, -0.9659258, 0.25881913, 1.1920929e-07, -20.6, 0.2899998, -80.4)
+physics_material_override = SubResource("PhysicsMaterial_c7j4w")
+linear_velocity = Vector3(-3.0909738e-05, -1.9354726e-05, -1.1512424e-05)
+angular_velocity = Vector3(2.9042314e-05, 1.9043408e-12, -2.5686466e-05)
 
 [node name="AluminumCan11" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=913837622 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 0.12499976, -76.8)
+transform = Transform3D(1, 4.4989163e-05, -2.165702e-09, -4.4989163e-05, 1, 1.0381254e-05, 2.6327458e-09, -1.0381254e-05, 1, -20.499977, 0.11999825, -76.79998)
+physics_material_override = SubResource("PhysicsMaterial_l4em1")
+linear_velocity = Vector3(0.0007624975, -0.00016784196, 0.0008687912)
+angular_velocity = Vector3(-8.4575964e-05, -8.867349e-07, -0.0034667647)
 
 [node name="AluminumCan12" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=941011744 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(-0.9396926, -0.34202015, 1.4950176e-08, 0, -4.371139e-08, -1, 0.34202015, -0.9396926, 4.1075268e-08, -23.7, 0.074999765, -79.6)
+transform = Transform3D(-0.93969274, -0.34202012, -1.7434359e-06, 2.3245811e-06, -1.3113022e-06, -1, 0.34202015, -0.9396927, 1.9669533e-06, -23.7, 0.069999844, -79.6)
+physics_material_override = SubResource("PhysicsMaterial_8te8n")
+linear_velocity = Vector3(1.0678248e-05, -1.8932207e-05, 2.424298e-05)
+angular_velocity = Vector3(-0.00010246952, 3.7543227e-10, 0.00017996364)
 
 [node name="OilDrum10" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=384626482 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.2, 0.43799976, -89)
+transform = Transform3D(1, -1.6632016e-06, -4.7238047e-11, 1.6632016e-06, 1, -7.6136535e-06, 5.9901084e-11, 7.6136535e-06, 1, -27.20002, 0.43299943, -89)
+physics_material_override = SubResource("PhysicsMaterial_x2oah")
+linear_velocity = Vector3(-0.00066662586, -3.4803532e-05, 0.000109153996)
+angular_velocity = Vector3(0.00040777982, -1.727625e-08, 0.00011384167)
 
 [node name="AluminumCan13" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=584379402 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(0.9659258, 0.25881904, -1.131334e-08, 0, -4.371139e-08, -1, -0.25881904, 0.9659258, -4.222196e-08, -21.6, 0.074999765, -92.4)
+transform = Transform3D(0.9659258, 0.2588191, -3.1292439e-06, -3.516674e-06, 9.536743e-07, -1, -0.2588191, 0.9659259, 1.7881393e-06, -21.6, 0.06999984, -92.4)
+physics_material_override = SubResource("PhysicsMaterial_ck3el")
+linear_velocity = Vector3(1.0242564e-05, -1.4822936e-05, 8.9193345e-06)
+angular_velocity = Vector3(-0.00012334202, 1.6354344e-10, 1.7166625e-05)
 
 [node name="AluminumCan14" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=438444586 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.6, 0.12499976, -92.6)
+transform = Transform3D(1, -2.4428646e-05, -1.88955e-09, 2.4428646e-05, 1, -3.8754126e-05, 2.8362608e-09, 3.8754126e-05, 1, -25.600033, 0.11999825, -92.6)
+physics_material_override = SubResource("PhysicsMaterial_2d0p0")
+linear_velocity = Vector3(-0.0011533715, -0.00016717699, -7.682077e-05)
+angular_velocity = Vector3(0.0024984498, -8.8527725e-07, 0.0023886818)
 
 [node name="OilDrum11" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=229633766 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.2, 0.43799976, -64.3)
+transform = Transform3D(1, -5.6486897e-07, 5.052094e-10, 5.6486897e-07, 1, -7.810704e-07, -5.0476817e-10, 7.810704e-07, 1, -41.199993, 0.4329982, -64.29999)
+physics_material_override = SubResource("PhysicsMaterial_q1vwj")
+linear_velocity = Vector3(-0.0007645726, -0.00010726106, 0.00023324836)
+angular_velocity = Vector3(0.0009110838, -3.553433e-10, 0.00036989327)
 
 [node name="AluminumCan15" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=411036674 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0.12499976, -63.6)
+transform = Transform3D(1, -1.8922037e-05, 3.126482e-08, 1.8922037e-05, 1, 3.5115205e-05, -3.1929268e-08, -3.5115205e-05, 1, -36.000015, 0.11999748, -63.6)
+physics_material_override = SubResource("PhysicsMaterial_mn2df")
+linear_velocity = Vector3(-0.00018046868, -0.00034257967, -0.0014227848)
+angular_velocity = Vector3(-0.004876181, 1.3514267e-07, 0.006309423)
 
 [node name="AluminumCan16" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=742542958 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(0.17364822, 0.9848077, -4.304731e-08, 0, -4.371139e-08, -1, -0.9848077, 0.17364822, -7.590405e-09, -36.5, 0.074999765, -63.9)
+transform = Transform3D(0.173648, 0.98480785, -3.5762787e-07, -3.5762787e-07, -3.5762787e-07, -1, -0.98480785, 0.17364806, 2.3841858e-07, -36.5, 0.06999981, -63.9)
+physics_material_override = SubResource("PhysicsMaterial_j4c87")
+linear_velocity = Vector3(-1.1751262e-06, -1.1576589e-05, -1.1858892e-06)
+angular_velocity = Vector3(4.321942e-05, 1.7649781e-12, -9.0249465e-05)
 
 [node name="AluminumCan17" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1372445737 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(-0.9396926, 0.3420202, -1.4950178e-08, 0, -4.371139e-08, -1, -0.3420202, -0.9396926, 4.1075268e-08, -33.2, 0.074999765, -59.6)
+transform = Transform3D(-0.93969274, 0.34202015, 2.1010637e-06, -2.8014183e-06, -1.5497208e-06, -1.0000001, -0.34202015, -0.9396927, 2.3841858e-06, -33.2, 0.06999976, -59.6)
+physics_material_override = SubResource("PhysicsMaterial_anxum")
+linear_velocity = Vector3(-1.2358815e-05, -2.005066e-05, 2.2934544e-05)
+angular_velocity = Vector3(-0.00012117071, -3.663667e-10, -0.00015592364)
 
 [node name="OilDrum12" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=874891417 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0.43799976, -82.2)
+transform = Transform3D(1, 1.1532511e-06, 5.07687e-10, -1.1532511e-06, 1, -6.845539e-07, -5.084765e-10, 6.845539e-07, 1, -8.79999, 0.43299818, -82.2)
+physics_material_override = SubResource("PhysicsMaterial_uvsk7")
+linear_velocity = Vector3(0.00024094168, -0.00010909739, 0.0007673758)
+angular_velocity = Vector3(0.00037624387, -2.377325e-10, -0.00092963123)
 
 [node name="AluminumCan18" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1261328235 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(0.90630776, 0.42261827, -1.8473232e-08, 0, -4.371139e-08, -1, -0.42261827, 0.90630776, -3.961597e-08, -10.5, 0.074999765, -78)
+transform = Transform3D(0.9063078, 0.42261827, 2.875924e-06, 4.1127205e-06, -2.026558e-06, -1, -0.42261827, 0.9063078, -3.5762787e-06, -10.499999, 0.06999969, -78)
+physics_material_override = SubResource("PhysicsMaterial_7u8lg")
+linear_velocity = Vector3(-2.4529654e-05, -2.8122555e-05, -3.6229758e-05)
+angular_velocity = Vector3(0.00016018133, 6.6656647e-10, -0.00020204566)
 
 [node name="AluminumCan19" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1662872278 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.12499976, -82.2)
+transform = Transform3D(1, 3.791845e-05, 3.1367183e-08, -3.791845e-05, 1, -1.16646215e-05, -3.180949e-08, 1.166462e-05, 1, -13.999987, 0.11999745, -82.20001)
+physics_material_override = SubResource("PhysicsMaterial_vv21o")
+linear_velocity = Vector3(0.0011335218, -0.00034143848, 0.0008785484)
+angular_velocity = Vector3(-0.0010138903, 1.3793317e-07, -0.007913829)
 
 [node name="OilDrum13" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=822137671 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.4, 0.43799976, -73.2)
+transform = Transform3D(1, 5.002098e-07, 5.0586146e-10, -5.002098e-07, 1, 8.700745e-07, -5.0542626e-10, -8.700745e-07, 1, -40.40001, 0.43299824, -73.20001)
+physics_material_override = SubResource("PhysicsMaterial_06pwm")
+linear_velocity = Vector3(0.0007652064, -0.00010791294, -0.00023286465)
+angular_velocity = Vector3(-0.0009100732, -6.0232797e-10, -0.000372146)
 
 [node name="AluminumCan20" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1308894100 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(-0.08715577, 0.9961947, -4.3545054e-08, 0, -4.371139e-08, -1, -0.9961947, -0.08715577, 3.8096997e-09, -40, 0.074999765, -76.5)
+transform = Transform3D(-0.08715582, 0.9961947, 0, 0, 0, -1, -0.9961947, -0.08715579, 0, -40, 0.069999926, -76.5)
+physics_material_override = SubResource("PhysicsMaterial_cb1s8")
+linear_velocity = Vector3(8.055037e-07, -6.198517e-06, 2.1303791e-07)
+angular_velocity = Vector3(-1.102261e-05, -2.3280092e-13, -3.5961588e-05)
 
 [node name="AluminumCan21" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=855225626 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0.12499976, -73.5)
+transform = Transform3D(1, 2.4410481e-05, -1.934074e-09, -2.4410481e-05, 1, 3.8853945e-05, 2.8825176e-09, -3.8853945e-05, 1, -35.999966, 0.11999826, -73.5)
+physics_material_override = SubResource("PhysicsMaterial_yxyvt")
+linear_velocity = Vector3(0.0011528279, -0.0001672345, 7.691661e-05)
+angular_velocity = Vector3(-0.0024945845, -8.871083e-07, -0.0023826575)
 
 [node name="AluminumCan22" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1848613534 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.12499976, -63.6)
+transform = Transform3D(1, -3.485894e-05, 3.187012e-08, 3.485894e-05, 1, -1.8897983e-05, -3.1211354e-08, 1.8897983e-05, 1, -10.000002, 0.11999754, -63.599983)
+physics_material_override = SubResource("PhysicsMaterial_pb52i")
+linear_velocity = Vector3(-0.0014213176, -0.00034145545, 0.0001777611)
+angular_velocity = Vector3(0.006284019, 1.3260922e-07, 0.004867077)
 
 [node name="AluminumCan23" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=2082996291 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(-0.76604444, 0.64278764, -2.809714e-08, 0, -4.371139e-08, -1, -0.64278764, -0.76604444, 3.3484866e-08, -13.5, 0.074999765, -60.4)
+transform = Transform3D(-0.7660444, 0.6427877, 0, -2.5629997e-06, -3.0994415e-06, -1, -0.6427877, -0.7660444, 4.053116e-06, -13.499998, 0.06999961, -60.400005)
+physics_material_override = SubResource("PhysicsMaterial_r8ge4")
+linear_velocity = Vector3(-6.297873e-05, -4.123936e-05, 6.8091584e-05)
+angular_velocity = Vector3(-0.00023098796, -5.624297e-10, -0.00025928335)
 
 [node name="OilDrum14" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1404311334 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.1, 0.43799976, -89.6)
+transform = Transform3D(1, -4.427342e-06, -7.405128e-11, 4.427342e-06, 1, 6.707286e-06, 4.4355835e-11, -6.707286e-06, 1, -40.099987, 0.43299946, -89.60001)
+physics_material_override = SubResource("PhysicsMaterial_jtlna")
+linear_velocity = Vector3(0.00039018263, -3.164025e-05, -0.000549768)
+angular_velocity = Vector3(-0.0003710329, -1.7502932e-08, 0.00021671869)
 
 [node name="AluminumCan24" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=706092385 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(0.81915206, 0.57357645, -2.5071824e-08, 0, -4.371139e-08, -1, -0.57357645, 0.81915206, -3.5806274e-08, -36, 0.074999765, -86.4)
+transform = Transform3D(0.81915206, 0.57357645, 1.1622906e-06, 3.427267e-06, -2.9802322e-06, -1, -0.57357645, 0.8191521, -4.4107437e-06, -36, 0.06999964, -86.4)
+physics_material_override = SubResource("PhysicsMaterial_8yiyc")
+linear_velocity = Vector3(-5.0299175e-05, -3.7368227e-05, -6.364266e-05)
+angular_velocity = Vector3(0.0001798048, 8.80369e-10, -0.00028600963)
 
 [node name="AluminumCan25" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1201596391 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.3, 0.12499976, -89.8)
+transform = Transform3D(1, -1.8637373e-05, 3.1277263e-08, 1.8637373e-05, 1, 3.5092915e-05, -3.1931304e-08, -3.5092915e-05, 1, -36.300014, 0.11999748, -89.8)
+physics_material_override = SubResource("PhysicsMaterial_k85gu")
+linear_velocity = Vector3(-0.000179801, -0.00034128592, -0.0014226781)
+angular_velocity = Vector3(-0.0048768437, 1.3656006e-07, 0.0063060257)
 
 [node name="AluminumCan26" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=364008190 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(0.49999997, 0.86602545, -3.7855173e-08, 0, -4.371139e-08, -1, -0.86602545, 0.49999997, -2.1855692e-08, -28, 0.074999765, -63)
+transform = Transform3D(0.5, 0.86602545, -3.963709e-06, -3.5464764e-06, -2.6226044e-06, -1, -0.86602545, 0.50000006, 1.7881393e-06, -27.999996, 0.06999972, -63)
+physics_material_override = SubResource("PhysicsMaterial_lp0w3")
+linear_velocity = Vector3(-5.2145104e-05, -3.321172e-05, -3.5837922e-05)
+angular_velocity = Vector3(0.000278373, -9.0094987e-10, -0.0001587604)
 
 [node name="AluminumCan27" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1814499243 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(-0.9848077, -0.17364822, 7.590405e-09, 0, -4.371139e-08, -1, 0.17364822, -0.9848077, 4.304731e-08, -27, 0.074999765, -73)
+transform = Transform3D(-0.98480785, -0.17364821, -3.054738e-07, 3.799796e-07, -4.7683716e-07, -1, 0.17364821, -0.9848078, 4.172325e-07, -27, 0.06999982, -73)
+physics_material_override = SubResource("PhysicsMaterial_degcb")
+linear_velocity = Vector3(1.1202983e-06, -1.2249692e-05, 7.881692e-07)
+angular_velocity = Vector3(-9.578257e-05, -4.7169067e-13, 4.4161447e-05)
 
 [node name="AluminumCan28" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=402090606 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.12499976, -86)
+transform = Transform3D(1, -1.9170016e-05, 3.122575e-08, 1.9170016e-05, 1, 3.4806922e-05, -3.1893e-08, -3.4806922e-05, 1, -19.50002, 0.119997494, -86)
+physics_material_override = SubResource("PhysicsMaterial_mh1j7")
+linear_velocity = Vector3(-0.00018036002, -0.00034232996, -0.0014218112)
+angular_velocity = Vector3(-0.004872852, 1.3223149e-07, 0.0063077346)
 
 [node name="AluminumCan29" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=656316022 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(-0.1736482, 0.9848077, -4.304731e-08, 0, -4.371139e-08, -1, -0.9848077, -0.1736482, 7.590404e-09, -30, 0.074999765, -88)
+transform = Transform3D(-0.173648, 0.9848077, -4.172325e-07, 4.172325e-07, -2.3841858e-07, -0.99999994, -0.9848077, -0.17364806, -2.3841858e-07, -30, 0.06999986, -88)
+physics_material_override = SubResource("PhysicsMaterial_8h45p")
+linear_velocity = Vector3(-1.0400672e-06, -1.1793986e-05, 1.1655472e-06)
+angular_velocity = Vector3(-4.3510903e-05, -2.341545e-12, -9.218173e-05)
 
 [node name="AluminumCan30" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1623104843 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(-0.34202006, -0.9396927, 4.107527e-08, 0, -4.371139e-08, -1, 0.9396927, -0.34202006, 1.4950173e-08, -25.5, 0.074999765, -70)
+transform = Transform3D(-0.34202003, -0.9396927, -2.5331974e-06, 2.9206276e-06, 1.6093254e-06, -1, 0.9396926, -0.34202003, 2.1457672e-06, -25.5, 0.069999814, -70)
+physics_material_override = SubResource("PhysicsMaterial_u4gov")
+linear_velocity = Vector3(-2.214678e-05, -2.1166494e-05, -1.2619151e-05)
+angular_velocity = Vector3(0.00015220945, -4.3533263e-10, -0.00013229284)
 
 [node name="AluminumCan31" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1045915653 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.12499976, -62.5)
+transform = Transform3D(1, -3.8258295e-05, 3.136446e-08, 3.8258295e-05, 1, 1.137014e-05, -3.1799463e-08, -1.1370138e-05, 1, -18.000013, 0.11999751, -62.49999)
+physics_material_override = SubResource("PhysicsMaterial_1hqhb")
+linear_velocity = Vector3(-0.0011326786, -0.00034174963, -0.0008783488)
+angular_velocity = Vector3(0.0010128177, 1.3448039e-07, 0.007901968)
 
 [node name="Trenches" type="Node3D" parent="Combat" unique_id=437236945]
 
@@ -4926,61 +5292,255 @@ font_size = 64
 [node name="Props" type="Node3D" parent="." unique_id=1851046252]
 
 [node name="OilDrum1" type="RigidBody3D" parent="Props" unique_id=2031033915 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, -1.0833969e-05, 3.4958365e-08, 1.0833969e-05, 1, 1.7144412e-06, -3.497694e-08, -1.7144407e-06, 1, 3.499995, 0.43300048, 37.999985)
-linear_velocity = Vector3(-0.00030712187, 2.8205479e-05, -0.0009337996)
-angular_velocity = Vector3(-0.00010286645, 2.098059e-06, 0.0006500381)
+transform = Transform3D(1, -1.8312423e-06, 3.5498452e-08, 1.8312423e-06, 1, -1.5082874e-06, -3.5495688e-08, 1.5082874e-06, 1, 3.4999976, 0.43299952, 37.999985)
+physics_material_override = SubResource("PhysicsMaterial_f2nrx")
+linear_velocity = Vector3(8.088849e-05, -4.8640095e-07, 2.4435183e-05)
+angular_velocity = Vector3(1.6814738e-06, -1.0520074e-10, -9.566426e-05)
 
 [node name="OilDrum2" type="RigidBody3D" parent="Props" unique_id=298546505 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, -6.414316e-06, -2.9768278e-11, 6.414316e-06, 1, 8.850805e-06, -2.7003583e-11, -8.850805e-06, 1, 4.300008, 0.43300048, 38.199986)
-linear_velocity = Vector3(0.00044482524, 2.842e-05, -0.0008761818)
-angular_velocity = Vector3(-0.0005310483, -8.294088e-11, 0.00038485893)
+transform = Transform3D(1, -5.29345e-07, 3.236996e-10, 5.29345e-07, 1, -2.9803145e-06, -3.2212197e-10, 2.9803145e-06, 1, 4.2999883, 0.4329994, 38.199993)
+physics_material_override = SubResource("PhysicsMaterial_ih87k")
+linear_velocity = Vector3(9.5834395e-05, -3.3387971e-06, -5.845482e-05)
+angular_velocity = Vector3(-9.913708e-05, 6.288911e-11, -0.000116058225)
 
 [node name="OilDrum3" type="RigidBody3D" parent="Props" unique_id=36591953 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, -1.0751019e-05, -8.542958e-12, 1.0751019e-05, 1, 1.6003227e-06, -8.6621404e-12, -1.6003227e-06, 1, 3.899995, 0.43300048, 38.899986)
-linear_velocity = Vector3(-0.00030565474, 2.7849703e-05, -0.0009266261)
-angular_velocity = Vector3(-9.601936e-05, 3.5754969e-12, 0.0006450611)
+transform = Transform3D(1, -1.746549e-06, 5.2068566e-10, 1.746549e-06, 1, -1.3594575e-06, -5.1831134e-10, 1.3594575e-06, 1, 3.8999977, 0.43299958, 38.899986)
+physics_material_override = SubResource("PhysicsMaterial_22bjt")
+linear_velocity = Vector3(8.239095e-05, -6.7130395e-07, 2.3919265e-05)
+angular_velocity = Vector3(2.3166085e-06, -1.016249e-10, -9.8970304e-05)
 
 [node name="OilDrum4" type="RigidBody3D" parent="Props" unique_id=463140260 instance=ExtResource("6_yy0nq")]
-transform = Transform3D(1, -1.07516435e-05, -8.544731e-12, 1.07516435e-05, 1, 1.6005769e-06, -8.664101e-12, -1.6005769e-06, 1, 6.4999948, 0.43300048, 37.499985)
-linear_velocity = Vector3(-0.00030569258, 2.7845279e-05, -0.00092662027)
-angular_velocity = Vector3(-9.603461e-05, 3.5810903e-12, 0.00064509857)
+transform = Transform3D(1, 2.1644405e-07, 5.370797e-10, -2.1644405e-07, 1, 3.0508666e-06, -5.3641935e-10, -3.0508666e-06, 1, 6.500004, 0.4329993, 37.499996)
+physics_material_override = SubResource("PhysicsMaterial_h2iw4")
+linear_velocity = Vector3(-2.0949894e-05, 1.8395999e-06, 6.1212406e-05)
+angular_velocity = Vector3(5.3078467e-05, -5.626443e-10, -6.3418597e-06)
 
 [node name="AluminumCan1" type="RigidBody3D" parent="Props" unique_id=1700554505 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, -6.557131e-05, 9.1012275e-10, 6.557131e-05, 1, -2.7471833e-05, 8.912413e-10, 2.7471833e-05, 1, 4.999979, 0.120001875, 39.999985)
-linear_velocity = Vector3(-0.0012536095, 0.00011266835, -0.00093453005)
-angular_velocity = Vector3(0.0016483099, 5.6644467e-10, 0.003934278)
+transform = Transform3D(1, -9.0895e-06, 2.7893856e-08, 9.0895e-06, 1, -8.389086e-06, -2.7817604e-08, 8.389086e-06, 1, 4.999983, 0.11999945, 39.99998)
+physics_material_override = SubResource("PhysicsMaterial_41id4")
+linear_velocity = Vector3(0.0001898231, 2.058445e-06, 7.411757e-05)
+angular_velocity = Vector3(-2.92749e-05, -2.483359e-08, -0.0008107254)
 
 [node name="AluminumCan2" type="RigidBody3D" parent="Props" unique_id=1790159722 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, -2.7476384e-05, -9.1437147e-10, 2.7476384e-05, 1, 6.556126e-05, -8.870149e-10, -6.556126e-05, 1, 5.300016, 0.120001875, 40.19998)
-linear_velocity = Vector3(0.00093444134, 0.00011267021, -0.0012535725)
-angular_velocity = Vector3(-0.0039336756, -8.206952e-10, 0.0016485831)
+transform = Transform3D(1, -9.105635e-06, 3.1814878e-08, 9.105635e-06, 1, 8.379146e-06, -3.1891176e-08, -8.379146e-06, 1, 5.300022, 0.119999304, 40.200005)
+physics_material_override = SubResource("PhysicsMaterial_uc5v5")
+linear_velocity = Vector3(-6.3439176e-05, 4.9961404e-06, 0.0001711075)
+angular_velocity = Vector3(0.00062193716, -4.0589992e-08, -7.69249e-05)
 
 [node name="AluminumCan3" type="RigidBody3D" parent="Props" unique_id=546760357 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, -2.6946345e-05, 9.025653e-10, 2.6946345e-05, 1, -6.577651e-05, 8.6987134e-10, 6.577651e-05, 1, 5.599974, 0.120001875, 39.900005)
-linear_velocity = Vector3(-0.0015472699, 0.000112728536, 0.00022519018)
-angular_velocity = Vector3(0.0039465907, 9.80819e-10, 0.0016167806)
+transform = Transform3D(1, 4.6689658e-07, 3.1751615e-08, -4.6689618e-07, 1, -1.2286167e-05, -3.175735e-08, 1.2286167e-05, 1, 5.5999846, 0.11999937, 39.899986)
+physics_material_override = SubResource("PhysicsMaterial_sfjcp")
+linear_velocity = Vector3(0.0001649893, 5.1877687e-06, -7.4942065e-05)
+angular_velocity = Vector3(-0.0004865095, -4.0307057e-08, -0.00038173576)
 
 [node name="AluminumCan4" type="RigidBody3D" parent="Props" unique_id=1945837581 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 6.555711e-05, 8.90767e-10, -6.555711e-05, 1, 2.7463244e-05, 9.096439e-10, -2.7463244e-05, 1, 5.200021, 0.120001875, 40.600014)
-linear_velocity = Vector3(0.0012533192, 0.00011268919, 0.00093459303)
-angular_velocity = Vector3(-0.0016477945, -5.663081e-10, -0.0039334265)
+transform = Transform3D(1, 1.1373208e-05, 2.919883e-08, -1.1373208e-05, 1, 4.845036e-07, -2.919332e-08, -4.845039e-07, 1, 5.2000017, 0.11999938, 40.600006)
+physics_material_override = SubResource("PhysicsMaterial_8117w")
+linear_velocity = Vector3(-7.927291e-05, 5.86884e-06, -0.00016425265)
+angular_velocity = Vector3(-0.00036911576, -4.550845e-08, 0.00048761663)
 
 [node name="AluminumCan5" type="RigidBody3D" parent="Props" unique_id=294062480 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, -2.6944654e-05, 9.024198e-10, 2.6944654e-05, 1, -6.57699e-05, 8.697273e-10, 6.57699e-05, 1, 5.9999743, 0.120001875, 40.400005)
-linear_velocity = Vector3(-0.0015472076, 0.00011272135, 0.00022517402)
-angular_velocity = Vector3(0.0039461935, 9.807758e-10, 0.0016166791)
+transform = Transform3D(1, -1.4378429e-05, 2.576622e-08, 1.4378429e-05, 1, -2.9659645e-06, -2.5723573e-08, 2.965965e-06, 1, 6.0000005, 0.11999896, 40.39998)
+physics_material_override = SubResource("PhysicsMaterial_u4bf1")
+linear_velocity = Vector3(0.0001836267, 8.837058e-06, 5.3880023e-05)
+angular_velocity = Vector3(-0.0001262037, -5.4331515e-08, -0.00056579424)
 
 [node name="AluminumCan6" type="RigidBody3D" parent="Props" unique_id=1773534853 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, -6.576127e-05, -8.891916e-10, 6.576127e-05, 1, 2.6951724e-05, -8.8318797e-10, -2.6951724e-05, 1, 4.599996, 0.120001875, 40.799973)
-linear_velocity = Vector3(-0.00022502015, 0.00011272755, -0.001547235)
-angular_velocity = Vector3(-0.0016171033, -1.8010912e-10, 0.003945676)
+transform = Transform3D(1, -9.459437e-06, 3.0482433e-08, 9.459437e-06, 1, -8.93295e-06, -3.0397935e-08, 8.93295e-06, 1, 4.6000004, 0.11999932, 40.799973)
+physics_material_override = SubResource("PhysicsMaterial_l8l0d")
+linear_velocity = Vector3(0.00019089955, 1.0442154e-06, 7.529918e-05)
+angular_velocity = Vector3(-1.4987878e-05, -2.1326326e-08, -0.00084896514)
 
 [node name="AluminumCan7" type="RigidBody3D" parent="Props" unique_id=654755409 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 0.00013785194, 3.8578406e-08, -0.00013785194, 1, 4.8226873e-05, -3.193024e-08, -4.822688e-05, 1, 3.6000037, 0.9860048, 37.999928)
-linear_velocity = Vector3(0.00023525035, 0.00028856, -0.0042690625)
-angular_velocity = Vector3(-0.0028936127, 2.1152593e-06, -0.008271116)
+transform = Transform3D(1, 2.2226772e-05, 1.5303802e-07, -2.2226768e-05, 1, -1.9692965e-05, -1.5347574e-07, 1.9692961e-05, 1, 3.5999851, 0.9859985, 37.99987)
+physics_material_override = SubResource("PhysicsMaterial_2ahsa")
+linear_velocity = Vector3(-0.00041287133, -4.800247e-05, 0.00035584724)
+angular_velocity = Vector3(0.00048374524, -2.0844323e-06, 0.0036476587)
 
 [node name="AluminumCan8" type="RigidBody3D" parent="Props" unique_id=1061697037 instance=ExtResource("9_lvtlt")]
-transform = Transform3D(1, 7.417974e-05, -3.7983674e-09, -7.417974e-05, 1, -0.00010154305, -3.7340704e-09, 0.00010154305, 1, 4.300056, 0.98600614, 38.199974)
-linear_velocity = Vector3(0.003358599, 0.0003669163, -0.0017013154)
-angular_velocity = Vector3(0.006092583, -1.9289033e-09, -0.004450784)
+transform = Transform3D(1, 2.5473646e-05, -1.9354296e-08, -2.5473646e-05, 1, -1.5771982e-06, 1.9314118e-08, 1.5771986e-06, 1, 4.299959, 0.98599815, 38.199944)
+physics_material_override = SubResource("PhysicsMaterial_vr7h5")
+linear_velocity = Vector3(6.21635e-05, -2.674699e-05, 0.00035145032)
+angular_velocity = Vector3(0.0019307388, -2.2544462e-07, 0.0014405551)
+
+[node name="Doors" type="Node3D" parent="." unique_id=1630902055]
+
+[node name="Building_FrontDoor" type="Node3D" parent="Doors" unique_id=696914173 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -38.5, 0, -2.1499996)
+stats = ExtResource("15_steel")
+opening_width = 1.2
+
+[node name="Building_SideDoor" type="Node3D" parent="Doors" unique_id=1644934584 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -31.150002, 0, -7.5)
+stats = ExtResource("15_steel")
+opening_width = 1.2
+
+[node name="Building_InnerDoor" type="Node3D" parent="Doors" unique_id=190731939 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -36, 0, -4)
+stats = ExtResource("13_ncw07")
+
+[node name="HouseA_DividerDoor" type="Node3D" parent="Doors" unique_id=448881419 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -38, 0, -63.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.19999695
+
+[node name="HouseA_FrontDoor" type="Node3D" parent="Doors" unique_id=1756589272 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -34.15, 0, -60.8)
+stats = ExtResource("15_steel")
+opening_width = 1.2
+
+[node name="HouseA_UpperDoor" type="Node3D" parent="Doors" unique_id=1884559848 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -35, 3, -59.15)
+stats = ExtResource("15_steel")
+
+[node name="HouseB_DividerDoor" type="Node3D" parent="Doors" unique_id=1998185062 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, -81.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000076
+
+[node name="HouseB_FrontDoor" type="Node3D" parent="Doors" unique_id=361321685 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.85, 0, -78.8)
+stats = ExtResource("15_steel")
+opening_width = 1.2
+
+[node name="HouseB_UpperDoor" type="Node3D" parent="Doors" unique_id=745201513 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 3, -77.15)
+stats = ExtResource("15_steel")
+
+[node name="HouseC_DividerDoor" type="Node3D" parent="Doors" unique_id=1259831657 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -38, 0, -76.25)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.19999695
+
+[node name="HouseC_FrontDoor" type="Node3D" parent="Doors" unique_id=420998856 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -35.15, 0, -74)
+stats = ExtResource("15_steel")
+opening_width = 1.2
+
+[node name="HouseD_DividerDoor" type="Node3D" parent="Doors" unique_id=1616065595 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, -63.25)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000076
+
+[node name="HouseD_FrontDoor" type="Node3D" parent="Doors" unique_id=2029008968 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.849999, 0, -61)
+stats = ExtResource("15_steel")
+opening_width = 1.2
+
+[node name="HouseE_DividerDoor" type="Node3D" parent="Doors" unique_id=440863144 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -38, 0, -89.25)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.19999695
+
+[node name="HouseE_FrontDoor" type="Node3D" parent="Doors" unique_id=889188017 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -35.15, 0, -87)
+stats = ExtResource("15_steel")
+opening_width = 1.2
+
+[node name="Bunker_Door" type="Node3D" parent="Doors" unique_id=887273389 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -134.25)
+stats = ExtResource("14_8w06d")
+opening_height = 2.0
+wall_depth = 0.5
+
+[node name="Office_RoofHutDoor" type="Node3D" parent="Doors" unique_id=116653141 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 32.05, 9, -70.4)
+stats = ExtResource("14_8w06d")
+opening_width = 1.2
+wall_depth = 0.19999695
+
+[node name="Office_FrontDoor" type="Node3D" parent="Doors" unique_id=1437538341 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 33, 0, -60.15)
+stats = ExtResource("15_steel")
+opening_width = 1.4
+
+[node name="Office_BackDoor" type="Node3D" parent="Doors" unique_id=1512051995 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -75.85)
+stats = ExtResource("15_steel")
+opening_width = 1.2
+
+[node name="Office_StairDoor" type="Node3D" parent="Doors" unique_id=1974554079 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 0, -70.4)
+stats = ExtResource("14_8w06d")
+opening_width = 1.2
+wall_depth = 0.19999695
+
+[node name="Office_RoomDoor" type="Node3D" parent="Doors" unique_id=1185176846 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -69.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_RoomDoor2" type="Node3D" parent="Doors" unique_id=252449463 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -66.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_RoomDoor3" type="Node3D" parent="Doors" unique_id=2020029291 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -69.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_RoomDoor4" type="Node3D" parent="Doors" unique_id=980865974 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -66.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_StairDoor2" type="Node3D" parent="Doors" unique_id=147610184 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 3, -70.4)
+stats = ExtResource("14_8w06d")
+opening_width = 1.2
+wall_depth = 0.19999695
+
+[node name="Office_RoomDoor5" type="Node3D" parent="Doors" unique_id=1872791885 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, -69.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_RoomDoor6" type="Node3D" parent="Doors" unique_id=1490630590 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, -66.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_RoomDoor7" type="Node3D" parent="Doors" unique_id=1814785101 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 3, -69.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_RoomDoor8" type="Node3D" parent="Doors" unique_id=1739791597 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 3, -66.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_BalconyDoor" type="Node3D" parent="Doors" unique_id=797679444 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, -60.15)
+stats = ExtResource("15_steel")
+
+[node name="Office_StairDoor3" type="Node3D" parent="Doors" unique_id=1473436203 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 6, -70.4)
+stats = ExtResource("14_8w06d")
+opening_width = 1.2
+wall_depth = 0.19999695
+
+[node name="Office_RoomDoor9" type="Node3D" parent="Doors" unique_id=917856563 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6, -69.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_RoomDoor10" type="Node3D" parent="Doors" unique_id=1484234579 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6, -66.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_RoomDoor11" type="Node3D" parent="Doors" unique_id=1095818492 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 6, -69.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_RoomDoor12" type="Node3D" parent="Doors" unique_id=809324421 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 6, -66.5)
+stats = ExtResource("13_ncw07")
+wall_depth = 0.20000458
+
+[node name="Office_BalconyDoor2" type="Node3D" parent="Doors" unique_id=144111415 instance=ExtResource("11_vpcvl")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 6, -60.15)
+stats = ExtResource("15_steel")

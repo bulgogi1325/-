@@ -4,6 +4,8 @@ extends RigidBody3D
 ## 무언가에 세게 부딪히면 그 세기만큼 소음을 낸다 (PropStats). 들고 있는 동안은 소음을 내지 않는다.
 
 const GROUP: StringName = &"carryable"
+## 가벼운 물건 충돌 층 (3번, light_props). 캐릭터의 충돌 마스크(1번)에는 없어서 캐릭터는 못 느끼고, 물건 마스크는 1번과 3번을 봐서 캐릭터, 세상, 다른 물건과 부딪힌다.
+const LIGHT_PROPS_LAYER: int = 1 << 2
 
 @export var stats: PropStats
 
@@ -22,6 +24,9 @@ func _ready() -> void:
 		material.bounce = stats.bounce
 		material.friction = stats.friction
 		physics_material_override = material
+		if not stats.blocks_characters:
+			collision_layer = LIGHT_PROPS_LAYER
+			collision_mask = 1 | LIGHT_PROPS_LAYER
 	contact_monitor = true
 	max_contacts_reported = 4
 	continuous_cd = true

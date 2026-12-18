@@ -5,6 +5,7 @@ extends Node
 ## 든 물건은 카메라 정면에 떠서 시선을 따라온다 (물리 속도로 끌어당겨 벽은 뚫지 않는다). 몸과는 부딪히지 않는다.
 ## 들고 있을 때: F 한 번 -> 내려놓기, 마우스 왼쪽(fire) -> 던지기, 오른쪽(aim)을 누른 채 마우스 이동 -> 돌리기(시점은 그대로).
 ## 너무 멀어지면(벽에 걸림) 저절로 놓는다.
+## grab_only 그룹 물건(문짝 등, 무게 제한 없음)은 들지 않고 잡기만 한다: 잡은 자리가 시선 앞 같은 거리를 따라오도록 그 자리에 힘을 준다 (던지기, 돌리기 없음).
 ## 물건에 is_held 속성이 있으면(PhysicsProp) 들고 있는 동안 true로 둔다. PropStats가 있으면 hold_distance를 쓴다.
 
 ## 들 수 있는 물건이 이 거리(m) 안, 시선에서 near_angle_degrees 안에 보이면(벽에 안 가림) 화면 가운데에 점을 띄운다.
@@ -37,9 +38,14 @@ extends Node
 @export var throw_spin: float = 8.0
 ## 던질 때 회전 축을 앞으로 구르는 축에서 무작위로 이만큼(0~1) 비튼다. 실제로 던질 때처럼 조금씩 다르게 돈다.
 @export var throw_spin_wobble: float = 0.5
+## 잡기(grab_only): 잡은 자리가 따라오는 최대 속도(m/s), 그 자리가 이만큼(m) 넘게 떨어지면 놓는다.
+@export var grab_max_speed: float = 4.0
+@export var grab_drop_distance: float = 1.2
 @export var aim_ray_path: NodePath = ^"../Head/CameraShake/Camera3D/AimRay"
 @export var progress_bar_path: NodePath = ^"../Hud/CarryProgress"
 @export var center_dot_path: NodePath = ^"../Hud/CenterDot"
+## 문을 바라볼 때 뜨는 안내 (F) 열기 / F) 닫기, 번역 키).
+@export var prompt_path: NodePath = ^"../Hud/InteractPrompt"
 
 var held: RigidBody3D = null
 
@@ -49,23 +55,29 @@ var _hold_distance: float = 1.0
 ## 든 물건의 방향 (몸 기준). 몸을 돌려도 몸 기준으로 그대로 유지한다.
 var _hold_basis: Basis = Basis.IDENTITY
 var _held_gravity_scale: float = 1.0
+## 잡기 모드(grab_only)이면 true. 잡은 자리 (물건 기준).
+var _grabbing: bool = false
+var _press_valid: bool = false
+var _grab_local: Vector3 = Vector3.ZERO
 
 @onready var _player: CharacterBody3D = get_parent() as CharacterBody3D
 @onready var _aim_ray: RayCast3D = get_node(aim_ray_path) as RayCast3D
 @onready var _camera: Camera3D = _aim_ray.get_parent() as Camera3D
 @onready var _progress: ProgressBar = get_node(progress_bar_path) as ProgressBar
 @onready var _center_dot: Control = get_node(center_dot_path) as Control
+@onready var _prompt: Label = get_node(prompt_path) as Label
 
 
 func _ready() -> void:
 	_aim_ray.add_exception(_player)
 	_progress.visible = false
 	_center_dot.visible = false
+	_prompt.visible = false
 
 
 ## 들고 있는 동안 오른쪽 버튼을 누른 채 마우스를 움직이면 물건을 돌리고, 시점 회전(Player)으로 넘기지 않는다.
 func _unhandled_input(event: InputEvent) -> void:
-	if held == null or _blocked():
+	if held == null or _grabbing or _blocked():
 		return
 	if event is InputEventMouseMotion and Input.is_action_pressed(&"aim"):
 		_rotate_held((event as InputEventMouseMotion).relative)
@@ -79,42 +91,76 @@ func _physics_process(delta: float) -> void:
 			held = null
 		elif not blocked and Input.is_action_just_pressed(&"interact"):
 			drop()
-		elif not blocked and Input.is_action_just_pressed(&"fire"):
+		elif not blocked and not _grabbing and Input.is_action_just_pressed(&"fire"):
 			throw()
 		else:
 			_follow(delta)
 		_set_progress(0.0)
 		_center_dot.visible = false
+		_prompt.visible = false
 		return
 	_center_dot.visible = _target != null or _has_near_item()
-	_update_pick(not blocked and Input.is_action_pressed(&"interact"), delta)
+	_update_pick(not blocked and Input.is_action_pressed(&"interact"), not blocked and Input.is_action_just_pressed(&"interact"), delta)
+	_update_prompt()
+
+
+## 바라보는 것이 문이면 다음 F가 열지 닫을지 안내한다.
+func _update_prompt() -> void:
+	var door := _target.get_parent() as Door if _target else null
+	_prompt.visible = door != null and held == null
+	if door:
+		_prompt.text = &"PROMPT_DOOR_OPEN" if door.toggle_opens() else &"PROMPT_DOOR_CLOSE"
 
 
 func _blocked() -> bool:
 	return DevConsole.is_open or get_tree().paused
 
 
-func _update_pick(holding_key: bool, delta: float) -> void:
+func _update_pick(holding_key: bool, just_pressed: bool, delta: float) -> void:
 	var target: RigidBody3D = null
 	_aim_ray.force_raycast_update()
 	if _aim_ray.is_colliding():
 		target = _aim_ray.get_collider() as RigidBody3D
 		if target and not _can_carry(target):
 			target = null
-	if not holding_key or target == null or target != _target:
+	# 이번 누름이 물건을 들지 않은 상태에서 시작했을 때만 센다 (내려놓은 F를 아직 떼지 않았으면 무시).
+	if just_pressed:
+		_press_valid = true
+	# 문: carry_hold_time 전에 떼면(짧게) 열고 닫는다. 꾹 누르면 아래에서 잡는다.
+	if not holding_key:
+		if _press_valid and _target and _hold_time > 0.0 and _hold_time < carry_hold_time:
+			var door := _target.get_parent() as Door
+			if door:
+				door.toggle()
+		_press_valid = false
+	if not holding_key or not _press_valid or target == null or target != _target:
 		_hold_time = 0.0
 	_target = target
-	if holding_key and target:
+	if holding_key and _press_valid and target:
 		_hold_time += delta
 		if _hold_time >= carry_hold_time:
 			_pick_up(target)
 			return
-	_set_progress(_hold_time / carry_hold_time if holding_key and target else 0.0)
+	_set_progress(_hold_time / carry_hold_time if holding_key and _press_valid and target else 0.0)
 
 
 func _pick_up(item: RigidBody3D) -> void:
 	held = item
+	_press_valid = false
 	_hold_time = 0.0
+	_grabbing = item.is_in_group(Door.GRAB_ONLY_GROUP)
+	if _grabbing:
+		_press_valid = false
+		var door := item.get_parent() as Door
+		if door:
+			door.unlatch()
+			door.held = true
+		var point: Vector3 = _aim_ray.get_collision_point()
+		_grab_local = item.to_local(point)
+		_hold_distance = _camera.global_position.distance_to(point)
+		item.sleeping = false
+		_set_progress(0.0)
+		return
 	_hold_distance = _hold_distance_of(item)
 	_hold_basis = (_player.global_basis.orthonormalized().inverse() * item.global_basis.orthonormalized()).orthonormalized()
 	_held_gravity_scale = item.gravity_scale
@@ -130,6 +176,13 @@ func _pick_up(item: RigidBody3D) -> void:
 ## 내려놓기: 지금 움직이는 속도 그대로 떨어진다 (몸 기준 속도는 그 무게의 던지기 속도까지).
 func drop() -> void:
 	if held == null:
+		return
+	if _grabbing:
+		_grabbing = false
+		var door := held.get_parent() as Door if is_instance_valid(held) else null
+		if door:
+			door.held = false
+		held = null
 		return
 	if is_instance_valid(held):
 		var own: Vector3 = (held.linear_velocity - _player.velocity).limit_length(_max_release_speed(held))
@@ -163,6 +216,9 @@ func throw() -> void:
 
 
 func _follow(delta: float) -> void:
+	if _grabbing:
+		_follow_grab(delta)
+		return
 	var target: Vector3 = _camera.global_transform * Vector3(0.0, 0.0, -_hold_distance)
 	var offset: Vector3 = target - held.global_position
 	if offset.length() > drop_distance:
@@ -179,6 +235,22 @@ func _follow(delta: float) -> void:
 		angle -= TAU
 	var spin: Vector3 = turn.get_axis() * angle * turn_gain if absf(angle) > 0.0001 else Vector3.ZERO
 	held.angular_velocity = spin.limit_length(minf(turn_strength / mass, turn_max_speed))
+
+
+## 잡은 자리가 시선 앞 같은 거리를 따라오도록 그 자리에 충격을 준다 (경첩에 매인 문은 그만큼 돈다). 한 프레임 힘은 carry_force까지.
+func _follow_grab(delta: float) -> void:
+	var point: Vector3 = held.to_global(_grab_local)
+	var target: Vector3 = _camera.global_transform * Vector3(0.0, 0.0, -_hold_distance)
+	var offset: Vector3 = target - point
+	if offset.length() > grab_drop_distance:
+		drop()
+		return
+	var arm: Vector3 = point - held.global_position
+	var point_velocity: Vector3 = held.linear_velocity + held.angular_velocity.cross(arm)
+	var want: Vector3 = (offset * follow_gain).limit_length(grab_max_speed)
+	var impulse: Vector3 = ((want - point_velocity) * held.mass * 0.4).limit_length(carry_force * delta)
+	held.sleeping = false
+	held.apply_impulse(impulse, arm)
 
 
 ## 마우스 움직임(픽셀)만큼 든 물건의 목표 방향을 돌린다: 좌우는 화면 위쪽 축, 위아래는 화면 오른쪽 축.
@@ -233,7 +305,7 @@ func _has_near_item() -> bool:
 
 
 func _can_carry(item: RigidBody3D) -> bool:
-	return not item.freeze and item.mass <= carry_max_mass
+	return item.is_in_group(Door.GRAB_ONLY_GROUP) or (not item.freeze and item.mass <= carry_max_mass)
 
 
 func _set_progress(ratio: float) -> void:
