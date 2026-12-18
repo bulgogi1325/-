@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SoundSet" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/sound_set.gd" id="1_s"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Gravel/Footsteps_Jump_Start_01.wav" id="a0"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Gravel/Footsteps_Jump_Start_02.wav" id="a1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Gravel/Footsteps_Jump_Start_03.wav" id="a2"]
+
+[resource]
+script = ExtResource("1_s")
+streams = Array[AudioStream]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2")])
+volumes_db = PackedFloat32Array(-0.9, 3.7, 0.0)
+volume_db = -4.0

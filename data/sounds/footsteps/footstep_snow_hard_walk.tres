@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundSet" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/sound_set.gd" id="1_s"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_01.wav" id="a0"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_02.wav" id="a1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_03.wav" id="a2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_04.wav" id="a3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_05.wav" id="a4"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_06.wav" id="a5"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_07.wav" id="a6"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_08.wav" id="a7"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_09.wav" id="a8"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_10.wav" id="a9"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_11.wav" id="a10"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Snow/Footsteps_Snow_Hard_Walk_12.wav" id="a11"]
+
+[resource]
+script = ExtResource("1_s")
+streams = Array[AudioStream]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4"), ExtResource("a5"), ExtResource("a6"), ExtResource("a7"), ExtResource("a8"), ExtResource("a9"), ExtResource("a10"), ExtResource("a11")])
+volumes_db = PackedFloat32Array(-0.8, -0.9, 2.4, 0.0, -0.0, -3.0, 2.8, 2.2, 1.6, 1.7, 0.6, -3.0)
+volume_db = 0.0

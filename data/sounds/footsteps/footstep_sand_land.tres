@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundSet" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/sound_set.gd" id="1_s"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Sand/Footsteps_Sand_Jump_Land_01.wav" id="a0"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Sand/Footsteps_Sand_Jump_Land_02.wav" id="a1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Sand/Footsteps_Sand_Jump_Land_03.wav" id="a2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Sand/Footsteps_Sand_Jump_Land_04.wav" id="a3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Sand/Footsteps_Sand_Jump_Land_05.wav" id="a4"]
+
+[resource]
+script = ExtResource("1_s")
+streams = Array[AudioStream]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4")])
+volumes_db = PackedFloat32Array(-1.5, -0.8, 0.2, 0.0, 2.0)
+volume_db = 0.0

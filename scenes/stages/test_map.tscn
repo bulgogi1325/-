@@ -1,16 +1,35 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dsknda6n3so8d"]
 
 [ext_resource type="Material" path="res://data/materials/proto_dark.tres" id="1_wocav"]
 [ext_resource type="Material" path="res://data/materials/proto_light.tres" id="2_mbeko"]
 [ext_resource type="Material" path="res://data/materials/proto_orange.tres" id="3_2bnqi"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_n12hn"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="5_ftp0h"]
 [ext_resource type="PackedScene" path="res://scenes/props/oil_drum.tscn" id="6_yy0nq"]
 [ext_resource type="PackedScene" path="res://scenes/props/aluminum_can.tscn" id="9_lvtlt"]
 [ext_resource type="PackedScene" path="res://scenes/props/door.tscn" id="11_vpcvl"]
-[ext_resource type="Resource" path="res://data/props/wood_door.tres" id="13_ncw07"]
 [ext_resource type="Resource" path="res://data/props/steel_fire_door.tres" id="14_8w06d"]
 [ext_resource type="Resource" path="res://data/props/steel_door.tres" id="15_steel"]
+[ext_resource type="Resource" path="res://data/surfaces/dirt.tres" id="surf_dirt"]
+[ext_resource type="Resource" path="res://data/surfaces/grass.tres" id="surf_grass"]
+[ext_resource type="Resource" path="res://data/surfaces/gravel.tres" id="surf_gravel"]
+[ext_resource type="Resource" path="res://data/surfaces/iceland_black_pebble.tres" id="surf_iceland_black_pebble"]
+[ext_resource type="Resource" path="res://data/surfaces/iceland_grass.tres" id="surf_iceland_grass"]
+[ext_resource type="Resource" path="res://data/surfaces/iceland_gravel_frozen.tres" id="surf_iceland_gravel_frozen"]
+[ext_resource type="Resource" path="res://data/surfaces/iceland_gravel_wet.tres" id="surf_iceland_gravel_wet"]
+[ext_resource type="Resource" path="res://data/surfaces/iceland_snow_grass.tres" id="surf_iceland_snow_grass"]
+[ext_resource type="Resource" path="res://data/surfaces/iceland_snow_hard.tres" id="surf_iceland_snow_hard"]
+[ext_resource type="Resource" path="res://data/surfaces/iceland_snow_short_grass.tres" id="surf_iceland_snow_short_grass"]
+[ext_resource type="Resource" path="res://data/surfaces/leaves.tres" id="surf_leaves"]
+[ext_resource type="Resource" path="res://data/surfaces/metal.tres" id="surf_metal"]
+[ext_resource type="Resource" path="res://data/surfaces/metal_b.tres" id="surf_metal_b"]
+[ext_resource type="Resource" path="res://data/surfaces/mud.tres" id="surf_mud"]
+[ext_resource type="Resource" path="res://data/surfaces/rock.tres" id="surf_rock"]
+[ext_resource type="Resource" path="res://data/surfaces/sand.tres" id="surf_sand"]
+[ext_resource type="Resource" path="res://data/surfaces/snow.tres" id="surf_snow"]
+[ext_resource type="Resource" path="res://data/surfaces/snow_hard.tres" id="surf_snow_hard"]
+[ext_resource type="Resource" path="res://data/surfaces/tile.tres" id="surf_tile"]
+[ext_resource type="Resource" path="res://data/surfaces/water.tres" id="surf_water"]
+[ext_resource type="Resource" path="res://data/surfaces/wood.tres" id="surf_wood"]
 
 [sub_resource type="Environment" id="Environment_yy0nq"]
 background_mode = 1
@@ -18,6 +37,13 @@ background_color = Color(0.55, 0.57, 0.6, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.65, 0.67, 0.7, 1)
 ambient_light_energy = 0.5
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 1.2
+ssao_power = 1.2
+ssao_sharpness = 0.6
+ssil_enabled = true
+sdfgi_enabled = true
 fog_enabled = true
 fog_light_color = Color(0.55, 0.57, 0.6, 1)
 
@@ -1219,6 +1245,7 @@ font_size = 64
 [node name="Building" type="CSGCombiner3D" parent="." unique_id=593459912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -6)
 use_collision = true
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Shell" type="CSGBox3D" parent="Building" unique_id=2128455930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
@@ -2029,420 +2056,490 @@ transform = Transform3D(0.8603891, 0, 0.5096377, 0, 1, 0, -0.5096377, 0, 0.86038
 use_collision = true
 size = Vector3(1.0692933, 0.25355217, 1.1057184)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump2" type="CSGBox3D" parent="Rough" unique_id=1095876230]
 transform = Transform3D(0.8049862, 0, 0.59329355, 0, 1, 0, -0.59329355, 0, 0.8049862, 38.275085, 0.050846934, -37.11478)
 use_collision = true
 size = Vector3(1.1345212, 0.10169387, 0.9393154)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump3" type="CSGBox3D" parent="Rough" unique_id=723171392]
 transform = Transform3D(0.9982175, 0, 0.05968027, 0, 1, 0, -0.05968027, 0, 0.9982175, 38.824177, 0.09282457, -41.072872)
 use_collision = true
 size = Vector3(0.74649626, 0.18564914, 1.1407638)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump4" type="CSGBox3D" parent="Rough" unique_id=1253731287]
 transform = Transform3D(0.5636688, 0, 0.82600087, 0, 1, 0, -0.82600087, 0, 0.5636688, 34.065815, 0.05736664, -39.162937)
 use_collision = true
 size = Vector3(0.6534032, 0.11473328, 1.1291842)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump5" type="CSGBox3D" parent="Rough" unique_id=1585863960]
 transform = Transform3D(0.22604878, 0, 0.97411597, 0, 1, 0, -0.97411597, 0, 0.22604878, 37.124584, 0.101580694, -34.752396)
 use_collision = true
 size = Vector3(1.0015022, 0.20316139, 1.0828083)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump6" type="CSGBox3D" parent="Rough" unique_id=1318650924]
 transform = Transform3D(0.57125854, 0, 0.8207702, 0, 1, 0, -0.8207702, 0, 0.57125854, 38.465664, 0.12597826, -34.22588)
 use_collision = true
 size = Vector3(0.84646547, 0.25195652, 0.91725624)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump7" type="CSGBox3D" parent="Rough" unique_id=1095001039]
 transform = Transform3D(0.61205256, 0, 0.7908171, 0, 1, 0, -0.7908171, 0, 0.61205256, 40.37725, 0.02947167, -42.33313)
 use_collision = true
 size = Vector3(0.8896942, 0.05894334, 1.1123407)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump8" type="CSGBox3D" parent="Rough" unique_id=1956238604]
 transform = Transform3D(0.37049994, 0, 0.9288325, 0, 1, 0, -0.9288325, 0, 0.37049994, 42.69489, 0.058376513, -37.35711)
 use_collision = true
 size = Vector3(0.7015083, 0.11675303, 0.63327694)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump9" type="CSGBox3D" parent="Rough" unique_id=2120387922]
 transform = Transform3D(0.99488217, 0, 0.10104173, 0, 1, 0, -0.10104173, 0, 0.99488217, 41.66022, 0.14732769, -42.983837)
 use_collision = true
 size = Vector3(0.85867053, 0.29465538, 0.89170885)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump10" type="CSGBox3D" parent="Rough" unique_id=225566020]
 transform = Transform3D(0.9615504, 0, 0.2746284, 0, 1, 0, -0.2746284, 0, 0.9615504, 40.772446, 0.06885303, -38.6185)
 use_collision = true
 size = Vector3(0.6687097, 0.13770606, 0.66774136)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump11" type="CSGBox3D" parent="Rough" unique_id=873191723]
 transform = Transform3D(0.83586985, 0, 0.5489277, 0, 1, 0, -0.5489277, 0, 0.83586985, 39.804764, 0.069676265, -41.411617)
 use_collision = true
 size = Vector3(1.1835417, 0.13935253, 0.9804535)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump12" type="CSGBox3D" parent="Rough" unique_id=117212512]
 transform = Transform3D(0.26001087, 0, 0.9656057, 0, 1, 0, -0.9656057, 0, 0.26001087, 33.807457, 0.07489128, -33.01814)
 use_collision = true
 size = Vector3(1.1079891, 0.14978255, 1.1853213)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump13" type="CSGBox3D" parent="Rough" unique_id=1669602335]
 transform = Transform3D(0.9590188, 0, 0.2833423, 0, 1, 0, -0.2833423, 0, 0.9590188, 40.363445, 0.04344257, -39.70251)
 use_collision = true
 size = Vector3(0.9042736, 0.08688514, 0.9008772)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump14" type="CSGBox3D" parent="Rough" unique_id=1612881649]
 transform = Transform3D(0.9800315, 0, 0.1988422, 0, 1, 0, -0.1988422, 0, 0.9800315, 39.79039, 0.052960657, -35.10026)
 use_collision = true
 size = Vector3(0.6940461, 0.10592131, 0.812778)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump15" type="CSGBox3D" parent="Rough" unique_id=443665730]
 transform = Transform3D(0.29750848, 0, 0.9547192, 0, 1, 0, -0.9547192, 0, 0.29750848, 36.6954, 0.102426246, -36.406567)
 use_collision = true
 size = Vector3(0.8111049, 0.20485249, 1.138305)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump16" type="CSGBox3D" parent="Rough" unique_id=746559232]
 transform = Transform3D(0.9964438, 0, 0.08425981, 0, 1, 0, -0.08425981, 0, 0.9964438, 42.887173, 0.1331581, -36.75197)
 use_collision = true
 size = Vector3(1.0350573, 0.2663162, 0.8903116)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump17" type="CSGBox3D" parent="Rough" unique_id=1876877538]
 transform = Transform3D(0.072227195, 0, 0.9973882, 0, 1, 0, -0.9973882, 0, 0.072227195, 41.50219, 0.05263765, -40.529514)
 use_collision = true
 size = Vector3(1.0204122, 0.1052753, 0.7158966)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump18" type="CSGBox3D" parent="Rough" unique_id=530857050]
 transform = Transform3D(0.42407355, 0, 0.9056277, 0, 1, 0, -0.9056277, 0, 0.42407355, 40.629898, 0.06705168, -38.939373)
 use_collision = true
 size = Vector3(0.6696571, 0.13410336, 0.6050856)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump19" type="CSGBox3D" parent="Rough" unique_id=874964863]
 transform = Transform3D(0.6643846, 0, 0.7473908, 0, 1, 0, -0.7473908, 0, 0.6643846, 41.34241, 0.07702133, -38.667732)
 use_collision = true
 size = Vector3(1.0857956, 0.15404266, 0.8218929)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump20" type="CSGBox3D" parent="Rough" unique_id=728723567]
 transform = Transform3D(0.9616423, 0, 0.2743065, 0, 1, 0, -0.2743065, 0, 0.9616423, 42.699055, 0.073879495, -35.626175)
 use_collision = true
 size = Vector3(1.1444827, 0.14775899, 1.0612178)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump21" type="CSGBox3D" parent="Rough" unique_id=1204781364]
 transform = Transform3D(0.27100244, 0, 0.96257865, 0, 1, 0, -0.96257865, 0, 0.27100244, 41.239765, 0.09528789, -42.598907)
 use_collision = true
 size = Vector3(1.1448019, 0.19057578, 1.0911484)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump22" type="CSGBox3D" parent="Rough" unique_id=213057500]
 transform = Transform3D(0.93516207, 0, 0.35422012, 0, 1, 0, -0.35422012, 0, 0.93516207, 41.307655, 0.097204715, -40.720024)
 use_collision = true
 size = Vector3(0.8903533, 0.19440943, 0.6974351)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump23" type="CSGBox3D" parent="Rough" unique_id=571190661]
 transform = Transform3D(0.8206308, 0, 0.57145876, 0, 1, 0, -0.57145876, 0, 0.8206308, 34.797977, 0.1489754, -42.50094)
 use_collision = true
 size = Vector3(0.75812364, 0.2979508, 0.86722964)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump24" type="CSGBox3D" parent="Rough" unique_id=736669455]
 transform = Transform3D(0.5229218, 0, 0.8523807, 0, 1, 0, -0.8523807, 0, 0.5229218, 39.396286, 0.07426215, -42.543465)
 use_collision = true
 size = Vector3(1.1797831, 0.1485243, 0.8409595)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump25" type="CSGBox3D" parent="Rough" unique_id=1068558922]
 transform = Transform3D(0.57002413, 0, 0.821628, 0, 1, 0, -0.821628, 0, 0.57002413, 40.028442, 0.04900655, -40.390778)
 use_collision = true
 size = Vector3(0.69118726, 0.0980131, 0.67617893)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump26" type="CSGBox3D" parent="Rough" unique_id=844777748]
 transform = Transform3D(0.7973034, 0, 0.60357875, 0, 1, 0, -0.60357875, 0, 0.7973034, 36.22763, 0.08097285, -41.390236)
 use_collision = true
 size = Vector3(0.61173254, 0.1619457, 1.0173788)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump27" type="CSGBox3D" parent="Rough" unique_id=763740414]
 transform = Transform3D(0.9158566, 0, 0.4015055, 0, 1, 0, -0.4015055, 0, 0.9158566, 37.937244, 0.122244306, -42.147205)
 use_collision = true
 size = Vector3(0.81830925, 0.24448861, 0.7485856)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump28" type="CSGBox3D" parent="Rough" unique_id=1934673697]
 transform = Transform3D(0.22438905, 0, 0.97449964, 0, 1, 0, -0.97449964, 0, 0.22438905, 35.869926, 0.131284, -42.630974)
 use_collision = true
 size = Vector3(1.1607239, 0.262568, 0.60867673)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump29" type="CSGBox3D" parent="Rough" unique_id=1377707971]
 transform = Transform3D(0.99971855, 0, 0.023723051, 0, 1, 0, -0.023723051, 0, 0.99971855, 41.08144, 0.09166551, -42.10594)
 use_collision = true
 size = Vector3(1.0296952, 0.18333101, 0.80190426)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump30" type="CSGBox3D" parent="Rough" unique_id=629709315]
 transform = Transform3D(0.7485882, 0, 0.6630353, 0, 1, 0, -0.6630353, 0, 0.7485882, 37.012268, 0.095748715, -41.19679)
 use_collision = true
 size = Vector3(0.86898005, 0.19149743, 1.1227033)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump31" type="CSGBox3D" parent="Rough" unique_id=1360044746]
 transform = Transform3D(0.9088519, 0, 0.41711894, 0, 1, 0, -0.41711894, 0, 0.9088519, 41.097065, 0.13886307, -39.113262)
 use_collision = true
 size = Vector3(1.1550412, 0.27772614, 0.9650328)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump32" type="CSGBox3D" parent="Rough" unique_id=1743705656]
 transform = Transform3D(0.8223984, 0, 0.568912, 0, 1, 0, -0.568912, 0, 0.8223984, 33.575104, 0.06637325, -37.77484)
 use_collision = true
 size = Vector3(0.7716089, 0.1327465, 0.90346336)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump33" type="CSGBox3D" parent="Rough" unique_id=537965812]
 transform = Transform3D(0.4186248, 0, 0.9081593, 0, 1, 0, -0.9081593, 0, 0.4186248, 34.65703, 0.02576969, -34.489944)
 use_collision = true
 size = Vector3(1.0153983, 0.05153938, 1.1776614)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump34" type="CSGBox3D" parent="Rough" unique_id=2130965642]
 transform = Transform3D(0.10934755, 0, 0.9940036, 0, 1, 0, -0.9940036, 0, 0.10934755, 39.878876, 0.051459946, -35.904972)
 use_collision = true
 size = Vector3(0.8850896, 0.10291989, 0.6740882)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump35" type="CSGBox3D" parent="Rough" unique_id=1608581874]
 transform = Transform3D(0.99965286, 0, 0.026347108, 0, 1, 0, -0.026347108, 0, 0.99965286, 35.32494, 0.08377416, -41.099865)
 use_collision = true
 size = Vector3(0.6417069, 0.16754831, 0.765668)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump36" type="CSGBox3D" parent="Rough" unique_id=1653449192]
 transform = Transform3D(0.5632374, 0, 0.8262951, 0, 1, 0, -0.8262951, 0, 0.5632374, 38.402172, 0.028699806, -36.530205)
 use_collision = true
 size = Vector3(0.98248565, 0.057399612, 0.6218242)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump37" type="CSGBox3D" parent="Rough" unique_id=154321022]
 transform = Transform3D(0.73903084, 0, 0.6736716, 0, 1, 0, -0.6736716, 0, 0.73903084, 35.822712, 0.14966995, -34.177635)
 use_collision = true
 size = Vector3(0.79804456, 0.2993399, 1.1045206)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump38" type="CSGBox3D" parent="Rough" unique_id=1308016706]
 transform = Transform3D(0.6334782, 0, 0.7737605, 0, 1, 0, -0.7737605, 0, 0.6334782, 42.97622, 0.056457996, -38.695473)
 use_collision = true
 size = Vector3(0.7398299, 0.11291599, 1.0585598)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump39" type="CSGBox3D" parent="Rough" unique_id=535462360]
 transform = Transform3D(0.65656745, 0, 0.7542673, 0, 1, 0, -0.7542673, 0, 0.65656745, 41.030727, 0.07529337, -37.29544)
 use_collision = true
 size = Vector3(1.1625923, 0.15058674, 0.6518156)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump40" type="CSGBox3D" parent="Rough" unique_id=303785739]
 transform = Transform3D(0.65777093, 0, 0.75321805, 0, 1, 0, -0.75321805, 0, 0.65777093, 35.611153, 0.08512276, -41.037056)
 use_collision = true
 size = Vector3(0.81436414, 0.17024551, 0.61549944)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump41" type="CSGBox3D" parent="Rough" unique_id=596125843]
 transform = Transform3D(0.9572538, 0, 0.28924918, 0, 1, 0, -0.28924918, 0, 0.9572538, 42.440163, 0.14110725, -40.796135)
 use_collision = true
 size = Vector3(1.1448953, 0.2822145, 0.90836763)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump42" type="CSGBox3D" parent="Rough" unique_id=1600138280]
 transform = Transform3D(0.5426724, 0, 0.8399444, 0, 1, 0, -0.8399444, 0, 0.5426724, 40.710537, 0.13002424, -38.571686)
 use_collision = true
 size = Vector3(0.71218663, 0.26004848, 0.8338493)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump43" type="CSGBox3D" parent="Rough" unique_id=848807676]
 transform = Transform3D(0.7913115, 0, 0.6114132, 0, 1, 0, -0.6114132, 0, 0.7913115, 34.920193, 0.11965393, -41.157276)
 use_collision = true
 size = Vector3(0.82421917, 0.23930787, 0.9775715)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump44" type="CSGBox3D" parent="Rough" unique_id=494032692]
 transform = Transform3D(0.8437714, 0, 0.53670275, 0, 1, 0, -0.53670275, 0, 0.8437714, 36.763, 0.11957218, -37.454655)
 use_collision = true
 size = Vector3(0.92246854, 0.23914436, 0.98760414)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump45" type="CSGBox3D" parent="Rough" unique_id=913728292]
 transform = Transform3D(0.94484556, 0, 0.3275162, 0, 1, 0, -0.3275162, 0, 0.94484556, 41.106964, 0.078970835, -35.15626)
 use_collision = true
 size = Vector3(1.1551514, 0.15794167, 0.62189174)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump46" type="CSGBox3D" parent="Rough" unique_id=347122819]
 transform = Transform3D(0.08704845, 0, 0.9962041, 0, 1, 0, -0.9962041, 0, 0.08704845, 38.338425, 0.060149416, -35.74187)
 use_collision = true
 size = Vector3(0.8150805, 0.12029883, 0.7539211)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump47" type="CSGBox3D" parent="Rough" unique_id=2044205245]
 transform = Transform3D(0.74924797, 0, 0.66228956, 0, 1, 0, -0.66228956, 0, 0.74924797, 40.80574, 0.077663206, -33.15913)
 use_collision = true
 size = Vector3(1.0725813, 0.15532641, 1.0878487)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump48" type="CSGBox3D" parent="Rough" unique_id=1798227998]
 transform = Transform3D(0.38098374, 0, 0.92458177, 0, 1, 0, -0.92458177, 0, 0.38098374, 41.64951, 0.08950005, -36.944553)
 use_collision = true
 size = Vector3(1.0728419, 0.1790001, 0.6204674)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump49" type="CSGBox3D" parent="Rough" unique_id=1365434356]
 transform = Transform3D(0.058122717, 0, 0.99830943, 0, 1, 0, -0.99830943, 0, 0.058122717, 36.29846, 0.06964371, -41.698513)
 use_collision = true
 size = Vector3(1.024652, 0.13928743, 0.68096584)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump50" type="CSGBox3D" parent="Rough" unique_id=1728493855]
 transform = Transform3D(0.13025783, 0, 0.9914802, 0, 1, 0, -0.9914802, 0, 0.13025783, 37.286964, 0.1360819, -34.516117)
 use_collision = true
 size = Vector3(0.6592829, 0.2721638, 0.71803206)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump51" type="CSGBox3D" parent="Rough" unique_id=1269862192]
 transform = Transform3D(0.9964484, 0, 0.08420561, 0, 1, 0, -0.08420561, 0, 0.9964484, 39.52916, 0.03101524, -36.717587)
 use_collision = true
 size = Vector3(0.7629715, 0.06203048, 0.62039924)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump52" type="CSGBox3D" parent="Rough" unique_id=2075233643]
 transform = Transform3D(0.6952345, 0, 0.718783, 0, 1, 0, -0.718783, 0, 0.6952345, 33.766636, 0.12058337, -38.8388)
 use_collision = true
 size = Vector3(0.96418756, 0.24116674, 0.6383631)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump53" type="CSGBox3D" parent="Rough" unique_id=1096921925]
 transform = Transform3D(0.27095285, 0, 0.9625926, 0, 1, 0, -0.9625926, 0, 0.27095285, 41.29979, 0.059993133, -39.60065)
 use_collision = true
 size = Vector3(1.1224979, 0.119986266, 1.0530887)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump54" type="CSGBox3D" parent="Rough" unique_id=1824548614]
 transform = Transform3D(0.042556856, 0, 0.99909407, 0, 1, 0, -0.99909407, 0, 0.042556856, 34.29657, 0.09280979, -34.118)
 use_collision = true
 size = Vector3(0.6400025, 0.18561958, 0.8435842)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump55" type="CSGBox3D" parent="Rough" unique_id=1724276752]
 transform = Transform3D(0.88090724, 0, 0.47328892, 0, 1, 0, -0.47328892, 0, 0.88090724, 41.439293, 0.11117229, -40.85111)
 use_collision = true
 size = Vector3(0.76343185, 0.22234458, 0.68517363)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump56" type="CSGBox3D" parent="Rough" unique_id=640048674]
 transform = Transform3D(0.32160562, 0, 0.9468737, 0, 1, 0, -0.9468737, 0, 0.32160562, 41.183655, 0.050189562, -35.350418)
 use_collision = true
 size = Vector3(0.6341259, 0.100379124, 1.0114123)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump57" type="CSGBox3D" parent="Rough" unique_id=144300460]
 transform = Transform3D(0.23239695, 0, 0.972621, 0, 1, 0, -0.972621, 0, 0.23239695, 40.98384, 0.06772552, -37.395844)
 use_collision = true
 size = Vector3(0.78583574, 0.13545103, 1.109987)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump58" type="CSGBox3D" parent="Rough" unique_id=1588970862]
 transform = Transform3D(0.9368198, 0, 0.34981227, 0, 1, 0, -0.34981227, 0, 0.9368198, 42.25473, 0.097786136, -38.277317)
 use_collision = true
 size = Vector3(0.939234, 0.19557227, 0.9956678)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump59" type="CSGBox3D" parent="Rough" unique_id=542554324]
 transform = Transform3D(0.97303, 0, 0.23067874, 0, 1, 0, -0.23067874, 0, 0.97303, 38.13516, 0.035766795, -33.999252)
 use_collision = true
 size = Vector3(0.63113993, 0.07153359, 1.0747349)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump60" type="CSGBox3D" parent="Rough" unique_id=1394477696]
 transform = Transform3D(0.78882945, 0, 0.61461216, 0, 1, 0, -0.61461216, 0, 0.78882945, 39.560745, 0.049832083, -33.689453)
 use_collision = true
 size = Vector3(0.82034004, 0.09966417, 0.92119354)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump61" type="CSGBox3D" parent="Rough" unique_id=1845117259]
 transform = Transform3D(0.68593013, 0, 0.7276674, 0, 1, 0, -0.7276674, 0, 0.68593013, 36.076687, 0.05904586, -40.058712)
 use_collision = true
 size = Vector3(0.89165187, 0.11809172, 0.8482013)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump62" type="CSGBox3D" parent="Rough" unique_id=1375038260]
 transform = Transform3D(0.9306979, 0, 0.36578873, 0, 1, 0, -0.36578873, 0, 0.9306979, 36.23366, 0.09330318, -37.774784)
 use_collision = true
 size = Vector3(0.8269589, 0.18660636, 0.7436011)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump63" type="CSGBox3D" parent="Rough" unique_id=469290797]
 transform = Transform3D(0.6796518, 0, 0.7335349, 0, 1, 0, -0.7335349, 0, 0.6796518, 33.56056, 0.04127392, -40.973293)
 use_collision = true
 size = Vector3(0.71605474, 0.08254784, 0.99164045)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump64" type="CSGBox3D" parent="Rough" unique_id=1957657983]
 transform = Transform3D(0.91609406, 0, 0.40096343, 0, 1, 0, -0.40096343, 0, 0.91609406, 35.72503, 0.06867943, -42.719723)
 use_collision = true
 size = Vector3(0.921601, 0.13735886, 0.852227)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump65" type="CSGBox3D" parent="Rough" unique_id=639158622]
 transform = Transform3D(0.19193792, 0, 0.98140705, 0, 1, 0, -0.98140705, 0, 0.19193792, 34.24282, 0.087340735, -37.209923)
 use_collision = true
 size = Vector3(0.9516474, 0.17468147, 0.98989224)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump66" type="CSGBox3D" parent="Rough" unique_id=1537016515]
 transform = Transform3D(0.48911193, 0, 0.87222105, 0, 1, 0, -0.87222105, 0, 0.48911193, 36.363453, 0.038081054, -34.440033)
 use_collision = true
 size = Vector3(0.6804621, 0.07616211, 0.7361468)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump67" type="CSGBox3D" parent="Rough" unique_id=1290135004]
 transform = Transform3D(0.9797948, 0, 0.20000546, 0, 1, 0, -0.20000546, 0, 0.9797948, 33.943527, 0.1063284, -40.60382)
 use_collision = true
 size = Vector3(1.0555828, 0.2126568, 0.8555538)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump68" type="CSGBox3D" parent="Rough" unique_id=583136579]
 transform = Transform3D(0.6872137, 0, 0.7264553, 0, 1, 0, -0.7264553, 0, 0.6872137, 35.590107, 0.10643596, -37.38292)
 use_collision = true
 size = Vector3(0.65946823, 0.21287192, 0.7654948)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump69" type="CSGBox3D" parent="Rough" unique_id=53420397]
 transform = Transform3D(0.5868285, 0, 0.8097113, 0, 1, 0, -0.8097113, 0, 0.5868285, 38.79726, 0.033718392, -37.649143)
 use_collision = true
 size = Vector3(0.8372557, 0.067436785, 0.8223562)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Bump70" type="CSGBox3D" parent="Rough" unique_id=1924581576]
 transform = Transform3D(0.5736804, 0, 0.8190792, 0, 1, 0, -0.8190792, 0, 0.5736804, 41.622833, 0.14393589, -37.014313)
 use_collision = true
 size = Vector3(0.67266476, 0.28787178, 1.0629251)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Sign" type="Label3D" parent="Rough" unique_id=1146149594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0.6, -32)
@@ -2450,10 +2547,9 @@ billboard = 1
 text = "0.05~0.3m"
 font_size = 64
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1701643491 instance=ExtResource("4_n12hn")]
+[node name="Player" parent="." unique_id=1701643491 instance=ExtResource("4_n12hn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0009999964, 45)
 floor_snap_length = 0.4
-script = ExtResource("5_ftp0h")
 
 [node name="Combat" type="Node3D" parent="." unique_id=474598635]
 
@@ -2540,6 +2636,7 @@ font_size = 64
 [node name="Shell" type="CSGCombiner3D" parent="Combat/Town/HouseA" unique_id=478808201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -62)
 use_collision = true
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Outer" type="CSGBox3D" parent="Combat/Town/HouseA/Shell" unique_id=65540665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.15, 0)
@@ -2626,138 +2723,161 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.940002, 0.1575, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread2" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=689261442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.660004, 0.345, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread3" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=860641119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.38, 0.53249997, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread4" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=800833169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.100002, 0.71999997, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread5" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=313838153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.820004, 0.90749997, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread6" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=1180547484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.54, 1.095, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread7" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=1007852301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.260002, 1.2825, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread8" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=138528167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.980003, 1.47, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread9" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=1682417672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.7, 1.6575, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread10" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=1044792469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.420002, 1.845, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread11" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=83644881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.140003, 2.0325, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread12" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=112020982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.86, 2.22, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread13" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=1324996355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.58, 2.4075, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread14" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=2085570255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.300003, 2.595, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread15" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=643303412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.02, 2.7825, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread16" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=2026200508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.74, 2.97, -58.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Handrail" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=1715152694]
 transform = Transform3D(0, -0.5564111, -0.83090717, 0, 0.83090717, -0.5564111, 1, 0, 0, -37.840004, 2.4, -57.800003)
 use_collision = true
 size = Vector3(0.05, 0.05, 5.391697)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Post" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=705202784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.08, 0.45, -57.800003)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Post2" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=2010933226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.600002, 3.45, -57.800003)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Landing" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=659335435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 2.94, -58.4)
 use_collision = true
 size = Vector3(1.2, 0.12, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="LandingRail" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=126594177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 3.5, -57.85)
 use_collision = true
 size = Vector3(1.2, 1, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="LandingPost" type="CSGBox3D" parent="Combat/Town/HouseA" unique_id=1115831579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, 1.44, -57.9)
 use_collision = true
 size = Vector3(0.1, 2.88, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="HouseB" type="Node3D" parent="Combat/Town" unique_id=37634068]
 
 [node name="Shell" type="CSGCombiner3D" parent="Combat/Town/HouseB" unique_id=2040112022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -80)
 use_collision = true
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Outer" type="CSGBox3D" parent="Combat/Town/HouseB/Shell" unique_id=2035417235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.15, 0)
@@ -2844,138 +2964,161 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.94, 0.1575, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread2" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=162718325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.66, 0.345, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread3" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=997268275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.38, 0.53249997, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread4" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=77053910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.1, 0.71999997, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread5" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1260112016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.82, 0.90749997, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread6" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1328408191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.54, 1.095, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread7" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1136467031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.26, 1.2825, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread8" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1295283088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.98, 1.47, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread9" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=23175229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.7, 1.6575, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread10" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=229520355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.42, 1.845, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread11" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=442562422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.139999, 2.0325, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread12" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1094307888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.86, 2.22, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread13" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1891636984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.58, 2.4075, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread14" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=927318157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 2.595, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread15" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1223534270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.02, 2.7825, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Tread16" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1671674281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.74, 2.97, -76.4)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Handrail" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=133207073]
 transform = Transform3D(0, -0.5564111, -0.83090717, 0, 0.83090717, -0.5564111, 1, 0, 0, -11.84, 2.4, -75.8)
 use_collision = true
 size = Vector3(0.05, 0.05, 5.391697)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Post" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=490031488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.08, 0.45, -75.8)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Post2" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=981006246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 3.45, -75.8)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Landing" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1334278076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.94, -76.4)
 use_collision = true
 size = Vector3(1.2, 0.12, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="LandingRail" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=982876039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.5, -75.85)
 use_collision = true
 size = Vector3(1.2, 1, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="LandingPost" type="CSGBox3D" parent="Combat/Town/HouseB" unique_id=1813519583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1.44, -75.9)
 use_collision = true
 size = Vector3(0.1, 2.88, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
 
 [node name="HouseC" type="Node3D" parent="Combat/Town" unique_id=1856337939]
 
 [node name="Shell" type="CSGCombiner3D" parent="Combat/Town/HouseC" unique_id=2092655184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -75)
 use_collision = true
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Outer" type="CSGBox3D" parent="Combat/Town/HouseC/Shell" unique_id=1250549907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
@@ -3030,6 +3173,7 @@ material = ExtResource("2_mbeko")
 [node name="Shell" type="CSGCombiner3D" parent="Combat/Town/HouseD" unique_id=1846182186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -62)
 use_collision = true
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Outer" type="CSGBox3D" parent="Combat/Town/HouseD/Shell" unique_id=2109100997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
@@ -3084,6 +3228,7 @@ material = ExtResource("2_mbeko")
 [node name="Shell" type="CSGCombiner3D" parent="Combat/Town/HouseE" unique_id=1304844031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -88)
 use_collision = true
+metadata/surface = ExtResource("surf_wood")
 
 [node name="Outer" type="CSGBox3D" parent="Combat/Town/HouseE/Shell" unique_id=605819277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
@@ -3135,271 +3280,271 @@ material = ExtResource("2_mbeko")
 
 [node name="Loose" type="Node3D" parent="Combat/Town" unique_id=1984206633]
 
-[node name="OilDrum1" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1051376104 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum1" parent="Combat/Town/Loose" unique_id=1051376104 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -3.603318e-06, 5.279394e-11, 3.603318e-06, 1, 2.596369e-06, -6.214948e-11, -2.596369e-06, 1, -7.100001, 0.43299797, -73.000015)
 physics_material_override = SubResource("PhysicsMaterial_u7mx1")
 linear_velocity = Vector3(0.0007729781, -7.3305855e-05, -0.00025753)
 angular_velocity = Vector3(-0.0006577498, 3.4846317e-09, -0.00025280926)
 
-[node name="OilDrum2" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=846974816 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum2" parent="Combat/Town/Loose" unique_id=846974816 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -7.1, 0.2899998, -74.2)
 physics_material_override = SubResource("PhysicsMaterial_calsd")
 linear_velocity = Vector3(-1.4773732e-13, -9.946861e-06, -1.3280269e-05)
 angular_velocity = Vector3(1.0568969e-05, 1.4013686e-14, 4.409878e-13)
 
-[node name="AluminumCan1" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1009273894 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan1" parent="Combat/Town/Loose" unique_id=1009273894 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -1.0190411e-05, -2.634361e-09, 1.0190411e-05, 1, 4.479895e-05, 2.1778412e-09, -4.479895e-05, 1, -7.299976, 0.119998224, -75.400024)
 physics_material_override = SubResource("PhysicsMaterial_3h5yk")
 linear_velocity = Vector3(0.00086778594, -0.00016697521, -0.00076307304)
 angular_velocity = Vector3(-0.003467646, -8.871052e-07, 9.463448e-05)
 
-[node name="AluminumCan2" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1798033408 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan2" parent="Combat/Town/Loose" unique_id=1798033408 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(0.8660254, 0.5, -2.3394823e-06, -4.1276217e-06, 2.503395e-06, -0.99999994, -0.5, 0.8660254, 4.23193e-06, -6.800001, 0.069999754, -71.9)
 physics_material_override = SubResource("PhysicsMaterial_obm35")
 linear_velocity = Vector3(3.6663594e-05, -3.2985296e-05, 5.181971e-05)
 angular_velocity = Vector3(-0.00016353637, 9.022877e-10, 0.00026666542)
 
-[node name="OilDrum3" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1643564846 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum3" parent="Combat/Town/Loose" unique_id=1643564846 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -6.8063955e-06, -3.6824935e-11, 6.8063955e-06, 1, -4.235785e-06, 6.565536e-11, 4.235785e-06, 1, -32.500015, 0.43299943, -68.000015)
 physics_material_override = SubResource("PhysicsMaterial_laxyh")
 linear_velocity = Vector3(-0.00055177754, -3.4143253e-05, -0.00039414002)
 angular_velocity = Vector3(0.00021175224, -1.7281513e-08, 0.0003782356)
 
-[node name="OilDrum4" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1857261868 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum4" parent="Combat/Town/Loose" unique_id=1857261868 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, 1.0123949e-06, 5.051912e-10, -1.0123949e-06, 1, -5.910656e-07, -5.0578963e-10, 5.910656e-07, 1, -31.799988, 0.43299818, -67.9)
 physics_material_override = SubResource("PhysicsMaterial_nic0o")
 linear_velocity = Vector3(0.00023627731, -0.00010837575, 0.0007661252)
 angular_velocity = Vector3(0.0003737311, -3.898979e-10, -0.0009179603)
 
-[node name="AluminumCan3" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=120863965 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan3" parent="Combat/Town/Loose" unique_id=120863965 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 3.671984e-05, -4.3613678e-08, -3.671984e-05, 1, -2.9575414e-05, 4.252767e-08, 2.9575414e-05, 1, -32.499947, 0.98599744, -68)
 physics_material_override = SubResource("PhysicsMaterial_ldkk4")
 linear_velocity = Vector3(-0.0018178464, -0.0002692163, -0.0026359856)
 angular_velocity = Vector3(-0.011001447, -2.1791664e-06, -0.000731551)
 
-[node name="AluminumCan4" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=652793260 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan4" parent="Combat/Town/Loose" unique_id=652793260 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(0.34202027, 0.9396925, -1.847744e-06, -1.2814999e-06, -1.4305115e-06, -0.9999999, -0.9396925, 0.34202012, 7.748604e-07, -31.2, 0.0699998, -67.4)
 physics_material_override = SubResource("PhysicsMaterial_kkib3")
 linear_velocity = Vector3(-2.4530036e-05, -2.0945492e-05, -6.47071e-06)
 angular_velocity = Vector3(0.00024015308, -5.130051e-10, -9.840698e-05)
 
-[node name="OilDrum5" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1143809719 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum5" parent="Combat/Town/Loose" unique_id=1143809719 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(0.7660444, 0.64278764, -2.3841858e-07, 1.7881393e-07, -4.7683716e-07, -1, -0.64278764, 0.7660444, -4.7683716e-07, -29.499998, 0.28999937, -82.2)
 physics_material_override = SubResource("PhysicsMaterial_istja")
 linear_velocity = Vector3(-6.817627e-05, -5.543068e-05, -7.6489654e-05)
 angular_velocity = Vector3(8.776172e-05, 1.8929706e-12, -9.456265e-05)
 
-[node name="AluminumCan5" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1773366775 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan5" parent="Combat/Town/Loose" unique_id=1773366775 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -4.4743025e-05, -2.1366868e-09, 4.4743025e-05, 1, -1.0231169e-05, 2.5944602e-09, 1.0231169e-05, 1, -30.400023, 0.119998254, -81.00002)
 physics_material_override = SubResource("PhysicsMaterial_enooi")
 linear_velocity = Vector3(-0.0007614037, -0.00016717713, -0.00086938636)
 angular_velocity = Vector3(8.0000376e-05, -8.857823e-07, 0.0034577276)
 
-[node name="AluminumCan6" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1677175027 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan6" parent="Combat/Town/Loose" unique_id=1677175027 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(0.9848077, 0.17364821, -1.1175871e-07, -1.4156103e-07, 1.1920929e-07, -1, -0.17364821, 0.9848078, 1.1920929e-07, -28.4, 0.06999993, -82.9)
 physics_material_override = SubResource("PhysicsMaterial_urfda")
 linear_velocity = Vector3(1.9632257e-07, -1.1351819e-05, 1.4836552e-06)
 angular_velocity = Vector3(-8.598719e-05, -6.286677e-13, 5.73703e-05)
 
-[node name="OilDrum6" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=527965179 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum6" parent="Combat/Town/Loose" unique_id=527965179 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -7.839875e-06, -6.057544e-11, 7.839875e-06, 1, 1.8435541e-06, 4.612221e-11, -1.8435541e-06, 1, -17.500004, 0.43299946, -70.60001)
 physics_material_override = SubResource("PhysicsMaterial_7y06s")
 linear_velocity = Vector3(-0.00011295201, -3.2114855e-05, -0.0006663357)
 angular_velocity = Vector3(-0.00011073338, -1.7371905e-08, 0.00041992165)
 
-[node name="OilDrum7" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1077699 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum7" parent="Combat/Town/Loose" unique_id=1077699 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -1.5874052e-06, -4.8537313e-11, 1.5874052e-06, 1, -7.640958e-06, 6.066661e-11, 7.640958e-06, 1, -16.800018, 0.4329994, -70.7)
 physics_material_override = SubResource("PhysicsMaterial_vk3wg")
 linear_velocity = Vector3(-0.00066514936, -3.3714205e-05, 0.00011134271)
 angular_velocity = Vector3(0.00041326924, -1.733514e-08, 0.00011008349)
 
-[node name="AluminumCan7" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1250848264 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan7" parent="Combat/Town/Loose" unique_id=1250848264 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 4.206565e-06, -4.6076515e-08, -4.2065667e-06, 1, -4.625725e-05, 4.5881933e-08, 4.625725e-05, 1, -17.499962, 0.98599744, -70.59996)
 physics_material_override = SubResource("PhysicsMaterial_q1s3c")
 linear_velocity = Vector3(0.00057046127, -0.00026782328, -0.003148733)
 angular_velocity = Vector3(-0.007289935, -2.364208e-06, -0.008245951)
 
-[node name="AluminumCan8" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1296551686 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan8" parent="Combat/Town/Loose" unique_id=1296551686 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(-0.5000001, 0.86602545, -3.5762787e-06, 2.9206276e-06, -2.503395e-06, -1, -0.86602545, -0.50000006, -1.3113022e-06, -16.199997, 0.06999965, -71.2)
 physics_material_override = SubResource("PhysicsMaterial_248tc")
 linear_velocity = Vector3(-5.404147e-05, -3.2976208e-05, 3.4361707e-05)
 angular_velocity = Vector3(-0.00029944014, 8.313792e-10, -0.00013165287)
 
-[node name="OilDrum8" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1691075670 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum8" parent="Combat/Town/Loose" unique_id=1691075670 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -3.5472885e-06, 2.0119616e-10, 3.5472885e-06, 1, -3.2227754e-06, -1.8976405e-10, 3.2227754e-06, 1, -21.400007, 0.4329985, -58.500008)
 physics_material_override = SubResource("PhysicsMaterial_kjn3k")
 linear_velocity = Vector3(-0.0002797475, -6.923533e-05, 0.0006383209)
 angular_velocity = Vector3(0.0008298594, -1.590277e-08, -0.00049225637)
 
-[node name="AluminumCan9" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=137127544 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan9" parent="Combat/Town/Loose" unique_id=137127544 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(0.6427876, 0.7660445, -2.6524067e-06, -6.2584877e-07, -2.861023e-06, -1, -0.7660445, 0.6427876, -1.4305115e-06, -24.499998, 0.0699996, -61.499996)
 physics_material_override = SubResource("PhysicsMaterial_2gmxf")
 linear_velocity = Vector3(-7.152946e-05, -4.1239495e-05, -5.889344e-05)
 angular_velocity = Vector3(0.000317765, -5.8607524e-10, -0.00018202025)
 
-[node name="AluminumCan10" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1942045982 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan10" parent="Combat/Town/Loose" unique_id=1942045982 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 1.8970939e-05, 3.122537e-08, -1.8970939e-05, 1, -3.513112e-05, -3.1891837e-08, 3.513112e-05, 1, -24.29998, 0.119997516, -59)
 physics_material_override = SubResource("PhysicsMaterial_hueus")
 linear_velocity = Vector3(0.00017952477, -0.0003414378, 0.0014223908)
 angular_velocity = Vector3(0.0048729097, 1.3460482e-07, -0.0062976577)
 
-[node name="OilDrum9" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1837798900 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum9" parent="Combat/Town/Loose" unique_id=1837798900 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(0.25881916, 0.9659258, 2.9802322e-08, -8.940697e-08, 5.9604645e-08, -1, -0.9659258, 0.25881913, 1.1920929e-07, -20.6, 0.2899998, -80.4)
 physics_material_override = SubResource("PhysicsMaterial_c7j4w")
 linear_velocity = Vector3(-3.0909738e-05, -1.9354726e-05, -1.1512424e-05)
 angular_velocity = Vector3(2.9042314e-05, 1.9043408e-12, -2.5686466e-05)
 
-[node name="AluminumCan11" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=913837622 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan11" parent="Combat/Town/Loose" unique_id=913837622 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 4.4989163e-05, -2.165702e-09, -4.4989163e-05, 1, 1.0381254e-05, 2.6327458e-09, -1.0381254e-05, 1, -20.499977, 0.11999825, -76.79998)
 physics_material_override = SubResource("PhysicsMaterial_l4em1")
 linear_velocity = Vector3(0.0007624975, -0.00016784196, 0.0008687912)
 angular_velocity = Vector3(-8.4575964e-05, -8.867349e-07, -0.0034667647)
 
-[node name="AluminumCan12" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=941011744 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan12" parent="Combat/Town/Loose" unique_id=941011744 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(-0.93969274, -0.34202012, -1.7434359e-06, 2.3245811e-06, -1.3113022e-06, -1, 0.34202015, -0.9396927, 1.9669533e-06, -23.7, 0.069999844, -79.6)
 physics_material_override = SubResource("PhysicsMaterial_8te8n")
 linear_velocity = Vector3(1.0678248e-05, -1.8932207e-05, 2.424298e-05)
 angular_velocity = Vector3(-0.00010246952, 3.7543227e-10, 0.00017996364)
 
-[node name="OilDrum10" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=384626482 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum10" parent="Combat/Town/Loose" unique_id=384626482 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -1.6632016e-06, -4.7238047e-11, 1.6632016e-06, 1, -7.6136535e-06, 5.9901084e-11, 7.6136535e-06, 1, -27.20002, 0.43299943, -89)
 physics_material_override = SubResource("PhysicsMaterial_x2oah")
 linear_velocity = Vector3(-0.00066662586, -3.4803532e-05, 0.000109153996)
 angular_velocity = Vector3(0.00040777982, -1.727625e-08, 0.00011384167)
 
-[node name="AluminumCan13" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=584379402 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan13" parent="Combat/Town/Loose" unique_id=584379402 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(0.9659258, 0.2588191, -3.1292439e-06, -3.516674e-06, 9.536743e-07, -1, -0.2588191, 0.9659259, 1.7881393e-06, -21.6, 0.06999984, -92.4)
 physics_material_override = SubResource("PhysicsMaterial_ck3el")
 linear_velocity = Vector3(1.0242564e-05, -1.4822936e-05, 8.9193345e-06)
 angular_velocity = Vector3(-0.00012334202, 1.6354344e-10, 1.7166625e-05)
 
-[node name="AluminumCan14" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=438444586 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan14" parent="Combat/Town/Loose" unique_id=438444586 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -2.4428646e-05, -1.88955e-09, 2.4428646e-05, 1, -3.8754126e-05, 2.8362608e-09, 3.8754126e-05, 1, -25.600033, 0.11999825, -92.6)
 physics_material_override = SubResource("PhysicsMaterial_2d0p0")
 linear_velocity = Vector3(-0.0011533715, -0.00016717699, -7.682077e-05)
 angular_velocity = Vector3(0.0024984498, -8.8527725e-07, 0.0023886818)
 
-[node name="OilDrum11" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=229633766 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum11" parent="Combat/Town/Loose" unique_id=229633766 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -5.6486897e-07, 5.052094e-10, 5.6486897e-07, 1, -7.810704e-07, -5.0476817e-10, 7.810704e-07, 1, -41.199993, 0.4329982, -64.29999)
 physics_material_override = SubResource("PhysicsMaterial_q1vwj")
 linear_velocity = Vector3(-0.0007645726, -0.00010726106, 0.00023324836)
 angular_velocity = Vector3(0.0009110838, -3.553433e-10, 0.00036989327)
 
-[node name="AluminumCan15" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=411036674 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan15" parent="Combat/Town/Loose" unique_id=411036674 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -1.8922037e-05, 3.126482e-08, 1.8922037e-05, 1, 3.5115205e-05, -3.1929268e-08, -3.5115205e-05, 1, -36.000015, 0.11999748, -63.6)
 physics_material_override = SubResource("PhysicsMaterial_mn2df")
 linear_velocity = Vector3(-0.00018046868, -0.00034257967, -0.0014227848)
 angular_velocity = Vector3(-0.004876181, 1.3514267e-07, 0.006309423)
 
-[node name="AluminumCan16" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=742542958 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan16" parent="Combat/Town/Loose" unique_id=742542958 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(0.173648, 0.98480785, -3.5762787e-07, -3.5762787e-07, -3.5762787e-07, -1, -0.98480785, 0.17364806, 2.3841858e-07, -36.5, 0.06999981, -63.9)
 physics_material_override = SubResource("PhysicsMaterial_j4c87")
 linear_velocity = Vector3(-1.1751262e-06, -1.1576589e-05, -1.1858892e-06)
 angular_velocity = Vector3(4.321942e-05, 1.7649781e-12, -9.0249465e-05)
 
-[node name="AluminumCan17" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1372445737 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan17" parent="Combat/Town/Loose" unique_id=1372445737 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(-0.93969274, 0.34202015, 2.1010637e-06, -2.8014183e-06, -1.5497208e-06, -1.0000001, -0.34202015, -0.9396927, 2.3841858e-06, -33.2, 0.06999976, -59.6)
 physics_material_override = SubResource("PhysicsMaterial_anxum")
 linear_velocity = Vector3(-1.2358815e-05, -2.005066e-05, 2.2934544e-05)
 angular_velocity = Vector3(-0.00012117071, -3.663667e-10, -0.00015592364)
 
-[node name="OilDrum12" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=874891417 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum12" parent="Combat/Town/Loose" unique_id=874891417 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, 1.1532511e-06, 5.07687e-10, -1.1532511e-06, 1, -6.845539e-07, -5.084765e-10, 6.845539e-07, 1, -8.79999, 0.43299818, -82.2)
 physics_material_override = SubResource("PhysicsMaterial_uvsk7")
 linear_velocity = Vector3(0.00024094168, -0.00010909739, 0.0007673758)
 angular_velocity = Vector3(0.00037624387, -2.377325e-10, -0.00092963123)
 
-[node name="AluminumCan18" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1261328235 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan18" parent="Combat/Town/Loose" unique_id=1261328235 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(0.9063078, 0.42261827, 2.875924e-06, 4.1127205e-06, -2.026558e-06, -1, -0.42261827, 0.9063078, -3.5762787e-06, -10.499999, 0.06999969, -78)
 physics_material_override = SubResource("PhysicsMaterial_7u8lg")
 linear_velocity = Vector3(-2.4529654e-05, -2.8122555e-05, -3.6229758e-05)
 angular_velocity = Vector3(0.00016018133, 6.6656647e-10, -0.00020204566)
 
-[node name="AluminumCan19" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1662872278 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan19" parent="Combat/Town/Loose" unique_id=1662872278 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 3.791845e-05, 3.1367183e-08, -3.791845e-05, 1, -1.16646215e-05, -3.180949e-08, 1.166462e-05, 1, -13.999987, 0.11999745, -82.20001)
 physics_material_override = SubResource("PhysicsMaterial_vv21o")
 linear_velocity = Vector3(0.0011335218, -0.00034143848, 0.0008785484)
 angular_velocity = Vector3(-0.0010138903, 1.3793317e-07, -0.007913829)
 
-[node name="OilDrum13" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=822137671 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum13" parent="Combat/Town/Loose" unique_id=822137671 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, 5.002098e-07, 5.0586146e-10, -5.002098e-07, 1, 8.700745e-07, -5.0542626e-10, -8.700745e-07, 1, -40.40001, 0.43299824, -73.20001)
 physics_material_override = SubResource("PhysicsMaterial_06pwm")
 linear_velocity = Vector3(0.0007652064, -0.00010791294, -0.00023286465)
 angular_velocity = Vector3(-0.0009100732, -6.0232797e-10, -0.000372146)
 
-[node name="AluminumCan20" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1308894100 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan20" parent="Combat/Town/Loose" unique_id=1308894100 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(-0.08715582, 0.9961947, 0, 0, 0, -1, -0.9961947, -0.08715579, 0, -40, 0.069999926, -76.5)
 physics_material_override = SubResource("PhysicsMaterial_cb1s8")
 linear_velocity = Vector3(8.055037e-07, -6.198517e-06, 2.1303791e-07)
 angular_velocity = Vector3(-1.102261e-05, -2.3280092e-13, -3.5961588e-05)
 
-[node name="AluminumCan21" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=855225626 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan21" parent="Combat/Town/Loose" unique_id=855225626 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 2.4410481e-05, -1.934074e-09, -2.4410481e-05, 1, 3.8853945e-05, 2.8825176e-09, -3.8853945e-05, 1, -35.999966, 0.11999826, -73.5)
 physics_material_override = SubResource("PhysicsMaterial_yxyvt")
 linear_velocity = Vector3(0.0011528279, -0.0001672345, 7.691661e-05)
 angular_velocity = Vector3(-0.0024945845, -8.871083e-07, -0.0023826575)
 
-[node name="AluminumCan22" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1848613534 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan22" parent="Combat/Town/Loose" unique_id=1848613534 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -3.485894e-05, 3.187012e-08, 3.485894e-05, 1, -1.8897983e-05, -3.1211354e-08, 1.8897983e-05, 1, -10.000002, 0.11999754, -63.599983)
 physics_material_override = SubResource("PhysicsMaterial_pb52i")
 linear_velocity = Vector3(-0.0014213176, -0.00034145545, 0.0001777611)
 angular_velocity = Vector3(0.006284019, 1.3260922e-07, 0.004867077)
 
-[node name="AluminumCan23" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=2082996291 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan23" parent="Combat/Town/Loose" unique_id=2082996291 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(-0.7660444, 0.6427877, 0, -2.5629997e-06, -3.0994415e-06, -1, -0.6427877, -0.7660444, 4.053116e-06, -13.499998, 0.06999961, -60.400005)
 physics_material_override = SubResource("PhysicsMaterial_r8ge4")
 linear_velocity = Vector3(-6.297873e-05, -4.123936e-05, 6.8091584e-05)
 angular_velocity = Vector3(-0.00023098796, -5.624297e-10, -0.00025928335)
 
-[node name="OilDrum14" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1404311334 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum14" parent="Combat/Town/Loose" unique_id=1404311334 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -4.427342e-06, -7.405128e-11, 4.427342e-06, 1, 6.707286e-06, 4.4355835e-11, -6.707286e-06, 1, -40.099987, 0.43299946, -89.60001)
 physics_material_override = SubResource("PhysicsMaterial_jtlna")
 linear_velocity = Vector3(0.00039018263, -3.164025e-05, -0.000549768)
 angular_velocity = Vector3(-0.0003710329, -1.7502932e-08, 0.00021671869)
 
-[node name="AluminumCan24" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=706092385 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan24" parent="Combat/Town/Loose" unique_id=706092385 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(0.81915206, 0.57357645, 1.1622906e-06, 3.427267e-06, -2.9802322e-06, -1, -0.57357645, 0.8191521, -4.4107437e-06, -36, 0.06999964, -86.4)
 physics_material_override = SubResource("PhysicsMaterial_8yiyc")
 linear_velocity = Vector3(-5.0299175e-05, -3.7368227e-05, -6.364266e-05)
 angular_velocity = Vector3(0.0001798048, 8.80369e-10, -0.00028600963)
 
-[node name="AluminumCan25" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1201596391 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan25" parent="Combat/Town/Loose" unique_id=1201596391 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -1.8637373e-05, 3.1277263e-08, 1.8637373e-05, 1, 3.5092915e-05, -3.1931304e-08, -3.5092915e-05, 1, -36.300014, 0.11999748, -89.8)
 physics_material_override = SubResource("PhysicsMaterial_k85gu")
 linear_velocity = Vector3(-0.000179801, -0.00034128592, -0.0014226781)
 angular_velocity = Vector3(-0.0048768437, 1.3656006e-07, 0.0063060257)
 
-[node name="AluminumCan26" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=364008190 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan26" parent="Combat/Town/Loose" unique_id=364008190 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(0.5, 0.86602545, -3.963709e-06, -3.5464764e-06, -2.6226044e-06, -1, -0.86602545, 0.50000006, 1.7881393e-06, -27.999996, 0.06999972, -63)
 physics_material_override = SubResource("PhysicsMaterial_lp0w3")
 linear_velocity = Vector3(-5.2145104e-05, -3.321172e-05, -3.5837922e-05)
 angular_velocity = Vector3(0.000278373, -9.0094987e-10, -0.0001587604)
 
-[node name="AluminumCan27" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1814499243 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan27" parent="Combat/Town/Loose" unique_id=1814499243 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(-0.98480785, -0.17364821, -3.054738e-07, 3.799796e-07, -4.7683716e-07, -1, 0.17364821, -0.9848078, 4.172325e-07, -27, 0.06999982, -73)
 physics_material_override = SubResource("PhysicsMaterial_degcb")
 linear_velocity = Vector3(1.1202983e-06, -1.2249692e-05, 7.881692e-07)
 angular_velocity = Vector3(-9.578257e-05, -4.7169067e-13, 4.4161447e-05)
 
-[node name="AluminumCan28" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=402090606 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan28" parent="Combat/Town/Loose" unique_id=402090606 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -1.9170016e-05, 3.122575e-08, 1.9170016e-05, 1, 3.4806922e-05, -3.1893e-08, -3.4806922e-05, 1, -19.50002, 0.119997494, -86)
 physics_material_override = SubResource("PhysicsMaterial_mh1j7")
 linear_velocity = Vector3(-0.00018036002, -0.00034232996, -0.0014218112)
 angular_velocity = Vector3(-0.004872852, 1.3223149e-07, 0.0063077346)
 
-[node name="AluminumCan29" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=656316022 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan29" parent="Combat/Town/Loose" unique_id=656316022 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(-0.173648, 0.9848077, -4.172325e-07, 4.172325e-07, -2.3841858e-07, -0.99999994, -0.9848077, -0.17364806, -2.3841858e-07, -30, 0.06999986, -88)
 physics_material_override = SubResource("PhysicsMaterial_8h45p")
 linear_velocity = Vector3(-1.0400672e-06, -1.1793986e-05, 1.1655472e-06)
 angular_velocity = Vector3(-4.3510903e-05, -2.341545e-12, -9.218173e-05)
 
-[node name="AluminumCan30" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1623104843 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan30" parent="Combat/Town/Loose" unique_id=1623104843 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(-0.34202003, -0.9396927, -2.5331974e-06, 2.9206276e-06, 1.6093254e-06, -1, 0.9396926, -0.34202003, 2.1457672e-06, -25.5, 0.069999814, -70)
 physics_material_override = SubResource("PhysicsMaterial_u4gov")
 linear_velocity = Vector3(-2.214678e-05, -2.1166494e-05, -1.2619151e-05)
 angular_velocity = Vector3(0.00015220945, -4.3533263e-10, -0.00013229284)
 
-[node name="AluminumCan31" type="RigidBody3D" parent="Combat/Town/Loose" unique_id=1045915653 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan31" parent="Combat/Town/Loose" unique_id=1045915653 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -3.8258295e-05, 3.136446e-08, 3.8258295e-05, 1, 1.137014e-05, -3.1799463e-08, -1.1370138e-05, 1, -18.000013, 0.11999751, -62.49999)
 physics_material_override = SubResource("PhysicsMaterial_1hqhb")
 linear_velocity = Vector3(-0.0011326786, -0.00034174963, -0.0008783488)
@@ -3412,138 +3557,161 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 0.7, -109.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm2" type="CSGBox3D" parent="Combat/Trenches" unique_id=1485583283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 0.7, -106.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm3" type="CSGBox3D" parent="Combat/Trenches" unique_id=1397940451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.7, -110.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm4" type="CSGBox3D" parent="Combat/Trenches" unique_id=1841541643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.7, -107.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm5" type="CSGBox3D" parent="Combat/Trenches" unique_id=544541512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.7, -109.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm6" type="CSGBox3D" parent="Combat/Trenches" unique_id=863938995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.7, -106.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm7" type="CSGBox3D" parent="Combat/Trenches" unique_id=1675208497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.7, -110.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm8" type="CSGBox3D" parent="Combat/Trenches" unique_id=202628737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.7, -107.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm9" type="CSGBox3D" parent="Combat/Trenches" unique_id=33689215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.7, -109.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm10" type="CSGBox3D" parent="Combat/Trenches" unique_id=686771815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.7, -106.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm11" type="CSGBox3D" parent="Combat/Trenches" unique_id=2019395170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 0.7, -121.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm12" type="CSGBox3D" parent="Combat/Trenches" unique_id=1564341279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 0.7, -118.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm13" type="CSGBox3D" parent="Combat/Trenches" unique_id=1340099987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.7, -122.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm14" type="CSGBox3D" parent="Combat/Trenches" unique_id=1425905805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.7, -119.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm15" type="CSGBox3D" parent="Combat/Trenches" unique_id=1745253351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.7, -121.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm16" type="CSGBox3D" parent="Combat/Trenches" unique_id=668409288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.7, -118.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm17" type="CSGBox3D" parent="Combat/Trenches" unique_id=1378523447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.7, -122.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm18" type="CSGBox3D" parent="Combat/Trenches" unique_id=372665541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.7, -119.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm19" type="CSGBox3D" parent="Combat/Trenches" unique_id=1154513887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.7, -121.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Berm20" type="CSGBox3D" parent="Combat/Trenches" unique_id=949426954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.7, -118.5)
 use_collision = true
 size = Vector3(8, 1.4, 1)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Sandbags" type="CSGBox3D" parent="Combat/Trenches" unique_id=224473215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0.4, -114)
 use_collision = true
 size = Vector3(3, 0.8, 0.6)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Sandbags2" type="CSGBox3D" parent="Combat/Trenches" unique_id=1348170330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.4, -113.5)
 use_collision = true
 size = Vector3(3, 0.8, 0.6)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Sandbags3" type="CSGBox3D" parent="Combat/Trenches" unique_id=1817030413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.4, -114.5)
 use_collision = true
 size = Vector3(3, 0.8, 0.6)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_mud")
 
 [node name="Sign" type="Label3D" parent="Combat/Trenches" unique_id=81338632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2, -108)
@@ -3556,6 +3724,7 @@ font_size = 64
 [node name="Shell" type="CSGCombiner3D" parent="Combat/Bunker" unique_id=687023296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -132)
 use_collision = true
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Outer" type="CSGBox3D" parent="Combat/Bunker/Shell" unique_id=1114087828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
@@ -3638,6 +3807,7 @@ material = ExtResource("3_2bnqi")
 [node name="Shell" type="CSGCombiner3D" parent="Combat/Office" unique_id=1105600151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -68)
 use_collision = true
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Outer" type="CSGBox3D" parent="Combat/Office/Shell" unique_id=640684161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
@@ -4157,414 +4327,483 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 0.09375, -72.4)
 use_collision = true
 size = Vector3(1.5, 0.1875, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread2" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=702442970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 0.2, -72.68)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread3" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1508255010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 0.3875, -72.96)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread4" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1719668708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 0.575, -73.240005)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread5" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1105159194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 0.7625, -73.520004)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread6" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1452443682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 0.95, -73.8)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread7" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1804601524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 1.1374999, -74.08)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread8" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=2061757470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 1.3249999, -74.36)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="MidLanding" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1716292191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 1.3249999, -75.1)
 use_collision = true
 size = Vector3(3.5, 0.35, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread9" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=951522528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 1.59375, -74.36)
 use_collision = true
 size = Vector3(1.5, 0.1875, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread10" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=269298795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 1.6999999, -74.08)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread11" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1001921576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 1.8874999, -73.8)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread12" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1364796090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 2.075, -73.52)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread13" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=374184241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 2.2625, -73.24)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread14" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=154965034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 2.45, -72.96)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread15" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1974820078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 2.6375, -72.68)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread16" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=626939762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 2.825, -72.4)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Handrail" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=995062043]
 transform = Transform3D(1, 0, 0, 0, 0.83090687, -0.55641145, 0, 0.55641145, 0.83090687, 32.95, 1.6500001, -73.380005)
 use_collision = true
 size = Vector3(0.05, 0.05, 2.695847)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=73305174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 0.45, -72.26)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post2" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=2039516964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 1.95, -74.5)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Handrail2" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=212303013]
 transform = Transform3D(-1, 0, 0, 0, 0.830907, -0.55641145, 0, -0.55641145, -0.830907, 32.95, 3.15, -73.380005)
 use_collision = true
 size = Vector3(0.05, 0.05, 2.6958468)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post3" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1848902586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 1.95, -74.5)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post4" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1544772847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 3.45, -72.26)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread17" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=663672066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 3.09375, -72.4)
 use_collision = true
 size = Vector3(1.5, 0.1875, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread18" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1959090105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 3.2, -72.68)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread19" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1316536134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 3.3875, -72.96)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread20" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=516245137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 3.575, -73.240005)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread21" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=313644213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 3.7625, -73.520004)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread22" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=308773019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 3.95, -73.8)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread23" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=2133229393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 4.1375003, -74.08)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread24" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1463189855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 4.3250003, -74.36)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="MidLanding2" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1090294847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 4.3250003, -75.1)
 use_collision = true
 size = Vector3(3.5, 0.35, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread25" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1740655921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 4.59375, -74.36)
 use_collision = true
 size = Vector3(1.5, 0.1875, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread26" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=2043439813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 4.7000003, -74.08)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread27" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=787311087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 4.8875003, -73.8)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread28" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=431112728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 5.0750003, -73.52)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread29" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=208659946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 5.2625003, -73.24)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread30" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=2002939909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 5.4500003, -72.96)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread31" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1946884005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 5.6375003, -72.68)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread32" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=657590413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 5.8250003, -72.4)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Handrail3" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1298517400]
 transform = Transform3D(1, 0, 0, 0, 0.830907, -0.55641145, 0, 0.55641145, 0.830907, 32.95, 4.65, -73.380005)
 use_collision = true
 size = Vector3(0.05, 0.05, 2.6958468)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post5" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=451103786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 3.45, -72.26)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post6" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=27579782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 4.95, -74.5)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Handrail4" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=855738281]
 transform = Transform3D(-1, 0, 0, 0, 0.830907, -0.55641145, 0, -0.55641145, -0.830907, 32.95, 6.15, -73.380005)
 use_collision = true
 size = Vector3(0.05, 0.05, 2.6958468)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post7" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1181911826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 4.95, -74.5)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post8" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1377967034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 6.45, -72.26)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread33" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=454975424]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 6.09375, -72.4)
 use_collision = true
 size = Vector3(1.5, 0.1875, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread34" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=678657982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 6.2000003, -72.68)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread35" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=836968569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 6.3875003, -72.96)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread36" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=422710021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 6.5750003, -73.240005)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread37" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1871282042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 6.7625003, -73.520004)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread38" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=804971674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 6.9500003, -73.8)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread39" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=276579548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 7.1375003, -74.08)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread40" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=369053196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 7.3250003, -74.36)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="MidLanding3" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=174141191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 7.3250003, -75.1)
 use_collision = true
 size = Vector3(3.5, 0.35, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread41" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1093308073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 7.59375, -74.36)
 use_collision = true
 size = Vector3(1.5, 0.1875, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread42" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1625097035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 7.7000003, -74.08)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread43" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=318033411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 7.8875003, -73.8)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread44" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=2029225881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 8.075, -73.52)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread45" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=153030919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 8.2625, -73.24)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread46" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1700979775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 8.45, -72.96)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread47" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=95221010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 8.6375, -72.68)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Tread48" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=2102499745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 8.825, -72.4)
 use_collision = true
 size = Vector3(1.5, 0.35, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Handrail5" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=814557947]
 transform = Transform3D(1, 0, 0, 0, 0.83090705, -0.5564113, 0, 0.5564113, 0.83090705, 32.95, 7.6499996, -73.380005)
 use_collision = true
 size = Vector3(0.05, 0.05, 2.6958466)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post9" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=2047763382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 6.45, -72.26)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post10" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=79410958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 7.95, -74.5)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Handrail6" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1587761540]
 transform = Transform3D(-1, 0, 0, 0, 0.830907, -0.55641145, 0, -0.55641145, -0.830907, 32.95, 9.15, -73.380005)
 use_collision = true
 size = Vector3(0.05, 0.05, 2.6958468)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post11" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=1768522834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 7.95, -74.5)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Post12" type="CSGBox3D" parent="Combat/Office/Stairs" unique_id=644394901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.95, 9.45, -72.26)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Balconies" type="Node3D" parent="Combat/Office" unique_id=1382647475]
 
@@ -4573,48 +4812,56 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 2.875, -59.25)
 use_collision = true
 size = Vector3(5, 0.25, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="RailFront" type="CSGBox3D" parent="Combat/Office/Balconies" unique_id=676072509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.5, -58.55)
 use_collision = true
 size = Vector3(5, 1, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="RailWest" type="CSGBox3D" parent="Combat/Office/Balconies" unique_id=337046175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.55, 3.5, -59.25)
 use_collision = true
 size = Vector3(0.1, 1, 1.5)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="RailEast" type="CSGBox3D" parent="Combat/Office/Balconies" unique_id=2142612650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.45, 3.5, -59.25)
 use_collision = true
 size = Vector3(0.1, 1, 1.5)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Floor2" type="CSGBox3D" parent="Combat/Office/Balconies" unique_id=768847457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 5.875, -59.25)
 use_collision = true
 size = Vector3(5, 0.25, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="RailFront2" type="CSGBox3D" parent="Combat/Office/Balconies" unique_id=120663508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6.5, -58.55)
 use_collision = true
 size = Vector3(5, 1, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="RailWest2" type="CSGBox3D" parent="Combat/Office/Balconies" unique_id=614371361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.55, 6.5, -59.25)
 use_collision = true
 size = Vector3(0.1, 1, 1.5)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="RailEast2" type="CSGBox3D" parent="Combat/Office/Balconies" unique_id=375989629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.45, 6.5, -59.25)
 use_collision = true
 size = Vector3(0.1, 1, 1.5)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
 
 [node name="Sign" type="Label3D" parent="Combat/Office" unique_id=1002005634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 3, -59)
@@ -4627,6 +4874,7 @@ font_size = 64
 [node name="Shell" type="CSGCombiner3D" parent="Combat/Warehouse" unique_id=1802392984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -110)
 use_collision = true
+metadata/surface = ExtResource("surf_rock")
 
 [node name="Outer" type="CSGBox3D" parent="Combat/Warehouse/Shell" unique_id=1597796682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.15, 0)
@@ -4658,18 +4906,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 1.25, -114)
 use_collision = true
 size = Vector3(14, 2.5, 1)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Shelf2" type="CSGBox3D" parent="Combat/Warehouse/Shelves" unique_id=689758596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 1.25, -109.5)
 use_collision = true
 size = Vector3(14, 2.5, 1)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Shelf3" type="CSGBox3D" parent="Combat/Warehouse/Shelves" unique_id=469332833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 1.25, -105)
 use_collision = true
 size = Vector3(14, 2.5, 1)
 material = ExtResource("3_2bnqi")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Catwalk" type="Node3D" parent="Combat/Warehouse" unique_id=747007288]
 
@@ -4678,30 +4929,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 3.8999999, -101)
 use_collision = true
 size = Vector3(29.4, 0.2, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="East" type="CSGBox3D" parent="Combat/Warehouse/Catwalk" unique_id=2138807765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.95, 3.8999999, -107.675)
 use_collision = true
 size = Vector3(1.5, 0.2, 11.85)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="RailNorth" type="CSGBox3D" parent="Combat/Warehouse/Catwalk" unique_id=174597634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 4.5, -101.8)
 use_collision = true
 size = Vector3(26.4, 1, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="RailEast" type="CSGBox3D" parent="Combat/Warehouse/Catwalk" unique_id=1344334973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.15, 4.5, -106.9)
 use_collision = true
 size = Vector3(0.1, 1, 10.2)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="RailEastEnd" type="CSGBox3D" parent="Combat/Warehouse/Catwalk" unique_id=2031887671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.95, 4.5, -113.55)
 use_collision = true
 size = Vector3(1.5, 1, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Stairs" type="Node3D" parent="Combat/Warehouse" unique_id=298902488]
 
@@ -4710,318 +4966,371 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 0.15181819, -107.77000
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread2" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1632007230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 0.33363637, -107.490005)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread3" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=761760059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 0.51545453, -107.21001)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread4" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1359069242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 0.6972727, -106.93)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread5" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1851838041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 0.8790909, -106.65)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread6" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=994725004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 1.060909, -106.37)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread7" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1324401226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 1.2427273, -106.090004)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread8" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1778508006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 1.4245454, -105.810005)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread9" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1582680657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 1.6063637, -105.53001)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread10" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1424392498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 1.7881818, -105.25)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread11" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=251028893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 1.97, -104.97)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread12" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1481218637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 2.151818, -104.69)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread13" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=933661685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 2.3336363, -104.41)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread14" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=30633881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 2.5154545, -104.130005)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread15" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1686578953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 2.6972728, -103.850006)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread16" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=214653187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 2.8790908, -103.57001)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread17" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=628366314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 3.060909, -103.29)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread18" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1879195338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 3.2427273, -103.01)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread19" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1481739960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 3.4245455, -102.73)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread20" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=801331417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 3.6063635, -102.450005)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread21" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=615822235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 3.7881818, -102.170006)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread22" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=2003928548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05, 3.97, -101.89001)
 use_collision = true
 size = Vector3(1.5, 0.06, 0.28)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Handrail" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=2126352573]
 transform = Transform3D(-1, 0, 0, 0, 0.83869255, -0.5446052, 0, -0.5446052, -0.83869255, 16.8, 2.9, -104.83)
 use_collision = true
 size = Vector3(0.05, 0.05, 7.34477)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Post" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1156131961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0.45, -107.91)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Post2" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=616600096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 4.45, -101.75)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread23" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=79713182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.18, 0.15181819, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread24" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1411599579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.46, 0.33363637, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread25" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=699042886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.74, 0.51545453, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread26" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1401452462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.02, 0.6972727, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread27" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=771588034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.3, 0.8790909, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread28" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=32936632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.58, 1.060909, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread29" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1290480271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.86, 1.2427273, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread30" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=627057915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.14, 1.4245454, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread31" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1727389689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.420002, 1.6063637, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread32" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1465159563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.7, 1.7881818, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread33" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1810384028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.98, 1.97, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread34" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1222981510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.260002, 2.151818, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread35" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1151069326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.54, 2.3336363, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread36" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=305183542]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.82, 2.5154545, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread37" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1601524356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.100002, 2.6972728, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread38" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=860148562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.38, 2.8790908, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread39" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=125203739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.66, 3.060909, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread40" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=2057801940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.940002, 3.2427273, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread41" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1771052218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.22, 3.4245455, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread42" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=982862506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.5, 3.6063635, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread43" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1787292985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.780003, 3.7881818, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Tread44" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=900293215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.06, 3.97, -112.75)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.5)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Handrail2" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1918165578]
 transform = Transform3D(0, -0.54460543, -0.83869237, 0, 0.83869237, -0.54460543, 1, 0, 0, 40.120003, 2.9, -113.5)
 use_collision = true
 size = Vector3(0.05, 0.05, 7.3447666)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Post3" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1369024998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.04, 0.45, -113.5)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Post4" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=311381339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.2, 4.45, -113.5)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Handrail3" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=922698972]
 transform = Transform3D(0, -0.54460543, -0.83869237, 0, 0.83869237, -0.54460543, 1, 0, 0, 40.120003, 2.9, -112)
 use_collision = true
 size = Vector3(0.05, 0.05, 7.3447666)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Post5" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=770432181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.04, 0.45, -112)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Post6" type="CSGBox3D" parent="Combat/Warehouse/Stairs" unique_id=1720844005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.2, 4.45, -112)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal")
 
 [node name="Sign" type="Label3D" parent="Combat/Warehouse" unique_id=588870753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 4.6, -99)
@@ -5036,252 +5345,294 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -140)
 use_collision = true
 size = Vector3(3, 6, 3)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="RailSouth" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1651708284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -138.55)
 use_collision = true
 size = Vector3(3, 1, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="RailNorth" type="CSGBox3D" parent="Combat/SniperTower" unique_id=2117799940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -141.45)
 use_collision = true
 size = Vector3(3, 1, 0.1)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="RailEast" type="CSGBox3D" parent="Combat/SniperTower" unique_id=764435293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 6.5, -140)
 use_collision = true
 size = Vector3(0.1, 1, 3)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread" type="CSGBox3D" parent="Combat/SniperTower" unique_id=195740173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.32, 0.1575, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread2" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1924946801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.04, 0.345, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread3" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1874188442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.76, 0.53249997, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread4" type="CSGBox3D" parent="Combat/SniperTower" unique_id=287893538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.48, 0.71999997, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread5" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1904109758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.90749997, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread6" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1599238245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.92, 1.095, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread7" type="CSGBox3D" parent="Combat/SniperTower" unique_id=4479371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.64, 1.2825, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread8" type="CSGBox3D" parent="Combat/SniperTower" unique_id=606351319]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.360001, 1.47, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread9" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1421219151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.08, 1.6575, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread10" type="CSGBox3D" parent="Combat/SniperTower" unique_id=54830863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 1.845, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread11" type="CSGBox3D" parent="Combat/SniperTower" unique_id=408142503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.52, 2.0325, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread12" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1245928489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.24, 2.22, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread13" type="CSGBox3D" parent="Combat/SniperTower" unique_id=848752951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.96, 2.4075, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread14" type="CSGBox3D" parent="Combat/SniperTower" unique_id=265196051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6800003, 2.595, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread15" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1166565861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 2.7825, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread16" type="CSGBox3D" parent="Combat/SniperTower" unique_id=29840909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.12, 2.97, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread17" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1986566614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.84, 3.1575, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread18" type="CSGBox3D" parent="Combat/SniperTower" unique_id=657989231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.56, 3.345, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread19" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1502075907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.28, 3.5325, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread20" type="CSGBox3D" parent="Combat/SniperTower" unique_id=458691623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.72, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread21" type="CSGBox3D" parent="Combat/SniperTower" unique_id=275136293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.72, 3.9075, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread22" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1074088687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.44, 4.0950003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread23" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1793099145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.16, 4.2825003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread24" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1872125629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.88, 4.4700003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread25" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1197018900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 4.6575003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread26" type="CSGBox3D" parent="Combat/SniperTower" unique_id=357470277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3200002, 4.8450003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread27" type="CSGBox3D" parent="Combat/SniperTower" unique_id=607433148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.04, 5.0325003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread28" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1712948147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7600002, 5.2200003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread29" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1972495828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.48, 5.4075003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread30" type="CSGBox3D" parent="Combat/SniperTower" unique_id=298870482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1999998, 5.5950003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread31" type="CSGBox3D" parent="Combat/SniperTower" unique_id=393274663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9200001, 5.7825003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Tread32" type="CSGBox3D" parent="Combat/SniperTower" unique_id=404570585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6400003, 5.9700003, -140)
 use_collision = true
 size = Vector3(0.28, 0.06, 1.2)
 material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Handrail" type="CSGBox3D" parent="Combat/SniperTower" unique_id=769707833]
 transform = Transform3D(0, -0.556411, -0.83090717, 0, 0.83090717, -0.556411, 1, 0, 0, -5.98, 3.9, -140.6)
 use_collision = true
 size = Vector3(0.05, 0.05, 10.783395)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Post" type="CSGBox3D" parent="Combat/SniperTower" unique_id=914867347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.46, 0.45, -140.6)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Post2" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1825532409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 6.45, -140.6)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Handrail2" type="CSGBox3D" parent="Combat/SniperTower" unique_id=1112174103]
 transform = Transform3D(0, -0.556411, -0.83090717, 0, 0.83090717, -0.556411, 1, 0, 0, -5.98, 3.9, -139.4)
 use_collision = true
 size = Vector3(0.05, 0.05, 10.783395)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Post3" type="CSGBox3D" parent="Combat/SniperTower" unique_id=2111977502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.46, 0.45, -139.4)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Post4" type="CSGBox3D" parent="Combat/SniperTower" unique_id=977687962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 6.45, -139.4)
 use_collision = true
 size = Vector3(0.05, 0.9, 0.05)
 material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
 
 [node name="Sign" type="Label3D" parent="Combat/SniperTower" unique_id=1287227147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.6, -140)
@@ -5291,73 +5642,73 @@ font_size = 64
 
 [node name="Props" type="Node3D" parent="." unique_id=1851046252]
 
-[node name="OilDrum1" type="RigidBody3D" parent="Props" unique_id=2031033915 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum1" parent="Props" unique_id=2031033915 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -1.8312423e-06, 3.5498452e-08, 1.8312423e-06, 1, -1.5082874e-06, -3.5495688e-08, 1.5082874e-06, 1, 3.4999976, 0.43299952, 37.999985)
 physics_material_override = SubResource("PhysicsMaterial_f2nrx")
 linear_velocity = Vector3(8.088849e-05, -4.8640095e-07, 2.4435183e-05)
 angular_velocity = Vector3(1.6814738e-06, -1.0520074e-10, -9.566426e-05)
 
-[node name="OilDrum2" type="RigidBody3D" parent="Props" unique_id=298546505 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum2" parent="Props" unique_id=298546505 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -5.29345e-07, 3.236996e-10, 5.29345e-07, 1, -2.9803145e-06, -3.2212197e-10, 2.9803145e-06, 1, 4.2999883, 0.4329994, 38.199993)
 physics_material_override = SubResource("PhysicsMaterial_ih87k")
 linear_velocity = Vector3(9.5834395e-05, -3.3387971e-06, -5.845482e-05)
 angular_velocity = Vector3(-9.913708e-05, 6.288911e-11, -0.000116058225)
 
-[node name="OilDrum3" type="RigidBody3D" parent="Props" unique_id=36591953 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum3" parent="Props" unique_id=36591953 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, -1.746549e-06, 5.2068566e-10, 1.746549e-06, 1, -1.3594575e-06, -5.1831134e-10, 1.3594575e-06, 1, 3.8999977, 0.43299958, 38.899986)
 physics_material_override = SubResource("PhysicsMaterial_22bjt")
 linear_velocity = Vector3(8.239095e-05, -6.7130395e-07, 2.3919265e-05)
 angular_velocity = Vector3(2.3166085e-06, -1.016249e-10, -9.8970304e-05)
 
-[node name="OilDrum4" type="RigidBody3D" parent="Props" unique_id=463140260 instance=ExtResource("6_yy0nq")]
+[node name="OilDrum4" parent="Props" unique_id=463140260 instance=ExtResource("6_yy0nq")]
 transform = Transform3D(1, 2.1644405e-07, 5.370797e-10, -2.1644405e-07, 1, 3.0508666e-06, -5.3641935e-10, -3.0508666e-06, 1, 6.500004, 0.4329993, 37.499996)
 physics_material_override = SubResource("PhysicsMaterial_h2iw4")
 linear_velocity = Vector3(-2.0949894e-05, 1.8395999e-06, 6.1212406e-05)
 angular_velocity = Vector3(5.3078467e-05, -5.626443e-10, -6.3418597e-06)
 
-[node name="AluminumCan1" type="RigidBody3D" parent="Props" unique_id=1700554505 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan1" parent="Props" unique_id=1700554505 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -9.0895e-06, 2.7893856e-08, 9.0895e-06, 1, -8.389086e-06, -2.7817604e-08, 8.389086e-06, 1, 4.999983, 0.11999945, 39.99998)
 physics_material_override = SubResource("PhysicsMaterial_41id4")
 linear_velocity = Vector3(0.0001898231, 2.058445e-06, 7.411757e-05)
 angular_velocity = Vector3(-2.92749e-05, -2.483359e-08, -0.0008107254)
 
-[node name="AluminumCan2" type="RigidBody3D" parent="Props" unique_id=1790159722 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan2" parent="Props" unique_id=1790159722 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -9.105635e-06, 3.1814878e-08, 9.105635e-06, 1, 8.379146e-06, -3.1891176e-08, -8.379146e-06, 1, 5.300022, 0.119999304, 40.200005)
 physics_material_override = SubResource("PhysicsMaterial_uc5v5")
 linear_velocity = Vector3(-6.3439176e-05, 4.9961404e-06, 0.0001711075)
 angular_velocity = Vector3(0.00062193716, -4.0589992e-08, -7.69249e-05)
 
-[node name="AluminumCan3" type="RigidBody3D" parent="Props" unique_id=546760357 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan3" parent="Props" unique_id=546760357 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 4.6689658e-07, 3.1751615e-08, -4.6689618e-07, 1, -1.2286167e-05, -3.175735e-08, 1.2286167e-05, 1, 5.5999846, 0.11999937, 39.899986)
 physics_material_override = SubResource("PhysicsMaterial_sfjcp")
 linear_velocity = Vector3(0.0001649893, 5.1877687e-06, -7.4942065e-05)
 angular_velocity = Vector3(-0.0004865095, -4.0307057e-08, -0.00038173576)
 
-[node name="AluminumCan4" type="RigidBody3D" parent="Props" unique_id=1945837581 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan4" parent="Props" unique_id=1945837581 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 1.1373208e-05, 2.919883e-08, -1.1373208e-05, 1, 4.845036e-07, -2.919332e-08, -4.845039e-07, 1, 5.2000017, 0.11999938, 40.600006)
 physics_material_override = SubResource("PhysicsMaterial_8117w")
 linear_velocity = Vector3(-7.927291e-05, 5.86884e-06, -0.00016425265)
 angular_velocity = Vector3(-0.00036911576, -4.550845e-08, 0.00048761663)
 
-[node name="AluminumCan5" type="RigidBody3D" parent="Props" unique_id=294062480 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan5" parent="Props" unique_id=294062480 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -1.4378429e-05, 2.576622e-08, 1.4378429e-05, 1, -2.9659645e-06, -2.5723573e-08, 2.965965e-06, 1, 6.0000005, 0.11999896, 40.39998)
 physics_material_override = SubResource("PhysicsMaterial_u4bf1")
 linear_velocity = Vector3(0.0001836267, 8.837058e-06, 5.3880023e-05)
 angular_velocity = Vector3(-0.0001262037, -5.4331515e-08, -0.00056579424)
 
-[node name="AluminumCan6" type="RigidBody3D" parent="Props" unique_id=1773534853 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan6" parent="Props" unique_id=1773534853 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, -9.459437e-06, 3.0482433e-08, 9.459437e-06, 1, -8.93295e-06, -3.0397935e-08, 8.93295e-06, 1, 4.6000004, 0.11999932, 40.799973)
 physics_material_override = SubResource("PhysicsMaterial_l8l0d")
 linear_velocity = Vector3(0.00019089955, 1.0442154e-06, 7.529918e-05)
 angular_velocity = Vector3(-1.4987878e-05, -2.1326326e-08, -0.00084896514)
 
-[node name="AluminumCan7" type="RigidBody3D" parent="Props" unique_id=654755409 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan7" parent="Props" unique_id=654755409 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 2.2226772e-05, 1.5303802e-07, -2.2226768e-05, 1, -1.9692965e-05, -1.5347574e-07, 1.9692961e-05, 1, 3.5999851, 0.9859985, 37.99987)
 physics_material_override = SubResource("PhysicsMaterial_2ahsa")
 linear_velocity = Vector3(-0.00041287133, -4.800247e-05, 0.00035584724)
 angular_velocity = Vector3(0.00048374524, -2.0844323e-06, 0.0036476587)
 
-[node name="AluminumCan8" type="RigidBody3D" parent="Props" unique_id=1061697037 instance=ExtResource("9_lvtlt")]
+[node name="AluminumCan8" parent="Props" unique_id=1061697037 instance=ExtResource("9_lvtlt")]
 transform = Transform3D(1, 2.5473646e-05, -1.9354296e-08, -2.5473646e-05, 1, -1.5771982e-06, 1.9314118e-08, 1.5771986e-06, 1, 4.299959, 0.98599815, 38.199944)
 physics_material_override = SubResource("PhysicsMaterial_vr7h5")
 linear_velocity = Vector3(6.21635e-05, -2.674699e-05, 0.00035145032)
@@ -5365,182 +5716,461 @@ angular_velocity = Vector3(0.0019307388, -2.2544462e-07, 0.0014405551)
 
 [node name="Doors" type="Node3D" parent="." unique_id=1630902055]
 
-[node name="Building_FrontDoor" type="Node3D" parent="Doors" unique_id=696914173 instance=ExtResource("11_vpcvl")]
+[node name="Building_FrontDoor" parent="Doors" unique_id=696914173 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -38.5, 0, -2.1499996)
 stats = ExtResource("15_steel")
 opening_width = 1.2
 
-[node name="Building_SideDoor" type="Node3D" parent="Doors" unique_id=1644934584 instance=ExtResource("11_vpcvl")]
+[node name="Building_SideDoor" parent="Doors" unique_id=1644934584 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -31.150002, 0, -7.5)
 stats = ExtResource("15_steel")
 opening_width = 1.2
 
-[node name="Building_InnerDoor" type="Node3D" parent="Doors" unique_id=190731939 instance=ExtResource("11_vpcvl")]
+[node name="Building_InnerDoor" parent="Doors" unique_id=190731939 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -36, 0, -4)
-stats = ExtResource("13_ncw07")
 
-[node name="HouseA_DividerDoor" type="Node3D" parent="Doors" unique_id=448881419 instance=ExtResource("11_vpcvl")]
+[node name="HouseA_DividerDoor" parent="Doors" unique_id=448881419 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -38, 0, -63.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.19999695
 
-[node name="HouseA_FrontDoor" type="Node3D" parent="Doors" unique_id=1756589272 instance=ExtResource("11_vpcvl")]
+[node name="HouseA_FrontDoor" parent="Doors" unique_id=1756589272 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -34.15, 0, -60.8)
 stats = ExtResource("15_steel")
 opening_width = 1.2
 
-[node name="HouseA_UpperDoor" type="Node3D" parent="Doors" unique_id=1884559848 instance=ExtResource("11_vpcvl")]
+[node name="HouseA_UpperDoor" parent="Doors" unique_id=1884559848 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -35, 3, -59.15)
 stats = ExtResource("15_steel")
 
-[node name="HouseB_DividerDoor" type="Node3D" parent="Doors" unique_id=1998185062 instance=ExtResource("11_vpcvl")]
+[node name="HouseB_DividerDoor" parent="Doors" unique_id=1998185062 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, -81.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000076
 
-[node name="HouseB_FrontDoor" type="Node3D" parent="Doors" unique_id=361321685 instance=ExtResource("11_vpcvl")]
+[node name="HouseB_FrontDoor" parent="Doors" unique_id=361321685 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.85, 0, -78.8)
 stats = ExtResource("15_steel")
 opening_width = 1.2
 
-[node name="HouseB_UpperDoor" type="Node3D" parent="Doors" unique_id=745201513 instance=ExtResource("11_vpcvl")]
+[node name="HouseB_UpperDoor" parent="Doors" unique_id=745201513 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 3, -77.15)
 stats = ExtResource("15_steel")
 
-[node name="HouseC_DividerDoor" type="Node3D" parent="Doors" unique_id=1259831657 instance=ExtResource("11_vpcvl")]
+[node name="HouseC_DividerDoor" parent="Doors" unique_id=1259831657 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -38, 0, -76.25)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.19999695
 
-[node name="HouseC_FrontDoor" type="Node3D" parent="Doors" unique_id=420998856 instance=ExtResource("11_vpcvl")]
+[node name="HouseC_FrontDoor" parent="Doors" unique_id=420998856 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -35.15, 0, -74)
 stats = ExtResource("15_steel")
 opening_width = 1.2
 
-[node name="HouseD_DividerDoor" type="Node3D" parent="Doors" unique_id=1616065595 instance=ExtResource("11_vpcvl")]
+[node name="HouseD_DividerDoor" parent="Doors" unique_id=1616065595 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, -63.25)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000076
 
-[node name="HouseD_FrontDoor" type="Node3D" parent="Doors" unique_id=2029008968 instance=ExtResource("11_vpcvl")]
+[node name="HouseD_FrontDoor" parent="Doors" unique_id=2029008968 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.849999, 0, -61)
 stats = ExtResource("15_steel")
 opening_width = 1.2
 
-[node name="HouseE_DividerDoor" type="Node3D" parent="Doors" unique_id=440863144 instance=ExtResource("11_vpcvl")]
+[node name="HouseE_DividerDoor" parent="Doors" unique_id=440863144 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -38, 0, -89.25)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.19999695
 
-[node name="HouseE_FrontDoor" type="Node3D" parent="Doors" unique_id=889188017 instance=ExtResource("11_vpcvl")]
+[node name="HouseE_FrontDoor" parent="Doors" unique_id=889188017 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -35.15, 0, -87)
 stats = ExtResource("15_steel")
 opening_width = 1.2
 
-[node name="Bunker_Door" type="Node3D" parent="Doors" unique_id=887273389 instance=ExtResource("11_vpcvl")]
+[node name="Bunker_Door" parent="Doors" unique_id=887273389 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -134.25)
 stats = ExtResource("14_8w06d")
 opening_height = 2.0
 wall_depth = 0.5
 
-[node name="Office_RoofHutDoor" type="Node3D" parent="Doors" unique_id=116653141 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoofHutDoor" parent="Doors" unique_id=116653141 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 32.05, 9, -70.4)
 stats = ExtResource("14_8w06d")
 opening_width = 1.2
 wall_depth = 0.19999695
 
-[node name="Office_FrontDoor" type="Node3D" parent="Doors" unique_id=1437538341 instance=ExtResource("11_vpcvl")]
+[node name="Office_FrontDoor" parent="Doors" unique_id=1437538341 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 33, 0, -60.15)
 stats = ExtResource("15_steel")
 opening_width = 1.4
 
-[node name="Office_BackDoor" type="Node3D" parent="Doors" unique_id=1512051995 instance=ExtResource("11_vpcvl")]
+[node name="Office_BackDoor" parent="Doors" unique_id=1512051995 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -75.85)
 stats = ExtResource("15_steel")
 opening_width = 1.2
 
-[node name="Office_StairDoor" type="Node3D" parent="Doors" unique_id=1974554079 instance=ExtResource("11_vpcvl")]
+[node name="Office_StairDoor" parent="Doors" unique_id=1974554079 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 0, -70.4)
 stats = ExtResource("14_8w06d")
 opening_width = 1.2
 wall_depth = 0.19999695
 
-[node name="Office_RoomDoor" type="Node3D" parent="Doors" unique_id=1185176846 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor" parent="Doors" unique_id=1185176846 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -69.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_RoomDoor2" type="Node3D" parent="Doors" unique_id=252449463 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor2" parent="Doors" unique_id=252449463 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -66.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_RoomDoor3" type="Node3D" parent="Doors" unique_id=2020029291 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor3" parent="Doors" unique_id=2020029291 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -69.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_RoomDoor4" type="Node3D" parent="Doors" unique_id=980865974 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor4" parent="Doors" unique_id=980865974 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -66.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_StairDoor2" type="Node3D" parent="Doors" unique_id=147610184 instance=ExtResource("11_vpcvl")]
+[node name="Office_StairDoor2" parent="Doors" unique_id=147610184 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 3, -70.4)
 stats = ExtResource("14_8w06d")
 opening_width = 1.2
 wall_depth = 0.19999695
 
-[node name="Office_RoomDoor5" type="Node3D" parent="Doors" unique_id=1872791885 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor5" parent="Doors" unique_id=1872791885 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, -69.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_RoomDoor6" type="Node3D" parent="Doors" unique_id=1490630590 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor6" parent="Doors" unique_id=1490630590 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, -66.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_RoomDoor7" type="Node3D" parent="Doors" unique_id=1814785101 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor7" parent="Doors" unique_id=1814785101 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 3, -69.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_RoomDoor8" type="Node3D" parent="Doors" unique_id=1739791597 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor8" parent="Doors" unique_id=1739791597 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 3, -66.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_BalconyDoor" type="Node3D" parent="Doors" unique_id=797679444 instance=ExtResource("11_vpcvl")]
+[node name="Office_BalconyDoor" parent="Doors" unique_id=797679444 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, -60.15)
 stats = ExtResource("15_steel")
 
-[node name="Office_StairDoor3" type="Node3D" parent="Doors" unique_id=1473436203 instance=ExtResource("11_vpcvl")]
+[node name="Office_StairDoor3" parent="Doors" unique_id=1473436203 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.05, 6, -70.4)
 stats = ExtResource("14_8w06d")
 opening_width = 1.2
 wall_depth = 0.19999695
 
-[node name="Office_RoomDoor9" type="Node3D" parent="Doors" unique_id=917856563 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor9" parent="Doors" unique_id=917856563 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6, -69.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_RoomDoor10" type="Node3D" parent="Doors" unique_id=1484234579 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor10" parent="Doors" unique_id=1484234579 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6, -66.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_RoomDoor11" type="Node3D" parent="Doors" unique_id=1095818492 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor11" parent="Doors" unique_id=1095818492 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 6, -69.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_RoomDoor12" type="Node3D" parent="Doors" unique_id=809324421 instance=ExtResource("11_vpcvl")]
+[node name="Office_RoomDoor12" parent="Doors" unique_id=809324421 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 6, -66.5)
-stats = ExtResource("13_ncw07")
 wall_depth = 0.20000458
 
-[node name="Office_BalconyDoor2" type="Node3D" parent="Doors" unique_id=144111415 instance=ExtResource("11_vpcvl")]
+[node name="Office_BalconyDoor2" parent="Doors" unique_id=144111415 instance=ExtResource("11_vpcvl")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 6, -60.15)
 stats = ExtResource("15_steel")
+
+[node name="FootstepPads" type="Node3D" parent="." unique_id=507660010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 47.5)
+
+[node name="Pad_dirt" type="CSGBox3D" parent="FootstepPads" unique_id=1560944105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_dirt")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_dirt" unique_id=1385228985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_DIRT"
+font_size = 48
+
+[node name="Pad_grass" type="CSGBox3D" parent="FootstepPads" unique_id=2120924542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_grass")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_grass" unique_id=67081977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_GRASS"
+font_size = 48
+
+[node name="Pad_gravel" type="CSGBox3D" parent="FootstepPads" unique_id=1725575743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_gravel")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_gravel" unique_id=1134313754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_GRAVEL"
+font_size = 48
+
+[node name="Pad_leaves" type="CSGBox3D" parent="FootstepPads" unique_id=1861608229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_leaves")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_leaves" unique_id=471925299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_LEAVES"
+font_size = 48
+
+[node name="Pad_metal" type="CSGBox3D" parent="FootstepPads" unique_id=1183919342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_metal")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_metal" unique_id=1880746250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_METAL"
+font_size = 48
+
+[node name="Pad_metal_b" type="CSGBox3D" parent="FootstepPads" unique_id=755414390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_metal_b")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_metal_b" unique_id=214012357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_METAL_B"
+font_size = 48
+
+[node name="Pad_mud" type="CSGBox3D" parent="FootstepPads" unique_id=523465266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_mud")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_mud" unique_id=1914946083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_MUD"
+font_size = 48
+
+[node name="Pad_rock" type="CSGBox3D" parent="FootstepPads" unique_id=1899081623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_rock")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_rock" unique_id=687030555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_ROCK"
+font_size = 48
+
+[node name="Pad_sand" type="CSGBox3D" parent="FootstepPads" unique_id=634007252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_sand")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_sand" unique_id=1797859434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_SAND"
+font_size = 48
+
+[node name="Pad_snow" type="CSGBox3D" parent="FootstepPads" unique_id=1412488269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_snow")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_snow" unique_id=484425510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_SNOW"
+font_size = 48
+
+[node name="Pad_snow_hard" type="CSGBox3D" parent="FootstepPads" unique_id=885777023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_snow_hard")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_snow_hard" unique_id=1452302453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_SNOW_HARD"
+font_size = 48
+
+[node name="Pad_tile" type="CSGBox3D" parent="FootstepPads" unique_id=1905010778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_tile")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_tile" unique_id=196526102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_TILE"
+font_size = 48
+
+[node name="Pad_water" type="CSGBox3D" parent="FootstepPads" unique_id=649052489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_water")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_water" unique_id=2035015104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_WATER"
+font_size = 48
+
+[node name="Pad_wood" type="CSGBox3D" parent="FootstepPads" unique_id=790153473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_wood")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_wood" unique_id=517659987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_WOOD"
+font_size = 48
+
+[node name="Pad_iceland_black_pebble" type="CSGBox3D" parent="FootstepPads" unique_id=1500588749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_iceland_black_pebble")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_iceland_black_pebble" unique_id=919746891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_ICELAND_BLACK_PEBBLE"
+font_size = 48
+
+[node name="Pad_iceland_grass" type="CSGBox3D" parent="FootstepPads" unique_id=1568592038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_iceland_grass")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_iceland_grass" unique_id=421824719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_ICELAND_GRASS"
+font_size = 48
+
+[node name="Pad_iceland_gravel_frozen" type="CSGBox3D" parent="FootstepPads" unique_id=507240277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_iceland_gravel_frozen")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_iceland_gravel_frozen" unique_id=748836193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_ICELAND_GRAVEL_FROZEN"
+font_size = 48
+
+[node name="Pad_iceland_gravel_wet" type="CSGBox3D" parent="FootstepPads" unique_id=667148253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_iceland_gravel_wet")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_iceland_gravel_wet" unique_id=1318265020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_ICELAND_GRAVEL_WET"
+font_size = 48
+
+[node name="Pad_iceland_snow_grass" type="CSGBox3D" parent="FootstepPads" unique_id=2053507589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_iceland_snow_grass")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_iceland_snow_grass" unique_id=1152216763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_ICELAND_SNOW_GRASS"
+font_size = 48
+
+[node name="Pad_iceland_snow_hard" type="CSGBox3D" parent="FootstepPads" unique_id=1481310226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("2_mbeko")
+metadata/surface = ExtResource("surf_iceland_snow_hard")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_iceland_snow_hard" unique_id=1472236991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_ICELAND_SNOW_HARD"
+font_size = 48
+
+[node name="Pad_iceland_snow_short_grass" type="CSGBox3D" parent="FootstepPads" unique_id=1138220497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -0.045, 0)
+use_collision = true
+size = Vector3(2.5, 0.1, 2.5)
+material = ExtResource("1_wocav")
+metadata/surface = ExtResource("surf_iceland_snow_short_grass")
+
+[node name="Label" type="Label3D" parent="FootstepPads/Pad_iceland_snow_short_grass" unique_id=1977700353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+pixel_size = 0.004
+billboard = 1
+text = "SURFACE_ICELAND_SNOW_SHORT_GRASS"
+font_size = 48

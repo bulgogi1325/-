@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundSet" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/sound_set.gd" id="1_s"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Metal/Footsteps_MetalV1_Jump_Land_01.wav" id="a0"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Metal/Footsteps_MetalV1_Jump_Land_02.wav" id="a1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Metal/Footsteps_MetalV1_Jump_Land_03.wav" id="a2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Metal/Footsteps_MetalV1_Jump_Land_04.wav" id="a3"]
+
+[resource]
+script = ExtResource("1_s")
+streams = Array[AudioStream]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3")])
+volumes_db = PackedFloat32Array(0.0, -0.2, 0.0, 0.8)
+volume_db = 0.0

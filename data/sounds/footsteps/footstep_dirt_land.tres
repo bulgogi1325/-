@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundSet" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/sound_set.gd" id="1_s"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/DirtyGround/Footsteps_DirtyGround_Jump_Land_01.wav" id="a0"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/DirtyGround/Footsteps_DirtyGround_Jump_Land_02.wav" id="a1"]
+
+[resource]
+script = ExtResource("1_s")
+streams = Array[AudioStream]([ExtResource("a0"), ExtResource("a1")])
+volumes_db = PackedFloat32Array(-3.8, 0.0)
+volume_db = 0.0

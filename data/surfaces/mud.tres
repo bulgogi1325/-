@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SurfaceStats" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/surface_stats.gd" id="1_s"]
+[ext_resource type="Resource" path="res://data/sounds/footsteps/footstep_mud_walk.tres" id="walk"]
+[ext_resource type="Resource" path="res://data/sounds/footsteps/footstep_mud_run.tres" id="run"]
+[ext_resource type="Resource" path="res://data/sounds/footsteps/footstep_mud_land.tres" id="land"]
+
+[resource]
+script = ExtResource("1_s")
+name_key = "SURFACE_MUD"
+footstep_walk = ExtResource("walk")
+footstep_run = ExtResource("run")
+footstep_land = ExtResource("land")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SoundSet" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/sound_set.gd" id="1_s"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Grass/Footsteps_Grass_Jump_Land_01.wav" id="a0"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Grass/Footsteps_Grass_Jump_Land_02.wav" id="a1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Grass/Footsteps_Grass_Jump_Land_03.wav" id="a2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Grass/Footsteps_Grass_Jump_Land_05.wav" id="a3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Grass/Footsteps_Grass_Jump_Land_06.wav" id="a4"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Grass/Footsteps_Grass_Jump_Land_07.wav" id="a5"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Grass/Footsteps_Grass_Jump_Land_08.wav" id="a6"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Grass/Footsteps_Grass_Jump_Land_09.wav" id="a7"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_essentials/Grass/Footsteps_Grass_Jump_Land_10.wav" id="a8"]
+
+[resource]
+script = ExtResource("1_s")
+streams = Array[AudioStream]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4"), ExtResource("a5"), ExtResource("a6"), ExtResource("a7"), ExtResource("a8")])
+volumes_db = PackedFloat32Array(4.3, 3.2, 5.4, 1.0, -3.4, 0.0, -2.5, -3.9, -5.4)
+volume_db = 0.0

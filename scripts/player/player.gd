@@ -29,6 +29,15 @@ extends CharacterBody3D
 @export var land_noise_full_height: float = 3.0
 @export var land_noise_min_radius: float = 8.0
 
+@export_group("Footstep Sounds")
+## 발소리는 밟은 물체의 재질(메타 "surface", SurfaceStats)에 들어 있는 걷기, 달리기, 점프, 착지 소리를 쓴다. 없으면 기본 재질(흙).
+## 웅크려 걸을 때 걷기 소리에 더하는 크기(dB).
+@export var crouch_footstep_db: float = -10.0
+## 착지 소리 크기: 떨어진 높이가 land_noise_full_height일 때 0dB, 낮으면 소리 세기가 높이에 비례해 줄고(높이 절반 = -3dB) 이 값(dB) 아래로는 줄지 않는다.
+@export var land_footstep_min_db: float = -8.0
+## 밟은 재질을 찾을 때 발밑 아래로 쏘는 선 길이(m).
+@export var footstep_probe_depth: float = 0.4
+
 @export_group("Jump")
 @export var jump_velocity: float = 4.5
 
@@ -280,6 +289,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	elif Input.is_action_just_pressed("jump") and not _input_blocked() and not _land_slow_blocks_jump():
 		velocity.y = jump_velocity
+		_play_jump_footstep()
 
 	var land_cap: float = _update_land_slow(delta)
 	var input_dir: Vector2 = Vector2.ZERO if _input_blocked() \
@@ -447,6 +457,7 @@ func _update_landing(fall_speed: float) -> void:
 	var on_floor: bool = _on_ground()
 	if on_floor and not _was_on_floor and fall_speed >= min_land_fall_speed:
 		_emit_noise(_land_noise_radius(fall_speed))
+		_play_land_footstep(fall_speed)
 		_start_land_dip(fall_speed)
 		_start_land_stop(fall_speed)
 		_step_timer = walk_step_interval
@@ -470,6 +481,47 @@ func _update_step_noise(delta: float) -> void:
 		radius = sprint_noise_radius
 		_step_timer = sprint_step_interval
 	_emit_noise(radius)
+	_play_footstep()
+
+
+## 발밑 물체의 재질 (발밑 아래 footstep_probe_depth 안에 맞는 물체, 없으면 기본 재질).
+func _floor_surface() -> SurfaceStats:
+	var from: Vector3 = global_position + Vector3.UP * 0.1
+	var query := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * (0.1 + footstep_probe_depth), collision_mask, [get_rid()])
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	return SurfaceStats.of(hit["collider"] if not hit.is_empty() else null)
+
+
+## 발걸음 소리: 달리면 달리기, 아니면 걷기 (웅크리면 작게).
+func _play_footstep() -> void:
+	var surface: SurfaceStats = _floor_surface()
+	if surface == null:
+		return
+	var sound: SoundSet = surface.walk()
+	var offset: float = 0.0
+	if is_crouching:
+		offset = crouch_footstep_db
+	elif is_sprinting:
+		sound = surface.run()
+	if sound != null:
+		sound.play_3d(self, global_position, null, offset)
+
+
+## 점프할 때 발을 구르는 소리 (재질에 없으면 소리 없음).
+func _play_jump_footstep() -> void:
+	var surface: SurfaceStats = _floor_surface()
+	if surface != null and surface.jump() != null:
+		surface.jump().play_3d(self, global_position)
+
+
+## 착지 소리: 떨어진 높이(v² / 2g)가 land_noise_full_height면 0dB, 낮을수록 세기가 높이에 비례해 작게(land_footstep_min_db까지).
+func _play_land_footstep(fall_speed: float) -> void:
+	var surface: SurfaceStats = _floor_surface()
+	if surface == null or surface.land() == null:
+		return
+	var height: float = fall_speed * fall_speed / (2.0 * maxf(get_gravity().length(), 0.001))
+	var ratio: float = clampf(height / maxf(land_noise_full_height, 0.001), 0.0, 1.0)
+	surface.land().play_3d(self, global_position, null, maxf(10.0 * log(maxf(ratio, 0.0001)) / log(10.0), land_footstep_min_db))
 
 
 func _emit_noise(radius: float) -> void:

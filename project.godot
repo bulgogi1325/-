@@ -404,4 +404,6 @@ locale/fallback="ko"
 rendering_device/d3d12/max_resource_descriptors=262144
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+environment/ssao/quality=3
+environment/ssao/blur_passes=4
 textures/decals/filter=0

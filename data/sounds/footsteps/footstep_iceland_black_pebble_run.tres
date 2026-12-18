@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundSet" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/sound_set.gd" id="1_s"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_01.wav" id="a0"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_02.wav" id="a1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_03.wav" id="a2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_04.wav" id="a3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_05.wav" id="a4"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_06.wav" id="a5"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_07.wav" id="a6"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_08.wav" id="a7"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_09.wav" id="a8"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footsteps/nox_iceland/Footsteps_Iceland_Run_Black_Pebble_Mono_10.wav" id="a9"]
+
+[resource]
+script = ExtResource("1_s")
+streams = Array[AudioStream]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4"), ExtResource("a5"), ExtResource("a6"), ExtResource("a7"), ExtResource("a8"), ExtResource("a9")])
+volumes_db = PackedFloat32Array(-1.4, -1.0, -1.8, -0.7, 0.2, 0.5, 2.5, 0.0, 1.5, 0.2)
+volume_db = 0.0

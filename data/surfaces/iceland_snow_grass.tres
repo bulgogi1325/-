@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SurfaceStats" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/surface_stats.gd" id="1_s"]
+[ext_resource type="Resource" path="res://data/sounds/footsteps/footstep_iceland_snow_grass_walk.tres" id="walk"]
+[ext_resource type="Resource" path="res://data/sounds/footsteps/footstep_iceland_snow_grass_run.tres" id="run"]
+[ext_resource type="Resource" path="res://data/sounds/footsteps/footstep_iceland_snow_grass_jump.tres" id="jump"]
+[ext_resource type="Resource" path="res://data/sounds/footsteps/footstep_iceland_snow_grass_land.tres" id="land"]
+
+[resource]
+script = ExtResource("1_s")
+name_key = "SURFACE_ICELAND_SNOW_GRASS"
+footstep_walk = ExtResource("walk")
+footstep_run = ExtResource("run")
+footstep_jump = ExtResource("jump")
+footstep_land = ExtResource("land")

@@ -89,3 +89,24 @@ CONSOLE_HELP_PLACE,player.placeatme <ID> [수량] — 플레이어 주변 2m 안
 CONSOLE_PLACED,생성: {code} x{count},Spawned: {code} x{count}
 CONSOLE_PLACE_UNKNOWN,"알 수 없는 ID: {code} (사용 가능: {list})","Unknown ID: {code} (available: {list})"
 CONSOLE_PLACE_MANY,많은 수량은 성능에 영향을 줄 수 있습니다.,Large quantities may affect performance.
+SURFACE_DIRT,흙,Dirt
+SURFACE_GRASS,풀,Grass
+SURFACE_GRAVEL,자갈,Gravel
+SURFACE_LEAVES,낙엽,Leaves
+SURFACE_METAL,금속 A,Metal A
+SURFACE_METAL_B,금속 B,Metal B
+SURFACE_MUD,진흙,Mud
+SURFACE_ROCK,바위,Rock
+SURFACE_SAND,모래,Sand
+SURFACE_SNOW,눈,Snow
+SURFACE_SNOW_HARD,단단한 눈,Hard Snow
+SURFACE_TILE,타일,Tile
+SURFACE_WATER,물,Water
+SURFACE_WOOD,나무,Wood
+SURFACE_ICELAND_BLACK_PEBBLE,검은 조약돌,Black Pebbles
+SURFACE_ICELAND_GRASS,풀 (아이슬란드),Grass (Iceland)
+SURFACE_ICELAND_GRAVEL_FROZEN,언 자갈,Frozen Gravel
+SURFACE_ICELAND_GRAVEL_WET,젖은 자갈,Wet Gravel
+SURFACE_ICELAND_SNOW_GRASS,눈 덮인 풀,Snowy Grass
+SURFACE_ICELAND_SNOW_HARD,단단한 눈 (아이슬란드),Hard Snow (Iceland)
+SURFACE_ICELAND_SNOW_SHORT_GRASS,눈 덮인 짧은 풀,Snowy Short Grass
