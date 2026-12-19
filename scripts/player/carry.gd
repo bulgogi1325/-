@@ -62,6 +62,11 @@ var held: RigidBody3D = null
 var _hold_time: float = 0.0
 var _target: RigidBody3D = null
 var _hold_distance: float = 1.0
+## _find_contacts가 찾은 면 방향들과 그쪽으로 들어갈 수 있는 가장 빠른 속도 (프레임마다 새로 채움).
+var _contact_normals: PackedVector3Array = []
+var _contact_limits: PackedFloat32Array = []
+## 맞닿은 움직이는 물리 물건 (벽이면 null).
+var _contact_bodies: Array[RigidBody3D] = []
 ## 시선 앞 자리에서 위로 더하는 높이(m). 들 때 물건이 있던 높이 + pick_lift를 지키려고 구한다.
 var _hold_lift: float = 0.0
 ## 든 물건의 방향 (몸 기준). 몸을 돌려도 몸 기준으로 그대로 유지한다.
@@ -268,7 +273,11 @@ func _follow(delta: float) -> void:
 		return
 	var mass: float = maxf(held.mass, 0.001)
 	var want_velocity: Vector3 = (offset * follow_gain).limit_length(minf(carry_speed_strength / mass, follow_max_speed)) + _player.velocity
-	held.linear_velocity = held.linear_velocity.move_toward(want_velocity, carry_force / mass * delta)
+	# 목표가 벽 속이면 벽 쪽으로 들어가는 속도만 빼서 (움직이는 물건은 파고드는 대신 힘으로 밀며) 벽에 대고 멈추거나 벽을 따라 미끄러진다 (계속 밀어 넣어 떨리지 않게).
+	_find_contacts(held, want_velocity * delta)
+	_push_contacts(held, want_velocity, delta)
+	want_velocity = _without_into(want_velocity)
+	held.linear_velocity = _without_into(held.linear_velocity.move_toward(want_velocity, carry_force / mass * delta))
 	# 몸 기준 방향을 따라 돈다.
 	var want: Basis = (_player.global_basis.orthonormalized() * _hold_basis).orthonormalized()
 	var turn: Quaternion = (want * held.global_basis.orthonormalized().inverse()).get_rotation_quaternion()
@@ -280,6 +289,53 @@ func _follow(delta: float) -> void:
 
 
 ## 잡은 자리가 시선 앞 같은 거리를 따라오도록 그 자리에 충격을 준다 (경첩에 매인 문은 그만큼 돈다). 한 프레임 힘은 carry_force까지.
+## item을 motion만큼 옮기면 닿는 것들(이미 맞닿아 있는 것도 포함)을 _contact_normals(면 방향)와
+## _contact_limits(그 면 쪽으로 들어갈 수 있는 가장 빠른 속도)에 채운다.
+## 움직이지 않는 것(벽, 바닥, freeze)은 0: 들어가지 못한다.
+## 움직이는 물리 물건은 그 물건이 지금 비켜나는 속도까지만 따라간다 (파고들지 않음). 밀려던 만큼은 _push_contacts가 힘으로 전한다.
+func _find_contacts(item: RigidBody3D, motion: Vector3) -> void:
+	_contact_normals.clear()
+	_contact_limits.clear()
+	_contact_bodies.clear()
+	var collision := KinematicCollision3D.new()
+	if not item.test_move(item.global_transform, motion, collision, 0.001, true, 4):
+		return
+	for i: int in collision.get_collision_count():
+		var n: Vector3 = collision.get_normal(i)
+		var limit: float = 0.0
+		var other := collision.get_collider(i) as RigidBody3D
+		if other != null and other.freeze:
+			other = null
+		if other != null:
+			limit = maxf(-other.linear_velocity.dot(n), 0.0)
+		_contact_normals.append(n)
+		_contact_limits.append(limit)
+		_contact_bodies.append(other)
+
+
+## 손에 쥔 물건으로 다른 물리 물건을 민다: velocity(원하는 속도)가 한계를 넘어 파고들려던 만큼,
+## 그 물건을 밀어내는 충격을 준다. 충격 = 파고들려던 속도 x 줄인 질량(든 물건 x 상대 / 둘의 합, 가벼운 쪽에 가깝다):
+## 가벼운 것으로 무거운 것을 밀면 거의 안 밀리고, 무거운 것으로 가벼운 것을 밀면 잘 밀린다. 한 프레임 충격은 carry_force x delta까지.
+func _push_contacts(item: RigidBody3D, velocity: Vector3, delta: float) -> void:
+	for i: int in _contact_normals.size():
+		var other: RigidBody3D = _contact_bodies[i]
+		if other == null:
+			continue
+		var excess: float = -velocity.dot(_contact_normals[i]) - _contact_limits[i]
+		if excess > 0.0:
+			var reduced_mass: float = item.mass * other.mass / maxf(item.mass + other.mass, 0.001)
+			other.apply_central_impulse(-_contact_normals[i] * minf(excess * reduced_mass, carry_force * delta))
+
+
+## velocity에서 각 면 쪽으로 들어가는 속도가 그 면의 한계를 넘는 만큼 뺀다.
+func _without_into(velocity: Vector3) -> Vector3:
+	for i: int in _contact_normals.size():
+		var into: float = -velocity.dot(_contact_normals[i])
+		if into > _contact_limits[i]:
+			velocity += _contact_normals[i] * (into - _contact_limits[i])
+	return velocity
+
+
 func _follow_grab(delta: float) -> void:
 	var point: Vector3 = held.to_global(_grab_local)
 	var target: Vector3 = _camera.global_transform * Vector3(0.0, 0.0, -_hold_distance)

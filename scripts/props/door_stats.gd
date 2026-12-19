@@ -7,8 +7,8 @@ extends Resource
 ## 문짝 무게(kg)와 두께(m).
 @export var mass: float = 25.0
 @export var thickness: float = 0.04
-## 닫힌 자리(0도)에서 한쪽으로만 이만큼(도) 열린다.
-@export var open_angle_degrees: float = 100.0
+## 닫힌 자리(0도)에서 한쪽으로만 이만큼(도) 열린다. 보통 경첩 문은 문짝이 붙은 벽에 거의 닿을 때까지(170°), 도어클로저 팔이 있으면 120° 안팎.
+@export var open_angle_degrees: float = 170.0
 ## 경첩 마찰: 문짝 회전 감속(1/초). 한번 밀면 서서히 멈춘다.
 @export var hinge_damp: float = 0.5
 @export var bounce: float = 0.05
@@ -20,7 +20,7 @@ extends Resource
 @export var handle_color: Color = Color(0.25, 0.25, 0.27)
 @export_group("Toggle")
 ## F를 짧게 누르면 경첩 모터(HingeJoint3D 기본)로 toggle_open_degrees까지 열거나 닫는다. 모터 빠르기(rad/s)와 힘 한계.
-@export var toggle_open_degrees: float = 90.0
+@export var toggle_open_degrees: float = 110.0
 @export var motor_speed: float = 4.0
 @export var motor_max_impulse: float = 80.0
 ## 목표 각도 이만큼(도) 앞부터 soft_speed(rad/s)까지 느려진다 (닫을 때 쾅 소리 없이 걸쇠가 걸리고, 열 때 끝에서 튕기지 않게).

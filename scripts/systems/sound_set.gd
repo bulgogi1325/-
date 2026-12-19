@@ -3,6 +3,13 @@ extends Resource
 ## 한 가지 소리(발소리 한 동작 등)의 후보 묶음. 소리마다 .tres 하나 (data/sounds/).
 ## 재생할 때마다 후보 하나를 무작위로 고르고(바로 앞과 같은 것은 피함), 높낮이를 pitch_min ~ pitch_max에서 무작위로 바꾼다.
 ## 녹음마다 크기가 달라 volumes_db로 후보마다 맞춘다.
+## 소리가 난 곳의 울림 공간(IndoorProbe)에 맞는 잔향 버스(default_bus_layout.tres)로 보낸다. 실외는 Master.
+
+const SPACE_BUSES: Dictionary = {
+	IndoorProbe.Space.SMALL: &"IndoorSmall",
+	IndoorProbe.Space.LARGE: &"IndoorLarge",
+	IndoorProbe.Space.OPEN: &"IndoorOpen",
+}
 
 @export var streams: Array[AudioStream] = []
 ## 후보마다 더하는 소리 크기(dB). 비거나 모자라면 0.
@@ -44,6 +51,10 @@ func play_3d(context: Node, at: Vector3, follow: Node3D = null, volume_offset_db
 		player.position = Vector3.ZERO
 	else:
 		player.global_position = at
+	# 소리가 난 곳의 울림 공간에 맞는 잔향 버스로 (버스가 없으면 Master).
+	var bus: StringName = SPACE_BUSES.get(IndoorProbe.space_at(player.get_world_3d(), player.global_position), &"Master")
+	if AudioServer.get_bus_index(bus) >= 0:
+		player.bus = bus
 	player.play()
 	player.finished.connect(player.queue_free)
 	# finished가 오지 않는 경우(소리 장치 없음 등)에도 소리 길이가 지나면 지운다.

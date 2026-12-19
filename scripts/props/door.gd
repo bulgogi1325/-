@@ -14,6 +14,8 @@ const MOTOR_SIGN: float = 1.0
 ## 손잡이 자리: 경첩 반대쪽 끝에서 안쪽으로(m), 바닥에서 높이(m).
 const HANDLE_INSET: float = 0.08
 const HANDLE_HEIGHT: float = 1.0
+## 경첩 핀이 벽면보다 바깥으로 나온 거리(m). 문짝 앞면도 여기 맞춘다.
+const HINGE_OUT: float = 0.005
 
 @export var stats: DoorStats
 ## 벽 구멍 너비, 높이, 벽 두께(m).
@@ -113,8 +115,9 @@ func _build() -> void:
 	_add_piece(Vector3(jamb, opening_height, wall_depth), Vector3(-half_w + jamb * 0.5, opening_height * 0.5, 0.0), frame_material)
 	_add_piece(Vector3(jamb, opening_height, wall_depth), Vector3(half_w - jamb * 0.5, opening_height * 0.5, 0.0), frame_material)
 	_add_piece(Vector3(opening_width, jamb, wall_depth), Vector3(0.0, opening_height - jamb * 0.5, 0.0), frame_material)
-	# 문짝: 문틀 안, 여는 쪽 면 가까이. 턱은 문짝 뒤(-Z)에 붙어 닫힌 문이 기댄다.
-	var panel_z: float = half_d - t * 0.5 - gap
+	# 문짝: 앞면(여는 쪽)이 벽면보다 HINGE_OUT만큼 바깥. 턱은 문짝 뒤(-Z)에 붙어 닫힌 문이 기댄다.
+	# 실제 문처럼 경첩 핀이 벽면 바깥에 있어야 90°를 넘겨 열 때 문짝 뒤 모서리가 문틀 기둥을 파고들지 않는다.
+	var panel_z: float = half_d + HINGE_OUT - t * 0.5
 	var stop_z: float = panel_z - t * 0.5 - stop * 0.5 - 0.002
 	var inner_w: float = opening_width - jamb * 2.0
 	var inner_h: float = opening_height - jamb
@@ -130,7 +133,7 @@ func _build() -> void:
 	var mesh := BoxMesh.new()
 	mesh.size = box.size
 	($Panel/MeshInstance3D as MeshInstance3D).mesh = mesh
-	# 경첩은 문짝의 -X 끝, 여는 쪽 면 모서리 (열 때 문짝 두께가 기둥을 파고들지 않음).
+	# 경첩은 문짝의 -X 끝, 여는 쪽 면 모서리 (벽면에서 HINGE_OUT 바깥).
 	var hinge := Vector3(-half_w + jamb + gap, 0.0, panel_z + t * 0.5)
 	_panel.transform = Transform3D(Basis.IDENTITY, Vector3(hinge.x + panel_w * 0.5, 0.05 + panel_h * 0.5, panel_z))
 	_joint.transform = Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(hinge.x, opening_height * 0.5, hinge.z))
